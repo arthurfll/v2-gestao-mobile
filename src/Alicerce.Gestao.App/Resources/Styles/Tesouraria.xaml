@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Tokens de frontend/src/paginas/tesouraria/tesouraria.css (visual aprovado em 23/09/2026). -->
+    <Color x:Key="TesEntradas">#2A78D6</Color>
+    <Color x:Key="TesSaidas">#EB6834</Color>
+    <Color x:Key="TesSaldo">#1C2430</Color>
+    <Color x:Key="TesTendencia">#6B7684</Color>
+    <Color x:Key="TesNeutro">#7D8795</Color>
+    <Color x:Key="TesSeq600">#184F95</Color>
+    <Color x:Key="TesSeq400">#3987E5</Color>
+    <Color x:Key="TesSeq250">#86B6EF</Color>
+    <Color x:Key="TesCritico">#C23A3A</Color>
+    <Color x:Key="TesCriticoFundo">#12C23A3A</Color>
+    <Color x:Key="TesPositivo">#0F6B3A</Color>
+    <Color x:Key="TesLivre">#CDE2F9</Color>
+    <Color x:Key="TesG90">#E3A0A0</Color>
+    <Color x:Key="TesRestoDoEstoque">#C3C9D2</Color>
+    <Color x:Key="TesTrilho">#EEF0F3</Color>
+    <Color x:Key="TesRealizado">#F4F5F7</Color>
+
+</ResourceDictionary>

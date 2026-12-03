@@ -2,6 +2,7 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Lancamentos"
              xmlns:s="clr-namespace:Alicerce.Gestao.Presentation.Lancamentos.Saldos;assembly=Alicerce.Gestao.Presentation"
              x:Class="Alicerce.Gestao.App.Lancamentos.SaldoView"
              x:DataType="s:SaldoViewModel">
@@ -143,47 +144,19 @@
                     </Border>
 
                     <!-- Indicadores -->
-                    <FlexLayout BindableLayout.ItemsSource="{Binding Indicadores}"
-                                Wrap="Wrap"
-                                Margin="0,0,-8,-8">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="s:Indicador">
-                                <Grid FlexLayout.Basis="50%">
-                                    <Border Style="{StaticResource Indicador}">
-                                        <VerticalStackLayout Spacing="2">
-                                            <Label Style="{StaticResource Sobrelinha}"
-                                                   Text="{Binding Rotulo}" />
-                                            <Label Style="{StaticResource ValorDeIndicador}"
-                                                   Text="{Binding Valor}">
-                                                <Label.Triggers>
-                                                    <DataTrigger TargetType="Label"
-                                                                 Binding="{Binding Negativo}"
-                                                                 Value="True">
-                                                        <Setter Property="TextColor" Value="{StaticResource Bad}" />
-                                                    </DataTrigger>
-                                                </Label.Triggers>
-                                            </Label>
-                                            <Label Style="{StaticResource TextoSecundario}"
-                                                   Text="{Binding Comparacao}">
-                                                <Label.Triggers>
-                                                    <DataTrigger TargetType="Label"
-                                                                 Binding="{Binding Subiu}"
-                                                                 Value="True">
-                                                        <Setter Property="TextColor" Value="{StaticResource Good}" />
-                                                    </DataTrigger>
-                                                    <DataTrigger TargetType="Label"
-                                                                 Binding="{Binding Caiu}"
-                                                                 Value="True">
-                                                        <Setter Property="TextColor" Value="{StaticResource Bad}" />
-                                                    </DataTrigger>
-                                                </Label.Triggers>
-                                            </Label>
-                                        </VerticalStackLayout>
-                                    </Border>
-                                </Grid>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </FlexLayout>
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="8"
+                          RowSpacing="8">
+                        <l:IndicadorDeSaldo BindingContext="{Binding Indicadores[0]}" />
+                        <l:IndicadorDeSaldo Grid.Column="1"
+                                            BindingContext="{Binding Indicadores[1]}" />
+                        <l:IndicadorDeSaldo Grid.Row="1"
+                                            BindingContext="{Binding Indicadores[2]}" />
+                        <l:IndicadorDeSaldo Grid.Row="1"
+                                            Grid.Column="1"
+                                            BindingContext="{Binding Indicadores[3]}" />
+                    </Grid>
 
                     <!-- Contas por empresa -->
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding Empresas}"

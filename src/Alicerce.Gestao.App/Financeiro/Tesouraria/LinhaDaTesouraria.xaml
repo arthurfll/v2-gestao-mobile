@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Financeiro.Tesouraria"
+             xmlns:t="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.Tesouraria;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.Tesouraria.LinhaDaTesouraria"
+             x:DataType="t:LinhaComBarra">
+
+    <VerticalStackLayout Spacing="4">
+        <Grid MinimumHeightRequest="48">
+            <Grid ColumnDefinitions="*,Auto"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="8"
+                  RowSpacing="2"
+                  Padding="2,6">
+                <VerticalStackLayout>
+                    <Label Text="{Binding Nome}"
+                           FontSize="13" />
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding Apoio}"
+                           IsVisible="{Binding TemApoio}" />
+                </VerticalStackLayout>
+                <Label Grid.Column="1"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       Text="{Binding Valor}"
+                       VerticalOptions="Center">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Alerta}"
+                                     Value="True">
+                            <Setter Property="TextColor" Value="{StaticResource TesCritico}" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <l:TrilhoDeBarra Grid.Row="1"
+                                 Grid.ColumnSpan="2"
+                                 Intervalo="{Binding Barra}" />
+            </Grid>
+            <Button Style="{StaticResource BotaoDeLinha}"
+                    Command="{Binding Abrir}"
+                    SemanticProperties.Description="{Binding Descricao}"
+                    SemanticProperties.Hint="Abre o detalhe" />
+        </Grid>
+        <ContentView IsVisible="{Binding Aberta}">
+            <c:QuadroDeDetalhe BindingContext="{Binding Detalhe}" />
+        </ContentView>
+    </VerticalStackLayout>
+
+</ContentView>

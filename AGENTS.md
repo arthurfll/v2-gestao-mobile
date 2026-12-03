@@ -354,7 +354,8 @@ Correção de defeito começa por um teste que falha. Teste não depende de rede
 Regras gerais:
 
 - Uma fase ou tela por vez; mudanças pequenas e revisáveis.
-- Trabalhe em branch; commit e push só quando pedidos.
+- Trabalhe na branch `dev`, inclusive os agentes (pedido do responsável, 03/12/2026): cópias isoladas partem
+  dela e o resultado volta para ela. Commit e push só quando pedidos.
 - Pergunte antes de: mudar o backend, adicionar dependência relevante, instalar ferramentas, alterar
   decisão da seção 3 ou publicar em loja.
 - Não invente rota, campo ou regra. Se não está no código de origem, pergunte.
@@ -388,10 +389,14 @@ responsável pode antecipá-lo ou adiá-lo.
   *Portas prontas no Windows com números fictícios; faltam o cabeçalho de indicadores, "Lançar dados", o
   selo e os números reais.*
 - [ ] **3. Primeiro lançamento** — Saldo bancário; valida formulário, escrita e invalidação.
+  *Tela pronta no Windows em modo simulado (`docs/telas/saldo.md`); falta a leitura e escrita pela API.*
 - [ ] **4. Financeiro** — Tesouraria, Contas a pagar, Fluxo de caixa, Folha.
+  *Tesouraria e Folha prontas no Windows em modo simulado; Contas a pagar tem as camadas internas, sem página
+  (`docs/telas/contaspagar.md`); Fluxo de caixa não começou.*
 - [ ] **5. Contratos** — Carteira, Medições a receber, Por obra, Resultado, Relatório de medições.
 - [ ] **6. Compras** — visão geral e fichas.
 - [ ] **7. Demais lançamentos** — Estoque, Medições, Obras, Contratos.
+  *Estoque pronto no Windows em modo simulado; Medições, Obras e Contratos têm as camadas internas, sem página.*
 - [ ] **8. Relatórios** — PDF e XLSX de todas as telas que os têm na web.
 - [ ] **9. Administração e Conferência** — incluindo Base de dados.
 - [ ] **10. Publicação Android** — ícones, splash, assinatura, teste interno do Google Play, política de

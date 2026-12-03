@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:e="clr-namespace:Alicerce.Gestao.Presentation.Lancamentos.Estoques;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Lancamentos.EstoqueView"
+             x:DataType="e:EstoqueViewModel">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="12"
+                                 Spacing="12">
+                <c:EstadoDeTela />
+
+                <Grid ColumnDefinitions="140,*"
+                      ColumnSpacing="12">
+                    <Picker ItemsSource="{Binding Meses}"
+                            SelectedItem="{Binding Mes}"
+                            ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                            TextColor="{StaticResource Ink}"
+                            SemanticProperties.Description="Mês" />
+                    <Label Grid.Column="1"
+                           Style="{StaticResource Apoio}"
+                           Text="{Binding Situacao}"
+                           VerticalOptions="Center" />
+                </Grid>
+
+                <VerticalStackLayout Spacing="12"
+                                     IsVisible="{Binding TemDados}">
+                    <Button Style="{StaticResource Chip}"
+                            HorizontalOptions="Start"
+                            Text="↺ Copiar do último mês"
+                            IsVisible="{Binding PodeCopiar}"
+                            Command="{Binding CopiarAnteriorCommand}" />
+                    <Border Style="{StaticResource AvisoInformativo}"
+                            IsVisible="{Binding TemAvisoDeMes}">
+                        <Label Text="{Binding AvisoDeMes}" />
+                    </Border>
+
+                    <Border Style="{StaticResource Indicador}"
+                            Margin="0">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Style="{StaticResource Sobrelinha}"
+                                   Text="{Binding RotuloDoTotal}" />
+                            <Label Style="{StaticResource ValorDeIndicador}"
+                                   Text="{Binding Total}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding Comparacao}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Subiu}"
+                                                 Value="True">
+                                        <Setter Property="TextColor" Value="{StaticResource Good}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Caiu}"
+                                                 Value="True">
+                                        <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label Style="{StaticResource Apoio}"
+                                   Text="{Binding Preenchidas, StringFormat='Obras preenchidas: {0}'}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource AvisoDeErro}"
+                            IsVisible="{Binding TemInvalidos}">
+                        <Label Style="{StaticResource TextoDeErro}"
+                               Text="{Binding AvisoDeInvalidos}" />
+                    </Border>
+                    <Label Style="{StaticResource Apoio}"
+                           Text="Nenhuma obra para lançar."
+                           IsVisible="{Binding SemObras}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Contratos}"
+                                         Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="e:ContratoNoEstoque">
+                                <Border Style="{StaticResource CartaoDeLista}">
+                                    <VerticalStackLayout>
+                                        <Grid ColumnDefinitions="*,Auto"
+                                              ColumnSpacing="8"
+                                              Padding="14,12">
+                                            <Label Style="{StaticResource TituloDeCartao}"
+                                                   Text="{Binding Nome}" />
+                                            <Label Grid.Column="1"
+                                                   Style="{StaticResource TextoSecundario}"
+                                                   Text="{Binding Quantidade}" />
+                                        </Grid>
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Obras}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="e:ObraViewModel">
+                                                    <VerticalStackLayout Padding="14,0,14,12"
+                                                                         Spacing="4">
+                                                        <BoxView Style="{StaticResource DivisoriaSuave}"
+                                                                 Margin="-14,0,-14,8" />
+                                                        <Label Text="{Binding Nome}" />
+                                                        <Label Style="{StaticResource TextoSecundario}"
+                                                               Text="{Binding UltimoLancamento}" />
+                                                        <Grid ColumnDefinitions="Auto,*"
+                                                              ColumnSpacing="8">
+                                                            <!-- O "R$" fica ao lado do campo, nunca dentro do valor. -->
+                                                            <Label Style="{StaticResource Apoio}"
+                                                                   Text="R$"
+                                                                   VerticalOptions="Center" />
+                                                            <Entry Grid.Column="1"
+                                                                   Style="{StaticResource CampoDigitavel}"
+                                                                   Keyboard="Numeric"
+                                                                   Placeholder="não lançado"
+                                                                   Text="{Binding Texto}"
+                                                                   IsReadOnly="{Binding SomenteLeitura}"
+                                                                   Unfocused="AoSairDoCampo"
+                                                                   SemanticProperties.Description="{Binding Nome, StringFormat='Estoque {0}'}">
+                                                                <Entry.Triggers>
+                                                                    <DataTrigger TargetType="Entry"
+                                                                                 Binding="{Binding Mudou}"
+                                                                                 Value="True">
+                                                                        <Setter Property="BackgroundColor" Value="{StaticResource Chg}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger TargetType="Entry"
+                                                                                 Binding="{Binding Invalido}"
+                                                                                 Value="True">
+                                                                        <Setter Property="BackgroundColor" Value="{StaticResource BadBg}" />
+                                                                        <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                                                    </DataTrigger>
+                                                                </Entry.Triggers>
+                                                            </Entry>
+                                                        </Grid>
+                                                        <Label Style="{StaticResource TextoSecundario}"
+                                                               Text="{Binding Variacao}">
+                                                            <Label.Triggers>
+                                                                <DataTrigger TargetType="Label"
+                                                                             Binding="{Binding Subiu}"
+                                                                             Value="True">
+                                                                    <Setter Property="TextColor" Value="{StaticResource Good}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger TargetType="Label"
+                                                                             Binding="{Binding Caiu}"
+                                                                             Value="True">
+                                                                    <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                                                </DataTrigger>
+                                                            </Label.Triggers>
+                                                        </Label>
+                                                        <Entry Placeholder="Observação (opcional)"
+                                                               MaxLength="300"
+                                                               Text="{Binding Observacao}"
+                                                               IsReadOnly="{Binding SomenteLeitura}"
+                                                               SemanticProperties.Description="{Binding Nome, StringFormat='Observação {0}'}" />
+                                                    </VerticalStackLayout>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1"
+                             BackgroundColor="{StaticResource LancamentoBg}"
+                             IsVisible="{Binding PodeEditar}">
+            <BoxView Style="{StaticResource Divisoria}" />
+            <Button Margin="12,8"
+                    Text="Salvar mês"
+                    Command="{Binding SalvarCommand}" />
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentView>

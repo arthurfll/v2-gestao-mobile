@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Financeiro.Tesouraria"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:t="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.Tesouraria;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.Tesouraria.TesourariaView"
+             x:DataType="t:TesourariaViewModel">
+
+    <ContentView.Resources>
+        <l:ModeloDaMemoria x:Key="Memoria">
+            <l:ModeloDaMemoria.Titulo>
+                <DataTemplate x:DataType="t:TituloNaMemoria">
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Padding="0,12,0,4"
+                           Text="{Binding Texto}" />
+                </DataTemplate>
+            </l:ModeloDaMemoria.Titulo>
+            <l:ModeloDaMemoria.Conta>
+                <DataTemplate x:DataType="t:ContaNaMemoria">
+                    <ContentView Padding="0,4">
+                        <Border Style="{StaticResource QuadroDeDica}">
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Linhas}"
+                                                 Spacing="4">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="t:LinhaDaConta">
+                                        <Grid ColumnDefinitions="*,Auto"
+                                              ColumnSpacing="8">
+                                            <Label FontSize="13"
+                                                   Text="{Binding Rotulo}">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding Total}"
+                                                                 Value="True">
+                                                        <Setter Property="FontAttributes" Value="Bold" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                            <Label Grid.Column="1"
+                                                   FontSize="13"
+                                                   Text="{Binding Valor}">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding Total}"
+                                                                 Value="True">
+                                                        <Setter Property="FontAttributes" Value="Bold" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </Border>
+                    </ContentView>
+                </DataTemplate>
+            </l:ModeloDaMemoria.Conta>
+            <l:ModeloDaMemoria.Nota>
+                <DataTemplate x:DataType="t:NotaNaMemoria">
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Padding="0,4"
+                           Text="{Binding Texto}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding Aviso}"
+                                         Value="True">
+                                <Setter Property="TextColor" Value="{StaticResource Lancamento}" />
+                                <Setter Property="BackgroundColor" Value="{StaticResource WarnBg}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </DataTemplate>
+            </l:ModeloDaMemoria.Nota>
+            <l:ModeloDaMemoria.Registro>
+                <DataTemplate x:DataType="t:RegistroNaMemoria">
+                    <VerticalStackLayout Padding="0,6"
+                                         Spacing="2"
+                                         SemanticProperties.Description="{Binding Descricao}">
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="8">
+                            <Label FontSize="13"
+                                   Text="{Binding Nome}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Total}"
+                                                 Value="True">
+                                        <Setter Property="FontAttributes" Value="Bold" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Destaque}"
+                                                 Value="True">
+                                        <Setter Property="TextColor" Value="{StaticResource TesCritico}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label Grid.Column="1"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   Text="{Binding Valor}" />
+                        </Grid>
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding Apoio}"
+                               IsVisible="{Binding TemApoio}" />
+                        <BoxView Style="{StaticResource DivisoriaSuave}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </l:ModeloDaMemoria.Registro>
+        </l:ModeloDaMemoria>
+    </ContentView.Resources>
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="12"
+                                 Spacing="12">
+                <c:EstadoDeTela />
+
+                <Border Style="{StaticResource AvisoInformativo}"
+                        IsVisible="{Binding SemSaldo}">
+                    <Label Text="Ainda não há saldo bancário lançado. Lance o saldo do dia na aba Saldo bancário." />
+                </Border>
+
+                <VerticalStackLayout Spacing="12"
+                                     IsVisible="{Binding MostrandoPainel}">
+
+                    <!-- Cabeçalho -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding Carimbo}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding SaldoVelho}"
+                                             Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Lancamento}" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="Saldo lançado há mais de 2 dias."
+                               IsVisible="{Binding SaldoVelho}" />
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding LeituraDoErp}" />
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="Consolidado · Alicerce + V2" />
+                    </VerticalStackLayout>
+                    <Border Style="{StaticResource AvisoInformativo}"
+                            IsVisible="{Binding Simulando}">
+                        <Label FontAttributes="Bold"
+                               Text="{Binding Terminos, StringFormat='SIMULAÇÃO{0}'}" />
+                    </Border>
+                    <Label FontSize="14"
+                           Text="{Binding Manchete}" />
+
+                    <VerticalStackLayout Spacing="2">
+                        <Label Style="{StaticResource RotuloDeCampo}"
+                               Text="Cenário" />
+                        <l:Fichas BindableLayout.ItemsSource="{Binding Cenarios}" />
+                        <FlexLayout Wrap="Wrap">
+                            <Button Style="{StaticResource Chip}"
+                                    Margin="0,0,6,6"
+                                    Text="↺ Voltar ao padrão"
+                                    IsVisible="{Binding Modificado}"
+                                    Command="{Binding RestaurarCommand}" />
+                            <Button Style="{StaticResource Chip}"
+                                    Margin="0,0,6,6"
+                                    Text="ⓘ Como ler"
+                                    Command="{Binding ComoLerCommand}" />
+                            <Button Style="{StaticResource Chip}"
+                                    Margin="0,0,6,6"
+                                    Text="{Binding FiltroDeCentros}"
+                                    IsVisible="{Binding TemFiltroDeCentros}"
+                                    Command="{Binding AlternarCentrosCommand}" />
+                        </FlexLayout>
+                        <ContentView IsVisible="{Binding MostrandoCentros}">
+                            <c:QuadroDeDetalhe BindingContext="{Binding CentrosFora}" />
+                        </ContentView>
+                    </VerticalStackLayout>
+
+                    <!-- Cartões -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Cartoes}"
+                                         Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="t:CartaoDaTesouraria">
+                                <VerticalStackLayout Spacing="6">
+                                    <Border Style="{StaticResource Indicador}"
+                                            Margin="0">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding Falta}"
+                                                         Value="True">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource BadBg}" />
+                                                <Setter Property="Stroke" Value="{StaticResource TesCritico}" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding Folga}"
+                                                         Value="True">
+                                                <Setter Property="BackgroundColor" Value="{StaticResource GoodBg}" />
+                                                <Setter Property="Stroke" Value="{StaticResource TesPositivo}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Grid>
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Style="{StaticResource Apoio}"
+                                                       Text="{Binding Rotulo}" />
+                                                <Label FontSize="24"
+                                                       FontAttributes="Bold"
+                                                       Text="{Binding Valor}">
+                                                    <Label.Triggers>
+                                                        <DataTrigger TargetType="Label"
+                                                                     Binding="{Binding Falta}"
+                                                                     Value="True">
+                                                            <Setter Property="TextColor" Value="{StaticResource TesCritico}" />
+                                                            <Setter Property="FontSize" Value="30" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Label"
+                                                                     Binding="{Binding Folga}"
+                                                                     Value="True">
+                                                            <Setter Property="TextColor" Value="{StaticResource TesPositivo}" />
+                                                            <Setter Property="FontSize" Value="30" />
+                                                        </DataTrigger>
+                                                    </Label.Triggers>
+                                                </Label>
+                                                <c:BarraProporcional HeightRequest="8"
+                                                                     IsVisible="{Binding TemBarra}"
+                                                                     Partes="{Binding Barra}" />
+                                                <c:Legendas BindableLayout.ItemsSource="{Binding Legendas}"
+                                                            IsVisible="{Binding TemLegendas}" />
+                                                <Label Style="{StaticResource TextoSecundario}"
+                                                       Text="{Binding Contexto}" />
+                                            </VerticalStackLayout>
+                                            <Button Style="{StaticResource BotaoDeLinha}"
+                                                    Command="{Binding AlternarCommand}"
+                                                    SemanticProperties.Description="{Binding Descricao}"
+                                                    SemanticProperties.Hint="Abre o detalhe" />
+                                        </Grid>
+                                    </Border>
+                                    <VerticalStackLayout Spacing="6"
+                                                         IsVisible="{Binding Aberto}">
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detalhes}"
+                                                             Spacing="6">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="com:Detalhe">
+                                                    <c:QuadroDeDetalhe />
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+                                        <Button Style="{StaticResource BotaoSecundario}"
+                                                Text="{Binding RotuloDaAcao}"
+                                                IsVisible="{Binding TemAcao}"
+                                                Command="{Binding Acao}" />
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <!-- Projeção -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDaProjecao}" />
+                            <FlexLayout Wrap="Wrap">
+                                <Button Style="{StaticResource Chip}"
+                                        Margin="0,0,6,0"
+                                        Text="{Binding RotuloDaTabela}"
+                                        Command="{Binding AlternarTabelaCommand}" />
+                                <Button Style="{StaticResource Chip}"
+                                        Text="ⓘ Premissa"
+                                        Command="{Binding AlternarAjudaDaProjecaoCommand}" />
+                            </FlexLayout>
+                            <ContentView IsVisible="{Binding MostrandoAjudaDaProjecao}">
+                                <c:QuadroDeDetalhe BindingContext="{Binding AjudaDaProjecao}" />
+                            </ContentView>
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Barras: entradas (azul) e saídas (laranja); cheias = realizado, claras = previsto. Linha cheia: saldo só com o que está no ERP. Tracejada: saldo no cenário." />
+
+                            <VerticalStackLayout Spacing="6"
+                                                 IsVisible="{Binding MostrandoTabela, Converter={StaticResource Nao}}">
+                                <l:GraficoDeProjecao HeightRequest="260"
+                                                     Dados="{Binding Grafico}"
+                                                     Selecionar="{Binding SelecionarSemanaCommand}" />
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="8">
+                                    <Label Style="{StaticResource TextoSecundario}"
+                                           Text="{Binding Grafico.FimNoErp, StringFormat='Fim, só ERP: {0}'}" />
+                                    <Label Grid.Column="1"
+                                           Style="{StaticResource TextoSecundario}"
+                                           Text="{Binding Grafico.FimNoCenario, StringFormat='Fim, cenário: {0}'}" />
+                                </Grid>
+                                <Label Style="{StaticResource TextoSecundario}"
+                                       Text="Toque em uma semana para ver a conta." />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding DetalhesDaSemana}"
+                                                     Spacing="6">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="com:Detalhe">
+                                            <c:QuadroDeDetalhe />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                                <Button Style="{StaticResource BotaoSecundario}"
+                                        Text="Ver a conta completa da semana"
+                                        IsVisible="{Binding SemanaProjetada}"
+                                        Command="{Binding VerContaDaSemanaCommand}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Tabela}"
+                                                 IsVisible="{Binding MostrandoTabela}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="t:LinhaDaTabelaDeSemanas">
+                                        <VerticalStackLayout Padding="0,6"
+                                                             Spacing="2">
+                                            <Label FontAttributes="Bold"
+                                                   Text="{Binding Semana, StringFormat='Semana de {0}'}" />
+                                            <Grid ColumnDefinitions="*,*"
+                                                  RowDefinitions="Auto,Auto"
+                                                  ColumnSpacing="8">
+                                                <Label Style="{StaticResource TextoSecundario}"
+                                                       Text="{Binding Entradas, StringFormat='Entradas {0}'}" />
+                                                <Label Grid.Column="1"
+                                                       Style="{StaticResource TextoSecundario}"
+                                                       Text="{Binding Saidas, StringFormat='Saídas {0}'}" />
+                                                <Label Grid.Row="1"
+                                                       Style="{StaticResource TextoSecundario}"
+                                                       Text="{Binding SaldoNoErp, StringFormat='Só ERP {0}'}" />
+                                                <Label Grid.Row="1"
+                                                       Grid.Column="1"
+                                                       Style="{StaticResource TextoSecundario}"
+                                                       Text="{Binding Cenario, StringFormat='Cenário {0}'}" />
+                                            </Grid>
+                                            <BoxView Style="{StaticResource DivisoriaSuave}" />
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+
+                            <BoxView Style="{StaticResource Divisoria}" />
+
+                            <!-- Simular -->
+                            <VerticalStackLayout x:DataType="t:ControlesDaSimulacaoViewModel"
+                                                 BindingContext="{Binding Controles, x:DataType=t:TesourariaViewModel}"
+                                                 Spacing="4">
+                                <Label Style="{StaticResource TituloDeCartao}"
+                                       Text="Simular" />
+                                <Label Style="{StaticResource RotuloDeCampo}"
+                                       Text="Atraso SOP" />
+                                <l:Fichas BindableLayout.ItemsSource="{Binding Atrasos}" />
+                                <Label Style="{StaticResource RotuloDeCampo}"
+                                       Text="Adiar (não mexe em impostos, folha e dívida bancária)" />
+                                <l:Fichas BindableLayout.ItemsSource="{Binding Adiamentos}" />
+                                <Label Style="{StaticResource RotuloDeCampo}"
+                                       Text="Antecipar recebíveis (o banco cobra juros)" />
+                                <l:Fichas BindableLayout.ItemsSource="{Binding Antecipacoes}" />
+                                <Button Style="{StaticResource BotaoSecundario}"
+                                        Text="{Binding RotuloDasObras, StringFormat='Mais opções · {0}'}"
+                                        Command="{Binding AlternarMaisCommand}" />
+
+                                <VerticalStackLayout Spacing="6"
+                                                     IsVisible="{Binding MostrandoMais}">
+                                    <Label Style="{StaticResource RotuloDeCampo}"
+                                           Text="Juros da antecipação (cobrados pelo banco)" />
+                                    <Picker ItemsSource="{Binding OpcoesDeJuros}"
+                                            SelectedItem="{Binding Juros}"
+                                            ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                            SemanticProperties.Description="Juros da antecipação" />
+                                    <Label Style="{StaticResource TituloDeCartao}"
+                                           Text="Premissas do cenário" />
+                                    <Label Style="{StaticResource RotuloDeCampo}"
+                                           Text="Novas medições por mês, líquido (R$ mi)" />
+                                    <Entry Style="{StaticResource CampoDigitavel}"
+                                           Keyboard="Numeric"
+                                           Text="{Binding MedicaoPorMes}"
+                                           SemanticProperties.Description="Novas medições por mês em milhões" />
+                                    <Label Style="{StaticResource RotuloDeCampo}"
+                                           Text="Gasto médio de (sem empréstimos)" />
+                                    <Picker ItemsSource="{Binding Bases}"
+                                            SelectedItem="{Binding Base}"
+                                            ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                            SemanticProperties.Description="Gasto médio de" />
+                                    <Label Style="{StaticResource RotuloDeCampo}"
+                                           Text="Atrasados" />
+                                    <Grid ColumnDefinitions="*,110"
+                                          ColumnSpacing="8">
+                                        <Picker ItemsSource="{Binding OpcoesDeAtrasados}"
+                                                SelectedItem="{Binding Atrasados}"
+                                                ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                                SemanticProperties.Description="Atrasados" />
+                                        <Picker Grid.Column="1"
+                                                ItemsSource="{Binding OpcoesDeSemanas}"
+                                                SelectedItem="{Binding Semanas}"
+                                                ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                                SemanticProperties.Description="Em quantas semanas" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="Incluir reajustes (semanas 10–13)"
+                                               VerticalOptions="Center" />
+                                        <Switch Grid.Column="1"
+                                                IsToggled="{Binding Reajustes}"
+                                                SemanticProperties.Description="Incluir reajustes" />
+                                    </Grid>
+
+                                    <BoxView Style="{StaticResource Divisoria}" />
+                                    <Label Style="{StaticResource TituloDeCartao}"
+                                           Text="Obras terminando" />
+                                    <Label Style="{StaticResource TextoSecundario}"
+                                           Text="Simulação: a partir da data de término, sai da projeção o gasto médio da obra e, se marcado, o que ela mede por mês. Não é padrão de nenhum cenário." />
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Fins}"
+                                                         IsVisible="{Binding TemFins}"
+                                                         Spacing="6">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="t:FimSimulado">
+                                                <Grid ColumnDefinitions="*,Auto"
+                                                      ColumnSpacing="8">
+                                                    <Label Style="{StaticResource Apoio}"
+                                                           Text="{Binding Texto}" />
+                                                    <Button Grid.Column="1"
+                                                            Style="{StaticResource BotaoSecundario}"
+                                                            Text="✕"
+                                                            Command="{Binding Remover}"
+                                                            SemanticProperties.Description="Remover término simulado" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                    <Label Style="{StaticResource RotuloDeCampo}"
+                                           Text="Obra" />
+                                    <Picker ItemsSource="{Binding Obras}"
+                                            SelectedItem="{Binding Obra}"
+                                            ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                            SemanticProperties.Description="Obra" />
+                                    <Label Style="{StaticResource RotuloDeCampo}"
+                                           Text="Termina em" />
+                                    <DatePicker Date="{Binding TerminaEm}"
+                                                MinimumDate="{Binding PrimeiraData}"
+                                                Format="dd/MM/yyyy"
+                                                SemanticProperties.Description="Termina em" />
+                                    <Label Style="{StaticResource RotuloDeCampo}"
+                                           Text="Contas da obra ainda vencem até (após o término)" />
+                                    <Picker ItemsSource="{Binding Pagamentos}"
+                                            SelectedItem="{Binding Pagamento}"
+                                            ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                            SemanticProperties.Description="Prazo de pagamento" />
+                                    <Label Style="{StaticResource RotuloDeCampo}"
+                                           Text="Desmobilização, em R$ mil (opcional)" />
+                                    <Entry Style="{StaticResource CampoDigitavel}"
+                                           Keyboard="Numeric"
+                                           Placeholder="0"
+                                           Text="{Binding Desmobilizacao}"
+                                           SemanticProperties.Description="Desmobilização em mil reais" />
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="Tirar também a medição dela"
+                                               VerticalOptions="Center" />
+                                        <Switch Grid.Column="1"
+                                                IsToggled="{Binding TiraMedicao}"
+                                                SemanticProperties.Description="Tirar também a medição" />
+                                    </Grid>
+                                    <Button Text="+ Simular término"
+                                            Command="{Binding AdicionarFimCommand}" />
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Bancos -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDosBancos}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Cheque especial e conta garantida · por conta, ordenado pelo uso" />
+                            <l:TrilhoDeBarra Intervalo="{Binding UsoDoLimite}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding TextoDoLimite}" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Bancos}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="t:LinhaComBarra">
+                                        <l:LinhaDaTesouraria />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding RodapeDosBancos}" />
+                            <Button Style="{StaticResource Chip}"
+                                    HorizontalOptions="Start"
+                                    Text="ⓘ Premissa"
+                                    Command="{Binding AlternarAjudaDosBancosCommand}" />
+                            <ContentView IsVisible="{Binding MostrandoAjudaDosBancos}">
+                                <c:QuadroDeDetalhe BindingContext="{Binding AjudaDosBancos}" />
+                            </ContentView>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Cascata -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDaCascata}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Do caixa de hoje até a semana 13 · cheio = está no ERP · tracejado = estimativa · toque numa barra para ver a conta" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Cascata}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="t:LinhaComBarra">
+                                        <l:LinhaDaTesouraria />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <Button Style="{StaticResource Chip}"
+                                    HorizontalOptions="Start"
+                                    Text="ⓘ Premissa"
+                                    Command="{Binding AlternarAjudaDaCascataCommand}" />
+                            <ContentView IsVisible="{Binding MostrandoAjudaDaCascata}">
+                                <c:QuadroDeDetalhe BindingContext="{Binding AjudaDaCascata}" />
+                            </ContentView>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Resultado por mês -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDoMes}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding SubtituloDoMes}" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Meses}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="t:LinhaComBarra">
+                                        <l:LinhaDaTesouraria />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Destinos -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDoDestino}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Contas lançadas para as próximas 13 semanas, por grupo" />
+                            <Label Style="{StaticResource Apoio}"
+                                   Text="Nenhuma conta lançada."
+                                   IsVisible="{Binding SemDestinos}" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Destinos}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="t:LinhaComBarra">
+                                        <l:LinhaDaTesouraria />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Memória de cálculo e premissas, por cima da tela. -->
+        <Grid IsVisible="{Binding Gaveta.Aberta}"
+              BackgroundColor="{StaticResource Bg}">
+            <Grid x:DataType="t:GavetaDaTesourariaViewModel"
+                  BindingContext="{Binding Gaveta, x:DataType=t:TesourariaViewModel}"
+                  RowDefinitions="Auto,Auto,*"
+                  Padding="12"
+                  RowSpacing="8">
+                <VerticalStackLayout Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+                        <Label Style="{StaticResource TituloDeAcesso}"
+                               Text="{Binding Titulo}"
+                               VerticalOptions="Center" />
+                        <Button Grid.Column="1"
+                                Style="{StaticResource BotaoSecundario}"
+                                Text="Fechar"
+                                Command="{Binding FecharCommand}" />
+                    </Grid>
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding Subtitulo}" />
+                </VerticalStackLayout>
+                <ScrollView Grid.Row="1"
+                            Orientation="Horizontal"
+                            IsVisible="{Binding TemAbas}">
+                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Abas}"
+                                           Spacing="6">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="t:Ficha">
+                                <Button Style="{StaticResource Chip}"
+                                        Text="{Binding Rotulo}"
+                                        Command="{Binding Escolher}"
+                                        SemanticProperties.Description="{Binding Descricao}">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button"
+                                                     Binding="{Binding Marcada}"
+                                                     Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Ink}" />
+                                            <Setter Property="TextColor" Value="{StaticResource BrandInk}" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </ScrollView>
+                <CollectionView Grid.Row="2"
+                                ItemsSource="{Binding Itens}"
+                                ItemTemplate="{StaticResource Memoria}"
+                                SelectionMode="None" />
+            </Grid>
+        </Grid>
+    </Grid>
+
+</ContentView>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Componentes.QuadroDeDetalhe"
+             x:DataType="com:Detalhe">
+
+    <!-- O que na web é dica ao passar o mouse. -->
+    <Border Style="{StaticResource QuadroDeDica}">
+        <VerticalStackLayout Spacing="4">
+            <Label Style="{StaticResource TituloDeCartao}"
+                   Text="{Binding Titulo}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Linhas}"
+                                 Spacing="3"
+                                 IsVisible="{Binding TemLinhas}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="com:LinhaDeDetalhe">
+                        <Grid ColumnDefinitions="10,*,Auto"
+                              ColumnSpacing="6">
+                            <BoxView HeightRequest="8"
+                                     WidthRequest="10"
+                                     VerticalOptions="Center"
+                                     Color="{Binding Cor, Converter={StaticResource Tokens}}" />
+                            <Label Grid.Column="1"
+                                   Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding Rotulo}" />
+                            <Label Grid.Column="2"
+                                   FontSize="{StaticResource TextoPequeno}"
+                                   FontAttributes="Bold"
+                                   Text="{Binding Valor}"
+                                   HorizontalTextAlignment="End" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Style="{StaticResource TextoSecundario}"
+                   Text="{Binding Nota}"
+                   IsVisible="{Binding TemNota}" />
+        </VerticalStackLayout>
+    </Border>
+
+</ContentView>

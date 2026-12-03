@@ -32,6 +32,19 @@
     <Color x:Key="AdministracaoBg">#F7F5FB</Color>
     <Color x:Key="AdministracaoLinha">#DDD5EE</Color>
 
+    <!-- Paleta categorica validada, ordem fixa (frontend/src/paginas/folha/folha.css) -->
+    <Color x:Key="Serie1">#2A78D6</Color>
+    <Color x:Key="Serie2">#EB6834</Color>
+    <Color x:Key="Serie3">#1BAF7A</Color>
+    <Color x:Key="Serie4">#EDA100</Color>
+    <Color x:Key="Serie5">#E87BA4</Color>
+    <Color x:Key="Serie6">#4A3AA7</Color>
+    <Color x:Key="Escritorio">#1BAF7A</Color>
+    <Color x:Key="Fora">#9AA3AE</Color>
+    <Color x:Key="Hachura">#4F5B69</Color>
+    <Color x:Key="HachuraFundo">#E4E7EB</Color>
+    <Color x:Key="Selo">#EEF0F3</Color>
+
     <!-- Portas do Inicio (frontend/src/paginas/inicio/inicio.css) -->
     <Color x:Key="DestaqueBg">#E6F1FB</Color>
     <Color x:Key="LancamentoAtivo">#C98A1A</Color>

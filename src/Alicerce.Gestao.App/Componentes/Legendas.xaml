@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<FlexLayout xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+            x:Class="Alicerce.Gestao.App.Componentes.Legendas"
+            Wrap="Wrap">
+
+    <BindableLayout.ItemTemplate>
+        <DataTemplate x:DataType="com:Legenda">
+            <HorizontalStackLayout Spacing="4"
+                                   Margin="0,0,10,4">
+                <BoxView WidthRequest="10"
+                         HeightRequest="10"
+                         CornerRadius="2"
+                         VerticalOptions="Center"
+                         Color="{Binding Cor, Converter={StaticResource Tokens}}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding Rotulo}" />
+            </HorizontalStackLayout>
+        </DataTemplate>
+    </BindableLayout.ItemTemplate>
+
+</FlexLayout>

@@ -12,3 +12,8 @@ Itens que passaram só no Windows e precisam ser conferidos no Android.
 | HTTP local em Debug (`10.0.2.2`) com a API de desenvolvimento | 1 |
 | Ocultar o conteúdo na pré-visualização de apps recentes | 1 |
 | Portas do Início: fotos, degradê, gráfico, altura fixa com fonte ampliada | 2 |
+| Teclado numérico aceita vírgula e sinal de menos nos campos de valor (saldo, ajustes, estoque) | 3 |
+| Seletor de data e listas de escolha; diálogos de confirmação; "Salvar" com o teclado aberto | 3 |
+| Fuso `America/Fortaleza` disponível no aparelho | 3 |
+| Gráfico, trilhos e memória de cálculo da Tesouraria: toque na semana, desempenho com a simulação, interruptores | 4 |
+| Gráficos da Folha: toque em um mês, rótulos com fonte ampliada, leitor de tela, desempenho da rolagem | 4 |

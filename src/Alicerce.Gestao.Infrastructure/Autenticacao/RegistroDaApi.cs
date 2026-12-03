@@ -2,8 +2,10 @@ using System.Net;
 using Alicerce.Gestao.Application.Autenticacao;
 using Alicerce.Gestao.Application.Financeiro;
 using Alicerce.Gestao.Application.Inicio;
+using Alicerce.Gestao.Application.Lancamentos.Estoques;
 using Alicerce.Gestao.Application.Lancamentos.Saldos;
 using Alicerce.Gestao.Infrastructure.Api;
+using Alicerce.Gestao.Infrastructure.Api.Grupos;
 using Alicerce.Gestao.Infrastructure.Financeiro;
 using Alicerce.Gestao.Infrastructure.Inicio;
 using Alicerce.Gestao.Infrastructure.Lancamentos;
@@ -33,9 +35,19 @@ public static class RegistroDaApi
         servicos.AddTransient<IAutenticacao, AutenticacaoApi>();
         servicos.AddTransient<ILeitorDoPainelInicial, PainelInicialNaoIntegrado>();
         servicos.AddTransient<ILeitorDaFolha, FolhaNaoIntegrada>();
+        servicos.AddTransient<ILeitorDeEstoque, EstoqueNaoIntegrado>();
+        servicos.AddTransient<IGravadorDeEstoque, EstoqueNaoIntegrado>();
         servicos.AddTransient<ILeitorDeSaldo, SaldoNaoIntegrado>();
         servicos.AddTransient<IGravadorDeSaldo, SaldoNaoIntegrado>();
         servicos.AddTransient<ICadastroDeContasBancarias, SaldoNaoIntegrado>();
-        return servicos;
+        return servicos
+            .AddApiTesouraria()
+            .AddApiContasAPagar()
+            .AddApiCarteira()
+            .AddApiCadastros()
+            .AddApiResultado()
+            .AddApiCompras()
+            .AddApiAdministracao()
+            .AddApiInicio();
     }
 }

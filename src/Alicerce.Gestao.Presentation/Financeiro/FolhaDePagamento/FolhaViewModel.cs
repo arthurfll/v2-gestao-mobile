@@ -104,6 +104,9 @@ public sealed partial class FolhaViewModel(ILeitorDaFolha leitor) : TelaViewMode
     public partial IReadOnlyList<ItemDeCem> Cem { get; set; } = [];
 
     [ObservableProperty]
+    public partial IReadOnlyList<Segmento> BarraDeCem { get; set; } = [];
+
+    [ObservableProperty]
     public partial string TotalDeCem { get; set; } = string.Empty;
 
     [ObservableProperty]
@@ -426,6 +429,7 @@ public sealed partial class FolhaViewModel(ILeitorDaFolha leitor) : TelaViewMode
         Cem = [.. partes.Select((p, i) => new ItemDeCem(
             p.Nome + (p.AParte ? " · à parte" : string.Empty), TextosDaFolha.DeCadaCem(p.SobreMedido), cores[i],
             cores[i] == "Hachura", p.AParte))];
+        BarraDeCem = [.. partes.Select((p, i) => new Segmento(p.SobreMedido, cores[i], cores[i] == "Hachura"))];
         Estrutura = TextosDaFolha.DeCadaCem(partes[0].SobreMedido + partes[1].SobreMedido);
         TotalDeCem = $"com o que fica à parte: {TextosDaFolha.DeCadaCem(partes.Sum(p => p.SobreMedido))}";
         var (ano, valor) = _analise.Depositos();

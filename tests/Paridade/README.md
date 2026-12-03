@@ -1,0 +1,9 @@
+# Paridade com a web
+
+Cada `gerar-*.mjs` roda o `desenho.ts` **original** de `v2-alicerce` (copiado para uma pasta temporária, sem
+alterar a origem) sobre dados inventados e grava dados e resultado em `tests/Dados/`. Os testes .NET comparam o
+cálculo portado com esse resultado. Rode de novo quando a tela mudar na web:
+
+```bash
+node tests/Paridade/gerar-folha.mjs <caminho do v2-alicerce> <pasta temporária>
+```

@@ -7,6 +7,14 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Tesouraria.xaml" />
+                <ResourceDictionary Source="Resources/Styles/ContasAPagar.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Carteira.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Cadastros.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Resultado.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Compras.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Administracao.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Inicio.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
