@@ -283,6 +283,40 @@
         <Setter Property="Padding" Value="{StaticResource MargemCartao}" />
     </Style>
 
+    <Style x:Key="Indicador" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+        <Setter Property="Stroke" Value="{StaticResource Line}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="Margin" Value="0,0,8,8" />
+    </Style>
+
+    <Style x:Key="ValorDeIndicador" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="Chip" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+        <Setter Property="TextColor" Value="{StaticResource Ink2}" />
+        <Setter Property="BorderColor" Value="{StaticResource Line}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="FontSize" Value="{StaticResource TextoPequeno}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+    </Style>
+
+    <Style x:Key="CampoDigitavel" TargetType="Entry">
+        <Setter Property="BackgroundColor" Value="{StaticResource Edit}" />
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource Ink3}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource AlvoDeToque}" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+    </Style>
+
     <Style x:Key="TextoDeErro" TargetType="Label">
         <Setter Property="TextColor" Value="{StaticResource Bad}" />
         <Setter Property="FontSize" Value="{StaticResource TextoNormal}" />

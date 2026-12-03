@@ -18,6 +18,10 @@
             <c:PortasDoInicio BindingContext="{Binding PainelInicial}" />
         </Grid>
 
+        <Grid x:Name="Telas"
+              Grid.Row="2"
+              IsVisible="{Binding MostrandoTela}" />
+
         <ScrollView Grid.Row="2"
                     IsVisible="{Binding MostrandoEmConstrucao}">
             <VerticalStackLayout Padding="{StaticResource MargemPagina}">

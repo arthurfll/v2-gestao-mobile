@@ -1,4 +1,6 @@
 using Alicerce.Gestao.Presentation.Autenticacao;
+using Alicerce.Gestao.Presentation.Financeiro.FolhaDePagamento;
+using Alicerce.Gestao.Presentation.Lancamentos.Saldos;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Alicerce.Gestao.Presentation.Navegacao;
@@ -10,5 +12,7 @@ public static class RegistroDeApresentacao
         .AddTransient<InicializacaoViewModel>()
         .AddTransient<EntradaViewModel>()
         .AddTransient<TrocaDeSenhaViewModel>()
-        .AddTransient<PrincipalViewModel>();
+        .AddTransient<PrincipalViewModel>()
+        .AddTelaDeSaldo()
+        .AddTelaDaFolha();
 }

@@ -1,6 +1,7 @@
 using Alicerce.Gestao.Application.Autenticacao;
 using Alicerce.Gestao.Application.Inicio;
 using Alicerce.Gestao.Application.Navegacao;
+using Alicerce.Gestao.Domain.Autenticacao;
 using Alicerce.Gestao.Domain.Navegacao;
 using Alicerce.Gestao.Presentation.Comum;
 using Alicerce.Gestao.Presentation.Inicio;
@@ -24,21 +25,30 @@ public sealed partial class PrincipalViewModel : ObservableObject
 
     private readonly IReadOnlyList<Area> _areas;
     private readonly Dictionary<string, Pagina> _ultimaPagina = new(StringComparer.Ordinal);
+    private readonly Usuario _usuario;
+    private readonly IDialogos _dialogos;
+    private readonly Dictionary<string, IModuloDeTela> _modulos;
+    private readonly Dictionary<string, TelaViewModel> _telas = new(StringComparer.Ordinal);
     private Area? _area;
 
     public PrincipalViewModel(
-        SessaoAtual sessao, MontadorDeMenu montador, Sair sair, ILeitorDoPainelInicial painel, AvisoDeAmbiente aviso)
+        SessaoAtual sessao, MontadorDeMenu montador, Sair sair, ILeitorDoPainelInicial painel, AvisoDeAmbiente aviso,
+        IEnumerable<IModuloDeTela> modulos, IDialogos dialogos)
     {
         var usuario = sessao.Usuario ?? throw new InvalidOperationException("Sem sessão para montar o menu.");
         _areas = montador.Montar(usuario);
+        _usuario = usuario;
+        _dialogos = dialogos;
+        _modulos = modulos.ToDictionary(m => m.Rota, StringComparer.Ordinal);
 
         Financeiro = Item("Financeiro", ChaveFinanceiro);
         Contratos = Item("Contratos", ChaveContratos);
         Compras = Item("Compras", ChaveCompras);
-        Inicio = new ItemDaBarra("Início", ChaveInicio, true, new RelayCommand(IrParaInicio));
-        Mais = new ItemDaBarra("Mais", "mais", true, new RelayCommand(AbrirMais));
-        MenuMais = new MaisViewModel([.. _areas.Where(a => !NaBarra.Contains(a.Icone))], usuario, sair, Abrir);
-        PainelInicial = new InicioViewModel(painel, usuario, aviso, AbrirRota);
+        Inicio = new ItemDaBarra("Início", ChaveInicio, true, new AsyncRelayCommand(() => NavegarAsync(IrParaInicio)));
+        Mais = new ItemDaBarra("Mais", "mais", true, new AsyncRelayCommand(() => NavegarAsync(AbrirMais)));
+        MenuMais = new MaisViewModel(
+            [.. _areas.Where(a => !NaBarra.Contains(a.Icone))], usuario, sair, area => _ = NavegarAsync(() => Abrir(area)));
+        PainelInicial = new InicioViewModel(painel, usuario, aviso, rota => _ = NavegarAsync(() => AbrirRota(rota)));
 
         IrParaInicio();
     }
@@ -61,7 +71,8 @@ public sealed partial class PrincipalViewModel : ObservableObject
     public partial string Titulo { get; set; } = string.Empty;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(MostrandoInicio), nameof(MostrandoEmConstrucao), nameof(MostrandoSubabas))]
+    [NotifyPropertyChangedFor(
+        nameof(MostrandoInicio), nameof(MostrandoTela), nameof(MostrandoEmConstrucao), nameof(MostrandoSubabas))]
     public partial bool MostrandoMais { get; set; }
 
     [ObservableProperty]
@@ -80,7 +91,14 @@ public sealed partial class PrincipalViewModel : ObservableObject
 
     public bool MostrandoInicio => !MostrandoMais && PaginaAtual?.Rota == ChaveInicio;
 
-    public bool MostrandoEmConstrucao => !MostrandoMais && !MostrandoInicio;
+    /// <summary>Tela portada da página aberta; cada uma guarda filtros e digitação enquanto a sessão durar.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(MostrandoTela), nameof(MostrandoEmConstrucao))]
+    public partial TelaViewModel? Tela { get; set; }
+
+    public bool MostrandoTela => !MostrandoMais && Tela is not null;
+
+    public bool MostrandoEmConstrucao => !MostrandoMais && !MostrandoInicio && Tela is null;
 
     // Área de uma página só não precisa de barra de cima.
     public bool MostrandoSubabas => !MostrandoMais && Subabas.Count > 1;
@@ -91,26 +109,43 @@ public sealed partial class PrincipalViewModel : ObservableObject
     /// <summary>Botão voltar do aparelho: fora da home, volta a ela. Na home, deixa o sistema agir.</summary>
     public bool Voltar()
     {
+        if (MostrandoTela && Tela!.Voltar())
+        {
+            return true;
+        }
+
         var naHome = Home is { } home ? !MostrandoMais && _area?.Icone == home.Icone : MostrandoMais;
         if (naHome)
         {
             return false;
         }
 
-        IrParaInicio();
+        _ = NavegarAsync(IrParaInicio);
         return true;
+    }
+
+    // Sair de um lançamento com digitação não gravada pede confirmação.
+    private async Task NavegarAsync(Action ir)
+    {
+        if (Tela is { TemAlteracaoPendente: true } tela)
+        {
+            if (!await _dialogos.ConfirmarAsync(
+                "Alterações não salvas", "Há alterações não salvas. Sair da tela mesmo assim?", "Sair", "Continuar editando"))
+            {
+                return;
+            }
+
+            tela.Descartar();
+        }
+
+        ir();
     }
 
     private ItemDaBarra Item(string titulo, string chave)
     {
         var area = _areas.FirstOrDefault(a => a.Icone == chave);
-        return new ItemDaBarra(titulo, chave, area is not null, new RelayCommand(() =>
-        {
-            if (area is not null)
-            {
-                Abrir(area);
-            }
-        }));
+        return new ItemDaBarra(titulo, chave, area is not null, new AsyncRelayCommand(
+            () => area is null ? Task.CompletedTask : NavegarAsync(() => Abrir(area))));
     }
 
     private void IrParaInicio()
@@ -147,7 +182,8 @@ public sealed partial class PrincipalViewModel : ObservableObject
         Titulo = area.Nome;
         Lancamento = area.Tipo == TipoDeArea.Lancamento;
         Administracao = area.Tipo == TipoDeArea.Administracao;
-        Subabas = [.. area.Paginas.Select(p => new SubAba(p, area.Tipo, new RelayCommand(() => Selecionar(p))))];
+        Subabas = [.. area.Paginas.Select(p => new SubAba(p, area.Tipo, new AsyncRelayCommand(
+            () => p == PaginaAtual ? Task.CompletedTask : NavegarAsync(() => Selecionar(p)))))];
         Selecionar(pagina);
         Marcar(area.Icone);
     }
@@ -160,10 +196,29 @@ public sealed partial class PrincipalViewModel : ObservableObject
         {
             aba.Selecionada = aba.Pagina == pagina;
         }
+
+        Tela = ObterTela(pagina.Rota);
+        _ = Tela?.AtivarAsync();
+    }
+
+    private TelaViewModel? ObterTela(string rota)
+    {
+        if (_telas.TryGetValue(rota, out var tela))
+        {
+            return tela;
+        }
+
+        if (!_modulos.TryGetValue(rota, out var modulo))
+        {
+            return null;
+        }
+
+        return _telas[rota] = modulo.Criar(_usuario);
     }
 
     private void AbrirMais()
     {
+        Tela = null;
         _area = null;
         MostrandoMais = true;
         Titulo = "Mais";

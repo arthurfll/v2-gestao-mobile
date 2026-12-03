@@ -9,6 +9,11 @@
     <ProjectReference Include="../../src/Alicerce.Gestao.Infrastructure/Alicerce.Gestao.Infrastructure.csproj" />
   </ItemGroup>
 
+  <!-- Saidas do TypeScript da web sobre dados sinteticos (tests/Paridade). -->
+  <ItemGroup>
+    <None Include="../Dados/*.json" LinkBase="Dados" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>

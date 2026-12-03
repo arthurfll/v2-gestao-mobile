@@ -12,17 +12,27 @@ namespace Alicerce.Gestao.Presentation.Tests;
 
 internal static class Telas
 {
-    public static PrincipalViewModel Principal(string email, bool semNumeros = false)
+    /// <summary>A composição do modo simulado, sem o aparelho.</summary>
+    public static PrincipalViewModel Principal(string email, bool semNumeros = false, DialogosFalsos? dialogos = null)
     {
-        var armazenamento = new ArmazenamentoEmMemoria();
-        var autenticacao = new AutenticacaoSimulada(armazenamento, TimeProvider.System);
-        var sessao = new SessaoAtual(new CacheDeConsultas());
-        sessao.Definir(ContasSimuladas.Todas.Single(c => c.Usuario.Email == email).Usuario);
-        var montador = new ServiceCollection().AddMenu().BuildServiceProvider().GetRequiredService<MontadorDeMenu>();
-        ILeitorDoPainelInicial painel = semNumeros
-            ? new PainelInicialNaoIntegrado()
-            : new PainelInicialSimulado(TimeProvider.System);
-        return new PrincipalViewModel(
-            sessao, montador, new Sair(autenticacao, armazenamento, sessao), painel, new AvisoDeAmbiente("teste"));
+        var servicos = new ServiceCollection()
+            .AddSimulacao()
+            .AddMenu()
+            .AddApresentacao()
+            .AddSingleton(new CacheDeConsultas())
+            .AddSingleton<SessaoAtual>()
+            .AddSingleton<IArmazenamentoDeToken, ArmazenamentoEmMemoria>()
+            .AddSingleton<IDialogos>(dialogos ?? new DialogosFalsos())
+            .AddSingleton(new AvisoDeAmbiente("teste"))
+            .AddTransient<Sair>();
+        if (semNumeros)
+        {
+            servicos.AddSingleton<ILeitorDoPainelInicial, PainelInicialNaoIntegrado>();
+        }
+
+        var provedor = servicos.BuildServiceProvider();
+        provedor.GetRequiredService<SessaoAtual>()
+            .Definir(ContasSimuladas.Todas.Single(c => c.Usuario.Email == email).Usuario);
+        return provedor.GetRequiredService<PrincipalViewModel>();
     }
 }
