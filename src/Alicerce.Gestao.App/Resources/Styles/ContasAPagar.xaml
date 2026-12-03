@@ -1,7 +1,75 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+                    xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.ContasAPagar;assembly=Alicerce.Gestao.Presentation">
 
-    <!-- Tokens e estilos exclusivos das telas do grupo ContasAPagar. -->
+    <!-- Tokens de frontend/src/paginas/contaspagar/contaspagar.css (mockup v4 aprovado em 24/09/2026). -->
+    <Color x:Key="CapEmprestimo">#184F95</Color>
+    <Color x:Key="CapFinanciamento">#3987E5</Color>
+    <Color x:Key="CapLimite">#B7791F</Color>
+    <!-- "A pagar": a mesma cor do tipo em tom claro, no lugar da hachura colorida. -->
+    <Color x:Key="CapEmprestimoAPagar">#9DB3D1</Color>
+    <Color x:Key="CapFinanciamentoAPagar">#B3D2F6</Color>
+    <Color x:Key="CapNaoAdiavel">#184F95</Color>
+    <Color x:Key="CapAtraso">#B23B2E</Color>
+    <Color x:Key="CapCritico">#D99A2B</Color>
+    <Color x:Key="CapConferir">#8D96A5</Color>
+    <Color x:Key="CapNegociavel">#3987E5</Color>
+    <Color x:Key="CapAReceber">#184F95</Color>
+    <Color x:Key="CapAviso">#8A5A00</Color>
+
+    <!-- Nome, barra e valor; tocar filtra e mostra o detalhe. -->
+    <DataTemplate x:Key="CapLinhaDeBarra"
+                  x:DataType="p:LinhaDeBarra">
+        <VerticalStackLayout>
+            <Grid MinimumHeightRequest="48">
+                <BoxView Color="{StaticResource DestaqueBg}"
+                         IsVisible="{Binding Selecionada}" />
+                <Grid ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="8"
+                      RowSpacing="3"
+                      Padding="4,6">
+                    <Label Text="{Binding Nome}"
+                           FontSize="13"
+                           LineBreakMode="TailTruncation" />
+                    <HorizontalStackLayout Grid.Column="1"
+                                           Spacing="6">
+                        <Label FontAttributes="Bold"
+                               FontSize="13"
+                               Text="{Binding Valor}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding Alerta}"
+                                             Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Style="{StaticResource TextoSecundario}"
+                               VerticalOptions="Center"
+                               Text="{Binding Complemento}" />
+                    </HorizontalStackLayout>
+                    <c:BarraProporcional Grid.Row="1"
+                                         Grid.ColumnSpan="2"
+                                         HeightRequest="10"
+                                         Partes="{Binding Barra}" />
+                    <c:BarraProporcional Grid.Row="2"
+                                         Grid.ColumnSpan="2"
+                                         HeightRequest="10"
+                                         IsVisible="{Binding TemComparacao}"
+                                         Partes="{Binding Comparacao}" />
+                </Grid>
+                <Button Style="{StaticResource BotaoDeLinha}"
+                        Command="{Binding Abrir}"
+                        SemanticProperties.Description="{Binding Descricao}"
+                        SemanticProperties.Hint="Filtra a tela e mostra o detalhe" />
+            </Grid>
+            <ContentView IsVisible="{Binding Selecionada}">
+                <c:QuadroDeDetalhe BindingContext="{Binding Detalhe}" />
+            </ContentView>
+        </VerticalStackLayout>
+    </DataTemplate>
 
 </ResourceDictionary>

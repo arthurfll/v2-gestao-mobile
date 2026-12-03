@@ -15,7 +15,7 @@ public sealed partial class ContasAPagarViewModel : TelaViewModel
     public ContasAPagarViewModel(ILeitorDasContasAPagar leitor)
     {
         _leitor = leitor;
-        Agenda = new(Abrir);
+        Agenda = new(Abrir, () => NaLista = true);
         Divida = new(Abrir);
         MontarAbas();
     }
@@ -117,9 +117,6 @@ public sealed partial class ContasAPagarViewModel : TelaViewModel
             new("Também ficam fora", "Lançamentos internos (entre empresas do grupo, crédito/débito de impostos)."),
         ],
         string.Empty, []);
-
-    [RelayCommand]
-    private void VerTitulos() => NaLista = true;
 
     private void MontarAbas()
     {

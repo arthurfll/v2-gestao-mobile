@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.ContasAPagar;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.ContasAPagar.FiltrosDaAgendaView"
+             x:DataType="p:FiltrosDaAgendaViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12"
+                             Spacing="8">
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="8">
+                <Label Style="{StaticResource TituloDeAcesso}"
+                       VerticalOptions="Center"
+                       Text="Filtros" />
+                <Button Grid.Column="1"
+                        Text="Ver resultado"
+                        Command="{Binding FecharCommand}" />
+            </Grid>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Busca" />
+                <Entry Text="{Binding Busca}"
+                       Placeholder="credor, histórico, documento…"
+                       SemanticProperties.Description="Busca" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="ERP" />
+                <Picker ItemsSource="{Binding OpcoesDeErp}"
+                        SelectedItem="{Binding Erp}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="ERP" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Obra" />
+                <Picker ItemsSource="{Binding OpcoesDeObra}"
+                        SelectedItem="{Binding Obra}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Obra" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Grupo" />
+                <Picker ItemsSource="{Binding OpcoesDeGrupo}"
+                        SelectedItem="{Binding Grupo}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Grupo" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Subgrupo" />
+                <Picker ItemsSource="{Binding OpcoesDeSubgrupo}"
+                        SelectedItem="{Binding Subgrupo}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Subgrupo" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Credor" />
+                <Picker ItemsSource="{Binding OpcoesDeCredor}"
+                        SelectedItem="{Binding Credor}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Credor" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Prioridade" />
+                <Picker ItemsSource="{Binding OpcoesDePrioridade}"
+                        SelectedItem="{Binding Prioridade}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Prioridade" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Valor do título" />
+                <Picker ItemsSource="{Binding OpcoesDeValor}"
+                        SelectedItem="{Binding Valor}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Valor do título" />
+            </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="8"
+                  IsVisible="{Binding FaixaLivre}">
+                <Entry Style="{StaticResource CampoDigitavel}"
+                       Keyboard="Numeric"
+                       Placeholder="de R$"
+                       Text="{Binding Minimo}"
+                       SemanticProperties.Description="Valor mínimo" />
+                <Entry Grid.Column="1"
+                       Style="{StaticResource CampoDigitavel}"
+                       Keyboard="Numeric"
+                       Placeholder="até R$"
+                       Text="{Binding Maximo}"
+                       SemanticProperties.Description="Valor máximo" />
+            </Grid>
+            <Button Style="{StaticResource BotaoSecundario}"
+                    Text="Limpar filtros"
+                    Command="{Binding LimparCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

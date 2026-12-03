@@ -7,7 +7,9 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Escolhas.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Tesouraria.xaml" />
+                <ResourceDictionary Source="Resources/Styles/FluxoDeCaixa.xaml" />
                 <ResourceDictionary Source="Resources/Styles/ContasAPagar.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Carteira.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Cadastros.xaml" />

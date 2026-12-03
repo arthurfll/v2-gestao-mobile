@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.FluxoDeCaixa;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.FluxoDeCaixa.ResumoDoFluxoView"
+             x:DataType="p:ResumoDoFluxoViewModel">
+
+    <VerticalStackLayout Spacing="12">
+        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Indicadores}"
+                             Spacing="8">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="com:IndicadorViewModel">
+                    <c:CartaoDeIndicador />
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="{Binding TituloDoMensal}" />
+                <c:Legendas BindableLayout.ItemsSource="{Binding LegendasDoMensal}" />
+                <Button Style="{StaticResource Chip}"
+                        HorizontalOptions="Start"
+                        Text="{Binding RotuloDaComparacao}"
+                        Command="{Binding CompararCommand}" />
+                <c:BarrasEmpilhadas HeightRequest="220"
+                                    Dados="{Binding Mensal}"
+                                    Selecionar="{Binding SelecionarMesCommand}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="Toque em um mês para ver o detalhe. * mês parcial. Na comparação, a linha tracejada é o mesmo mês do ano anterior." />
+                <VerticalStackLayout Spacing="8"
+                                     IsVisible="{Binding TemMes}">
+                    <c:QuadroDeDetalhe BindingContext="{Binding DetalheDoMes}" />
+                    <Button Text="{Binding RotuloDoFiltroDoMes}"
+                            IsVisible="{Binding PodeFiltrarOMes}"
+                            Command="{Binding FiltrarOMesCommand}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="{Binding TituloDoAcumulado}" />
+                <FlexLayout BindableLayout.ItemsSource="{Binding EscolhasDoAcumulado}"
+                            BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                            IsVisible="{Binding TemEscolhaDoAcumulado}"
+                            Wrap="Wrap" />
+                <c:Legendas BindableLayout.ItemsSource="{Binding LegendasDoAcumulado}" />
+                <c:LinhasNoTempo HeightRequest="200"
+                                 Dados="{Binding Acumulado}"
+                                 Selecionar="{Binding SelecionarPontoCommand}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="Começa em zero em 1º de janeiro; não é saldo bancário. Toque em um mês." />
+                <ContentView IsVisible="{Binding TemPonto}">
+                    <c:QuadroDeDetalhe BindingContext="{Binding DetalheDoPonto}" />
+                </ContentView>
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+
+</ContentView>

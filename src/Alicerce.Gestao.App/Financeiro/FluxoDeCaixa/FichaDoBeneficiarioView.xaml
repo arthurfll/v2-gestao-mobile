@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.FluxoDeCaixa;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.FluxoDeCaixa.FichaDoBeneficiarioView"
+             x:DataType="p:FluxoDeCaixaViewModel">
+
+    <ContentView.Resources>
+        <DataTemplate x:Key="Barra"
+                      x:DataType="p:BarraDaFicha">
+            <VerticalStackLayout Spacing="2">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8">
+                    <Label FontSize="13"
+                           Text="{Binding Nome}" />
+                    <Label Grid.Column="1"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           Text="{Binding Valor}" />
+                </Grid>
+                <c:BarraProporcional HeightRequest="8"
+                                     Partes="{Binding Barra}" />
+            </VerticalStackLayout>
+        </DataTemplate>
+    </ContentView.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12"
+                             Spacing="12">
+        <Grid ColumnDefinitions="*,Auto"
+              ColumnSpacing="8">
+            <Label Style="{StaticResource TituloDeAcesso}"
+                   VerticalOptions="Center"
+                   Text="{Binding Ficha.Nome}" />
+            <Button Grid.Column="1"
+                    Style="{StaticResource BotaoSecundario}"
+                    Text="Fechar"
+                    Command="{Binding FecharFichaCommand}" />
+        </Grid>
+            <Label Style="{StaticResource TextoSecundario}"
+                   Text="{Binding Ficha.Identificacao}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ficha.Quadros}"
+                                 Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="p:QuadroDaFicha">
+                        <Border Style="{StaticResource Indicador}"
+                                Margin="0">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Style="{StaticResource Sobrelinha}"
+                                       Text="{Binding Rotulo}" />
+                                <Label Style="{StaticResource ValorDeIndicador}"
+                                       Text="{Binding Valor}" />
+                                <Label Style="{StaticResource TextoSecundario}"
+                                       Text="{Binding Contexto}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="Mês a mês (desde jan/25)" />
+                    <c:BarrasEmpilhadas HeightRequest="150"
+                                        Dados="{Binding Ficha.MesAMes}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="Por obra (período)" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ficha.PorObra}"
+                                         BindableLayout.ItemTemplate="{StaticResource Barra}"
+                                         Spacing="6" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="Por tipo de gasto (período)" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ficha.PorTipo}"
+                                         BindableLayout.ItemTemplate="{StaticResource Barra}"
+                                         Spacing="6" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="Lançamentos do período" />
+                    <Label Style="{StaticResource Apoio}"
+                           Text="Nada no período."
+                           IsVisible="{Binding Ficha.SemPagamentoNoPeriodo, FallbackValue=False}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ficha.Lancamentos}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="p:ItemDeLancamento">
+                                <VerticalStackLayout Padding="0,6,0,0"
+                                                     Spacing="2">
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          ColumnSpacing="8">
+                                        <Label Style="{StaticResource TextoSecundario}"
+                                               Text="{Binding Data}" />
+                                        <Label Grid.Column="1"
+                                               FontAttributes="Bold"
+                                               Text="{Binding Valor}" />
+                                    </Grid>
+                                    <Label FontSize="13"
+                                           Text="{Binding Nome}" />
+                                    <Label Style="{StaticResource TextoSecundario}"
+                                           Text="{Binding Historico}" />
+                                    <BoxView Style="{StaticResource DivisoriaSuave}"
+                                             Margin="0,4,0,0" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

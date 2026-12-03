@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.ContasAPagar;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.ContasAPagar.ListaDaDividaView"
+             x:DataType="p:DividaViewModel">
+
+    <Grid RowDefinitions="Auto,*"
+          RowSpacing="6">
+        <VerticalStackLayout Padding="12,4,12,0"
+                             Spacing="6">
+            <Label Style="{StaticResource TituloDeCartao}"
+                   Text="{Binding TituloDosContratos}" />
+            <Button Style="{StaticResource Chip}"
+                    HorizontalOptions="Start"
+                    Text="{Binding CredorEscolhido}"
+                    IsVisible="{Binding TemCredor}"
+                    Command="{Binding TodosOsCredoresCommand}" />
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="6">
+                <Picker ItemsSource="{Binding Colunas}"
+                        SelectedItem="{Binding Coluna}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Ordenar por" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource Chip}"
+                        Text="{Binding RotuloDoSentido}"
+                        Command="{Binding InverterOrdemCommand}" />
+            </Grid>
+            <Label Style="{StaticResource TextoSecundario}"
+                   Text="Taxa, saldo devedor e juros são estimativas pelo histórico. * tipo diferente do ERP." />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Contratos}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Style="{StaticResource Apoio}"
+                       Padding="12"
+                       Text="Nenhum contrato com esse filtro." />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="p:ItemDeContrato">
+                    <Grid BackgroundColor="{StaticResource Card}">
+                        <BoxView Color="{StaticResource LancamentoBg}"
+                                 IsVisible="{Binding EhLimite}" />
+                        <VerticalStackLayout Padding="12,8,12,0"
+                                             Spacing="2">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="8">
+                                <Label FontAttributes="Bold"
+                                       Text="{Binding Credor}" />
+                                <Label Grid.Column="1"
+                                       FontAttributes="Bold"
+                                       Text="{Binding APagar}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding ComVencidas}"
+                                                     Value="True">
+                                            <Setter Property="TextColor" Value="{StaticResource CapAviso}" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding LimiteNoFim}"
+                                                     Value="True">
+                                            <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Grid>
+                            <Label Style="{StaticResource Apoio}"
+                                   MaxLines="2"
+                                   LineBreakMode="TailTruncation"
+                                   Text="{Binding Contrato}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding Condicoes}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding Valores}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding Proxima}" />
+                            <BoxView Style="{StaticResource DivisoriaSuave}"
+                                     Margin="0,6,0,0" />
+                        </VerticalStackLayout>
+                        <Button Style="{StaticResource BotaoDeLinha}"
+                                Command="{Binding Abrir}"
+                                SemanticProperties.Description="{Binding Descricao}"
+                                SemanticProperties.Hint="Abre o contrato" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentView>

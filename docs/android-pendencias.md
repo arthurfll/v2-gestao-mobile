@@ -17,3 +17,6 @@ Itens que passaram só no Windows e precisam ser conferidos no Android.
 | Fuso `America/Fortaleza` disponível no aparelho | 3 |
 | Gráfico, trilhos e memória de cálculo da Tesouraria: toque na semana, desempenho com a simulação, interruptores | 4 |
 | Gráficos da Folha: toque em um mês, rótulos com fonte ampliada, leitor de tela, desempenho da rolagem | 4 |
+
+## Contas a pagar e Fluxo de caixa
+Ver a seção "Android (a verificar)" de `docs/telas/contaspagar.md` e `docs/telas/fluxo.md`.

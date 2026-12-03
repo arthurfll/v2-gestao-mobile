@@ -37,7 +37,8 @@ public sealed class ContasAPagarSimuladas(SessaoAtual sessao, TimeProvider relog
     private static DadosDasContasAPagar Gerar(DateOnly hoje)
     {
         var sorteio = new Sorteio(23);
-        int Inteiro(int minimo, int maximo) => (int)Math.Floor(sorteio.Entre(minimo, maximo));
+        // O sorteio arredonda em centavos e pode devolver o próprio máximo, que aqui é exclusivo.
+        int Inteiro(int minimo, int maximo) => Math.Min((int)Math.Floor(sorteio.Entre(minimo, maximo)), maximo - 1);
         var titulos = new List<Titulo>();
         for (var i = 0; i < 700; i++)
         {

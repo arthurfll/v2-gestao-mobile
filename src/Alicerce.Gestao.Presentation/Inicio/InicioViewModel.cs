@@ -83,7 +83,7 @@ public sealed partial class InicioViewModel : ObservableObject
             numero, "Financeiro", "Fluxo de caixa, tesouraria, contas a pagar e impostos.", "POSIÇÃO BANCÁRIA HOJE",
             Abrir("tesouraria"))
         {
-            Atalhos = [new("Tesouraria", Abrir("tesouraria")), new("Contas a pagar (em breve)", null)],
+            Atalhos = [new("Tesouraria", Abrir("tesouraria")), new("Contas a pagar", Abrir("contaspagar"))],
         };
 
         if (r is null)

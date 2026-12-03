@@ -28,15 +28,19 @@ public sealed partial class AgendaViewModel : ObservableObject
     private bool _montando;
     private bool _todasAsPartes;
 
-    public AgendaViewModel(Action<Ficha> abrirFicha)
+    public AgendaViewModel(Action<Ficha> abrirFicha, Action verTitulos)
     {
         _abrirFicha = abrirFicha;
+        VerTitulosCommand = new RelayCommand(verTitulos);
         Filtros = new(() => Estado, Mudar);
     }
 
     public EstadoDaAgenda Estado { get; private set; } = new();
 
     public FiltrosDaAgendaViewModel Filtros { get; }
+
+    /// <summary>Leva à aba da lista, com a barra escolhida.</summary>
+    public IRelayCommand VerTitulosCommand { get; }
 
     public IReadOnlyList<Legenda> LegendasDePrioridade => CoresDasContasAPagar.LegendasDePrioridade;
 
@@ -51,6 +55,9 @@ public sealed partial class AgendaViewModel : ObservableObject
 
     [ObservableProperty]
     public partial bool MostrandoCaixa { get; set; }
+
+    [ObservableProperty]
+    public partial string ExplicacaoDoCaixa { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial IReadOnlyList<Escolha> EscolhasDePeriodo { get; set; } = [];
@@ -281,6 +288,7 @@ public sealed partial class AgendaViewModel : ObservableObject
                     : new RelayCommand(() => MostrandoCaixa = !MostrandoCaixa),
             }),
         ];
+        ExplicacaoDoCaixa = Cartoes[^1].Nota ?? string.Empty;
         EscolhasDePeriodo =
         [
             .. NomesDosPeriodos.Select(p => new Escolha(p.Nome, Estado.Periodo == p.Chave, new RelayCommand(() => EscolherPeriodo(p.Chave)))),

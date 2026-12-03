@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.ContasAPagar;assembly=Alicerce.Gestao.Presentation"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Financeiro.ContasAPagar"
+             x:Class="Alicerce.Gestao.App.Financeiro.ContasAPagar.ResumoDaAgendaView"
+             x:DataType="p:AgendaViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12,4,12,12"
+                             Spacing="12">
+            <Label Style="{StaticResource Apoio}"
+                   Text="{Binding Manchete}" />
+            <Label Style="{StaticResource TextoSecundario}"
+                   Text="{Binding DetalheDaManchete}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Cartoes}"
+                                 Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="p:CartaoDaAgenda">
+                        <VerticalStackLayout Spacing="4">
+                            <Border Style="{StaticResource Indicador}"
+                                    Margin="0">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                                 Binding="{Binding Marcado}"
+                                                 Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Ink}" />
+                                        <Setter Property="StrokeThickness" Value="2" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Grid>
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Style="{StaticResource Sobrelinha}"
+                                               Text="{Binding Rotulo}" />
+                                        <Label Style="{StaticResource ValorDeIndicador}"
+                                               Text="{Binding Valor}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding EmAviso}"
+                                                             Value="True">
+                                                    <Setter Property="TextColor" Value="{StaticResource CapAviso}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Style="{StaticResource TextoSecundario}"
+                                               Text="{Binding Contexto}" />
+                                    </VerticalStackLayout>
+                                    <Button Style="{StaticResource BotaoDeLinha}"
+                                            Command="{Binding Tocar}"
+                                            SemanticProperties.Description="{Binding Descricao}" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Border Style="{StaticResource QuadroDeDica}"
+                    IsVisible="{Binding MostrandoCaixa}">
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding ExplicacaoDoCaixa}" />
+            </Border>
+
+            <VerticalStackLayout Spacing="2">
+                <FlexLayout BindableLayout.ItemsSource="{Binding EscolhasDePeriodo}"
+                            BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                            Wrap="Wrap" />
+                <FlexLayout Wrap="Wrap">
+                    <Button Style="{StaticResource Chip}"
+                            Margin="0,0,6,6"
+                            Text="{Binding RotuloDasDatas}"
+                            Command="{Binding AlternarDatasCommand}"
+                            SemanticProperties.Hint="Escolhe um período por datas" />
+                    <Button Style="{StaticResource Chip}"
+                            Margin="0,0,6,6"
+                            Text="{Binding RotuloDoDiaUtil}"
+                            Command="{Binding AlternarDiaUtilCommand}" />
+                    <Button Style="{StaticResource Chip}"
+                            Margin="0,0,6,6"
+                            Text="{Binding Filtros.Botao}"
+                            Command="{Binding Filtros.AbrirCommand}" />
+                </FlexLayout>
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding ExplicacaoDoDiaUtil}" />
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="8"
+                      IsVisible="{Binding EscolhendoDatas}">
+                    <VerticalStackLayout>
+                        <Label Style="{StaticResource RotuloDeCampo}"
+                               Text="De" />
+                        <DatePicker Date="{Binding De}"
+                                    Format="dd/MM/yyyy"
+                                    TextColor="{StaticResource Ink}"
+                                    SemanticProperties.Description="Data inicial" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Style="{StaticResource RotuloDeCampo}"
+                               Text="Até" />
+                        <DatePicker Date="{Binding Ate}"
+                                    Format="dd/MM/yyyy"
+                                    TextColor="{StaticResource Ink}"
+                                    SemanticProperties.Description="Data final" />
+                    </VerticalStackLayout>
+                </Grid>
+                <Border Style="{StaticResource AvisoInformativo}"
+                        IsVisible="{Binding Filtros.TemLigados}">
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+                        <Label Style="{StaticResource TextoSecundario}"
+                               VerticalOptions="Center"
+                               Text="{Binding Filtros.Ligados}" />
+                        <Button Grid.Column="1"
+                                Style="{StaticResource BotaoSecundario}"
+                                Text="Limpar"
+                                Command="{Binding Filtros.LimparCommand}" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Quanto vence / vencidos por credor -->
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="{Binding TituloDoGrafico}" />
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding DicaDoGrafico}" />
+
+                    <VerticalStackLayout Spacing="8"
+                                         IsVisible="{Binding MostrandoGrafico}">
+                        <c:Legendas BindableLayout.ItemsSource="{Binding LegendasDePrioridade}" />
+                        <Label Style="{StaticResource Apoio}"
+                               Text="Nada a vencer neste período."
+                               IsVisible="{Binding SemBarras}" />
+                        <c:BarrasEmpilhadas HeightRequest="220"
+                                            Dados="{Binding Grafico}"
+                                            Selecionar="{Binding SelecionarBarraCommand}" />
+                        <Label Style="{StaticResource TextoSecundario}"
+                               FontAttributes="Bold"
+                               Text="{Binding AvisoDoCaixa}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding PassaDoCaixa}"
+                                             Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Picker ItemsSource="{Binding OpcoesDeBarra}"
+                                SelectedItem="{Binding Barra}"
+                                ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                TextColor="{StaticResource Ink}"
+                                SemanticProperties.Description="Escolher um período do gráfico" />
+                        <VerticalStackLayout Spacing="8"
+                                             IsVisible="{Binding TemBarra}">
+                            <c:QuadroDeDetalhe BindingContext="{Binding DetalheDaBarra}" />
+                            <Button Text="Ver só estes títulos"
+                                    Command="{Binding VerTitulosCommand}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6"
+                                         IsVisible="{Binding MostrandoVencidos}">
+                        <Grid ColumnDefinitions="*,*,*,*"
+                              ColumnSpacing="3">
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   HorizontalTextAlignment="Center"
+                                   Text="até 7 d" />
+                            <Label Grid.Column="1"
+                                   Style="{StaticResource TextoSecundario}"
+                                   HorizontalTextAlignment="Center"
+                                   Text="8–30 d" />
+                            <Label Grid.Column="2"
+                                   Style="{StaticResource TextoSecundario}"
+                                   HorizontalTextAlignment="Center"
+                                   Text="31–90 d" />
+                            <Label Grid.Column="3"
+                                   Style="{StaticResource TextoSecundario}"
+                                   HorizontalTextAlignment="Center"
+                                   Text="+90 d" />
+                        </Grid>
+                        <Label Style="{StaticResource Apoio}"
+                               Text="Nada vencido com esses filtros."
+                               IsVisible="{Binding SemVencidos}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Vencidos}"
+                                             Spacing="4">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="p:LinhaDeCalor">
+                                    <VerticalStackLayout>
+                                        <Grid MinimumHeightRequest="48">
+                                            <BoxView Color="{StaticResource DestaqueBg}"
+                                                     IsVisible="{Binding Selecionada}" />
+                                            <VerticalStackLayout Padding="0,4"
+                                                                 Spacing="3">
+                                                <Grid ColumnDefinitions="*,Auto"
+                                                      ColumnSpacing="8">
+                                                    <Label FontSize="13"
+                                                           LineBreakMode="TailTruncation"
+                                                           Text="{Binding Nome}" />
+                                                    <Label Grid.Column="1"
+                                                           FontSize="13"
+                                                           FontAttributes="Bold"
+                                                           Text="{Binding Total}" />
+                                                </Grid>
+                                                <Grid ColumnDefinitions="*,*,*,*"
+                                                      ColumnSpacing="3">
+                                                    <l:CelulaDeCalorView BindingContext="{Binding Ate7}" />
+                                                    <l:CelulaDeCalorView Grid.Column="1"
+                                                           BindingContext="{Binding Ate30}" />
+                                                    <l:CelulaDeCalorView Grid.Column="2"
+                                                           BindingContext="{Binding Ate90}" />
+                                                    <l:CelulaDeCalorView Grid.Column="3"
+                                                           BindingContext="{Binding Mais90}" />
+                                                </Grid>
+                                            </VerticalStackLayout>
+                                            <Button Style="{StaticResource BotaoDeLinha}"
+                                                    Command="{Binding Abrir}"
+                                                    SemanticProperties.Description="{Binding Descricao}"
+                                                    SemanticProperties.Hint="Filtra a tela por este credor e mostra o detalhe" />
+                                        </Grid>
+                                        <ContentView IsVisible="{Binding Selecionada}">
+                                            <c:QuadroDeDetalhe BindingContext="{Binding Detalhe}" />
+                                        </ContentView>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding RodapeDosVencidos}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Para onde vai -->
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="Para onde vai" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding EscolhasDeDimensao}"
+                            BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                            Wrap="Wrap" />
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding ResumoDeOnde}" />
+                    <Label Style="{StaticResource Apoio}"
+                           Text="Nada com esses filtros."
+                           IsVisible="{Binding SemOnde}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Onde}"
+                                         BindableLayout.ItemTemplate="{StaticResource CapLinhaDeBarra}" />
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding NotaDeOnde}" />
+                    <Button Style="{StaticResource BotaoSecundario}"
+                            Text="{Binding RotuloDeMaisPartes}"
+                            IsVisible="{Binding TemMaisPartes}"
+                            Command="{Binding AlternarPartesCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

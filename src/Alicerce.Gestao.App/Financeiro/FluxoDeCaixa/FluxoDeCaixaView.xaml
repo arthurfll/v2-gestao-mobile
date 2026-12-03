@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.FluxoDeCaixa;assembly=Alicerce.Gestao.Presentation"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Financeiro.FluxoDeCaixa"
+             x:Class="Alicerce.Gestao.App.Financeiro.FluxoDeCaixa.FluxoDeCaixaView"
+             x:DataType="p:FluxoDeCaixaViewModel">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,*">
+            <VerticalStackLayout Padding="8,8,8,0">
+                <c:EstadoDeTela />
+                <VerticalStackLayout IsVisible="{Binding TemDados}">
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Periodo.Anos}"
+                                BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                                Wrap="Wrap" />
+                    <FlexLayout Wrap="Wrap">
+                        <Button Style="{StaticResource Chip}"
+                                Margin="0,0,6,6"
+                                Text="{Binding Periodo.Rotulo}"
+                                IsEnabled="{Binding Periodo.PodeEscolher}"
+                                Command="{Binding Periodo.AlternarCommand}" />
+                        <Button Style="{StaticResource Chip}"
+                                Margin="0,0,6,6"
+                                Text="{Binding BotaoDeFiltros}"
+                                Command="{Binding Filtros.AbrirCommand}" />
+                    </FlexLayout>
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Abas}"
+                                BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                                Wrap="Wrap" />
+                    <Border Style="{StaticResource AvisoInformativo}"
+                            Padding="8"
+                            Margin="0,0,0,6"
+                            IsVisible="{Binding TemLigados}">
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="8">
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   VerticalOptions="Center"
+                                   Text="{Binding Ligados}" />
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource BotaoSecundario}"
+                                    Text="Limpar"
+                                    Command="{Binding LimparTudoCommand}" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <Grid Grid.Row="1"
+                  IsVisible="{Binding TemDados}">
+                <ScrollView IsVisible="{Binding NoResumo}">
+                    <VerticalStackLayout Padding="12,4,12,12"
+                                         Spacing="12">
+                        <Label Style="{StaticResource Apoio}"
+                               Text="{Binding Manchete}" />
+                        <Button Style="{StaticResource Chip}"
+                                HorizontalOptions="Start"
+                                Text="ⓘ caixa real · sem transferências internas"
+                                Command="{Binding ExplicarCommand}" />
+                        <Border Style="{StaticResource QuadroDeDica}"
+                                IsVisible="{Binding Explicando}">
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding Explicacao}" />
+                        </Border>
+                        <l:ResumoDoFluxoView BindingContext="{Binding Resumo}" />
+                    </VerticalStackLayout>
+                </ScrollView>
+                <Grid IsVisible="{Binding NoDetalhamento}">
+                    <l:DetalhamentoView BindingContext="{Binding Detalhamento}" />
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Período, por cima da tela. -->
+        <Grid IsVisible="{Binding Periodo.Escolhendo}"
+              BackgroundColor="{StaticResource Bg}">
+            <l:PeriodoDoFluxoView BindingContext="{Binding Periodo}" />
+        </Grid>
+
+        <Grid IsVisible="{Binding Filtros.Abertos}"
+              BackgroundColor="{StaticResource Bg}">
+            <l:FiltrosDoFluxoView />
+        </Grid>
+
+        <!-- Uma linha do detalhamento, coluna a coluna. -->
+        <Grid IsVisible="{Binding TemLinha}"
+              BackgroundColor="{StaticResource Bg}">
+            <ScrollView>
+                <VerticalStackLayout Padding="12"
+                                     Spacing="8">
+        <Grid ColumnDefinitions="*,Auto"
+              ColumnSpacing="8">
+            <Label Style="{StaticResource TituloDeAcesso}"
+                   VerticalOptions="Center"
+                   Text="{Binding Linha.Titulo}" />
+            <Button Grid.Column="1"
+                    Style="{StaticResource BotaoSecundario}"
+                    Text="Fechar"
+                    Command="{Binding FecharLinhaCommand}" />
+        </Grid>
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding Linha.Resumo}" />
+                    <Button Text="Ficha do beneficiário"
+                            IsVisible="{Binding Linha.TemFicha, FallbackValue=False}"
+                            Command="{Binding Linha.AbrirFicha}" />
+                    <Border Style="{StaticResource CartaoDeLista}">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Linha.Colunas}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="p:ValorDaColuna">
+                                    <Grid MinimumHeightRequest="48">
+                                        <VerticalStackLayout Padding="12,6,12,0"
+                                                             Spacing="2">
+                                            <Grid ColumnDefinitions="*,Auto,Auto"
+                                                  ColumnSpacing="8">
+                                                <Label Text="{Binding Coluna}" />
+                                                <Label Grid.Column="1"
+                                                       FontAttributes="Bold"
+                                                       Text="{Binding Valor}" />
+                                                <Label Grid.Column="2"
+                                                       Style="{StaticResource TextoSecundario}"
+                                                       Text="›"
+                                                       IsVisible="{Binding TemLancamentos}" />
+                                            </Grid>
+                                            <Label Style="{StaticResource TextoSecundario}"
+                                                   Text="{Binding AnoAnterior}"
+                                                   IsVisible="{Binding TemAnoAnterior}" />
+                                            <BoxView Style="{StaticResource DivisoriaSuave}"
+                                                     Margin="0,4,0,0" />
+                                        </VerticalStackLayout>
+                                        <Button Style="{StaticResource BotaoDeLinha}"
+                                                IsVisible="{Binding TemLancamentos}"
+                                                Command="{Binding Abrir}"
+                                                SemanticProperties.Description="{Binding Descricao}"
+                                                SemanticProperties.Hint="Abre os lançamentos" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Lançamentos por trás de um número. -->
+        <Grid IsVisible="{Binding TemGaveta}"
+              RowDefinitions="Auto,*"
+              BackgroundColor="{StaticResource Bg}">
+            <VerticalStackLayout Padding="12,12,12,6"
+                                 Spacing="4">
+        <Grid ColumnDefinitions="*,Auto"
+              ColumnSpacing="8">
+            <Label Style="{StaticResource TituloDeAcesso}"
+                   VerticalOptions="Center"
+                   Text="Lançamentos" />
+            <Button Grid.Column="1"
+                    Style="{StaticResource BotaoSecundario}"
+                    Text="Fechar"
+                    Command="{Binding FecharGavetaCommand}" />
+        </Grid>
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding Gaveta.Titulo}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding Gaveta.Nota}"
+                       IsVisible="{Binding Gaveta.TemNota, FallbackValue=False}" />
+            </VerticalStackLayout>
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Gaveta.Itens}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Style="{StaticResource Apoio}"
+                           Padding="12"
+                           Text="Nenhum lançamento." />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="p:ItemDeLancamento">
+                        <Grid BackgroundColor="{StaticResource Card}">
+                            <VerticalStackLayout Padding="12,8,12,0"
+                                                 Spacing="2">
+                                <Grid ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="8">
+                                    <Label Style="{StaticResource TextoSecundario}"
+                                           Text="{Binding Data}" />
+                                    <Label Grid.Column="1"
+                                           FontAttributes="Bold"
+                                           Text="{Binding Valor}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding Entrada}"
+                                                         Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource Good}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Grid>
+                                <Label Text="{Binding Nome}" />
+                                <Label Style="{StaticResource TextoSecundario}"
+                                       Text="{Binding Origem}" />
+                                <Label Style="{StaticResource TextoSecundario}"
+                                       Text="{Binding Historico}" />
+                                <Label Style="{StaticResource TextoSecundario}"
+                                       Text="Toque para ver a ficha do beneficiário ›"
+                                       IsVisible="{Binding TemFicha}" />
+                                <BoxView Style="{StaticResource DivisoriaSuave}"
+                                         Margin="0,6,0,0" />
+                            </VerticalStackLayout>
+                            <Button Style="{StaticResource BotaoDeLinha}"
+                                    IsVisible="{Binding TemFicha}"
+                                    Command="{Binding Abrir}"
+                                    SemanticProperties.Description="{Binding Descricao}"
+                                    SemanticProperties.Hint="Abre a ficha do beneficiário" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Grid IsVisible="{Binding TemFicha}"
+              BackgroundColor="{StaticResource Bg}">
+            <l:FichaDoBeneficiarioView />
+        </Grid>
+    </Grid>
+
+</ContentView>

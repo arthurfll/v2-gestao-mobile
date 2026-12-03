@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace Alicerce.Gestao.Presentation.Financeiro.ContasAPagar;
+namespace Alicerce.Gestao.Presentation.Comum;
 
 /// <summary>Um botão de um grupo em que só um fica marcado.</summary>
 public sealed record Escolha(string Rotulo, bool Marcada, ICommand Escolher)

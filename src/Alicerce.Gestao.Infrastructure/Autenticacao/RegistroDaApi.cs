@@ -35,6 +35,7 @@ public static class RegistroDaApi
         servicos.AddTransient<IAutenticacao, AutenticacaoApi>();
         servicos.AddTransient<ILeitorDoPainelInicial, PainelInicialNaoIntegrado>();
         servicos.AddTransient<ILeitorDaFolha, FolhaNaoIntegrada>();
+        servicos.AddTransient<ILeitorDoFluxoDeCaixa, FluxoDeCaixaNaoIntegrado>();
         servicos.AddTransient<ILeitorDeEstoque, EstoqueNaoIntegrado>();
         servicos.AddTransient<IGravadorDeEstoque, EstoqueNaoIntegrado>();
         servicos.AddTransient<ILeitorDeSaldo, SaldoNaoIntegrado>();

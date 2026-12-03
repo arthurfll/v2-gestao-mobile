@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.ContasAPagar;assembly=Alicerce.Gestao.Presentation"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Financeiro.ContasAPagar"
+             x:Class="Alicerce.Gestao.App.Financeiro.ContasAPagar.ListaDaAgendaView"
+             x:DataType="p:AgendaViewModel">
+
+    <ContentView.Resources>
+        <l:ModeloDaAgenda x:Key="Agenda">
+            <l:ModeloDaAgenda.Dia>
+                <DataTemplate x:DataType="p:ItemDaAgenda">
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8"
+                          Padding="12,8"
+                          BackgroundColor="{StaticResource Card2}">
+                        <Label FontAttributes="Bold"
+                               FontSize="13"
+                               Text="{Binding Cabecalho}" />
+                        <Label Grid.Column="1"
+                               FontAttributes="Bold"
+                               FontSize="13"
+                               Text="{Binding Valor}" />
+                    </Grid>
+                </DataTemplate>
+            </l:ModeloDaAgenda.Dia>
+            <l:ModeloDaAgenda.Titulo>
+                <DataTemplate x:DataType="p:ItemDaAgenda">
+                    <Grid BackgroundColor="{StaticResource Card}">
+                        <VerticalStackLayout Padding="12,8,12,0"
+                                             Spacing="2">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="8">
+                                <Label Text="{Binding Credor}"
+                                       LineBreakMode="TailTruncation" />
+                                <Label Grid.Column="1"
+                                       FontAttributes="Bold"
+                                       Text="{Binding Valor}" />
+                            </Grid>
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   LineBreakMode="TailTruncation">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Cabecalho}" />
+                                        <Span Text=" · " />
+                                        <Span Text="{Binding Origem}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   MaxLines="1"
+                                   LineBreakMode="TailTruncation"
+                                   Text="{Binding Historico}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Vencido sem baixa"
+                                   TextColor="{StaticResource CapAviso}"
+                                   IsVisible="{Binding Vencido}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding Parcial}"
+                                   IsVisible="{Binding EhParcial}" />
+                            <BoxView Style="{StaticResource DivisoriaSuave}"
+                                     Margin="0,6,0,0" />
+                        </VerticalStackLayout>
+                        <Button Style="{StaticResource BotaoDeLinha}"
+                                Command="{Binding Abrir}"
+                                SemanticProperties.Description="{Binding Descricao}"
+                                SemanticProperties.Hint="Abre o título" />
+                    </Grid>
+                </DataTemplate>
+            </l:ModeloDaAgenda.Titulo>
+        </l:ModeloDaAgenda>
+    </ContentView.Resources>
+
+    <Grid RowDefinitions="Auto,*"
+          RowSpacing="6">
+        <VerticalStackLayout Padding="12,4,12,0"
+                             Spacing="6">
+            <Label Style="{StaticResource TituloDeCartao}"
+                   Text="{Binding TituloDaLista}" />
+            <Grid ColumnDefinitions="*,Auto,Auto"
+                  ColumnSpacing="6">
+                <Picker ItemsSource="{Binding Colunas}"
+                        SelectedItem="{Binding Coluna}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Ordenar por" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource Chip}"
+                        Text="{Binding RotuloDoSentido}"
+                        Command="{Binding InverterOrdemCommand}" />
+                <Button Grid.Column="2"
+                        Style="{StaticResource Chip}"
+                        Text="{Binding Filtros.Botao}"
+                        Command="{Binding Filtros.AbrirCommand}" />
+            </Grid>
+            <Label Style="{StaticResource TextoSecundario}"
+                   Text="{Binding Filtros.Ligados}"
+                   IsVisible="{Binding Filtros.TemLigados}" />
+            <Button Style="{StaticResource Chip}"
+                    HorizontalOptions="Start"
+                    Text="× tirar a barra escolhida"
+                    IsVisible="{Binding TemBarra}"
+                    Command="{Binding TirarBarraCommand}" />
+            <Label Style="{StaticResource TextoSecundario}"
+                   Text="{Binding Rodape}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Itens}"
+                        ItemTemplate="{StaticResource Agenda}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Style="{StaticResource Apoio}"
+                       Padding="12"
+                       Text="Nenhum título com esses filtros." />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+
+</ContentView>

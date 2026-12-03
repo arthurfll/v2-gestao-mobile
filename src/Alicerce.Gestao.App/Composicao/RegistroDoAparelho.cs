@@ -27,6 +27,7 @@ public static class RegistroDoAparelho
         .AddVisao<EstoqueViewModel, EstoqueView>()
         .AddVisoesTesouraria()
         .AddVisoesContasAPagar()
+        .AddVisoesFluxoDeCaixa()
         .AddVisoesCarteira()
         .AddVisoesCadastros()
         .AddVisoesResultado()

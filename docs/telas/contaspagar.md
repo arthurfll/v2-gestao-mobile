@@ -49,9 +49,11 @@ web com os mesmos dados reais.
 Desempenho da lista e do recálculo com o volume real; toque nas barras estreitas; teclado sobre o painel de
 filtros; botão voltar fechando detalhe e filtros; seletores de data; fonte ampliada no mapa de calor.
 
-## Situação em 03/12/2026: INCOMPLETA
-Porte interrompido a pedido do responsável. Onde este documento descreve a tela como pronta, vale esta seção.
+## Divergência intencional em relação à web
+Em "Para onde vai › Credor", a dica "Os N maiores credores somam" da web lê o acumulador depois do laço e repete,
+em todas as linhas, a soma das linhas à vista. O app mostra o acumulado até a linha tocada, igual ao rótulo
+"% acum." (`desenho.ts`, "para onde vai"). Se a empresa preferir o texto da web, mudar `TextosDaAgenda.DetalheDaParte`.
 
-- Há Domain, porta, simulação, ViewModels e os dados de paridade (`tests/Dados/contaspagar.json`).
-- **Falta:** o teste de paridade em C# (os números NÃO foram comparados), testes, a página XAML e o
-  registro da rota em `RegistroDeContasAPagar`.
+## Situação em 03/12/2026
+Pronta no Windows em modo simulado. Paridade com o `desenho.ts` original em 45 estados
+(`ParidadeDasContasAPagarTests`). Não verificado: leitura pela API, Android, números contra a web com dados reais.

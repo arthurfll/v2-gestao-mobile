@@ -391,8 +391,8 @@ responsável pode antecipá-lo ou adiá-lo.
 - [ ] **3. Primeiro lançamento** — Saldo bancário; valida formulário, escrita e invalidação.
   *Tela pronta no Windows em modo simulado (`docs/telas/saldo.md`); falta a leitura e escrita pela API.*
 - [ ] **4. Financeiro** — Tesouraria, Contas a pagar, Fluxo de caixa, Folha.
-  *Tesouraria e Folha prontas no Windows em modo simulado; Contas a pagar tem as camadas internas, sem página
-  (`docs/telas/contaspagar.md`); Fluxo de caixa não começou.*
+  *Tesouraria, Folha, Contas a pagar e Fluxo de caixa prontas no Windows em modo simulado; falta a API, os números
+  contra a web e o Android.*
 - [ ] **5. Contratos** — Carteira, Medições a receber, Por obra, Resultado, Relatório de medições.
 - [ ] **6. Compras** — visão geral e fichas.
 - [ ] **7. Demais lançamentos** — Estoque, Medições, Obras, Contratos.

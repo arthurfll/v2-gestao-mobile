@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.FluxoDeCaixa;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.FluxoDeCaixa.FiltrosDoFluxoView"
+             x:DataType="p:FluxoDeCaixaViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12"
+                             Spacing="8">
+        <Grid ColumnDefinitions="*,Auto"
+              ColumnSpacing="8">
+            <Label Style="{StaticResource TituloDeAcesso}"
+                   VerticalOptions="Center"
+                   Text="Filtros" />
+            <Button Grid.Column="1"
+                    Style="{StaticResource BotaoSecundario}"
+                    Text="Ver resultado"
+                    Command="{Binding Filtros.FecharCommand}" />
+        </Grid>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Obra" />
+                <Picker ItemsSource="{Binding Filtros.OpcoesDeObra}"
+                        SelectedItem="{Binding Filtros.Obra}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Obra" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Tipo de despesa" />
+                <Picker ItemsSource="{Binding Filtros.OpcoesDeTipo}"
+                        SelectedItem="{Binding Filtros.Tipo}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Tipo de despesa" />
+            </VerticalStackLayout>
+            <VerticalStackLayout>
+                <Label Style="{StaticResource RotuloDeCampo}"
+                       Text="Grupo" />
+                <Picker ItemsSource="{Binding Filtros.OpcoesDeGrupo}"
+                        SelectedItem="{Binding Filtros.Grupo}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Grupo" />
+            </VerticalStackLayout>
+            <Label Style="{StaticResource RotuloDeCampo}"
+                   Text="ERP" />
+            <FlexLayout BindableLayout.ItemsSource="{Binding Periodo.Erps}"
+                        BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                        Wrap="Wrap" />
+            <Label Style="{StaticResource RotuloDeCampo}"
+                   Text="Beneficiário" />
+            <Entry Text="{Binding Filtros.Busca}"
+                   Placeholder="nome ou CNPJ/CPF…"
+                   SemanticProperties.Description="Procurar beneficiário" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Filtros.Achados}"
+                                 IsVisible="{Binding Filtros.TemAchados}"
+                                 Spacing="4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="com:Escolha">
+                        <Button Style="{StaticResource BotaoSecundario}"
+                                Text="{Binding Rotulo}"
+                                Command="{Binding Escolher}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Button Style="{StaticResource BotaoSecundario}"
+                    Text="Limpar filtros"
+                    Command="{Binding Filtros.LimparCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

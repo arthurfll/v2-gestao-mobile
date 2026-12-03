@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.ContasAPagar;assembly=Alicerce.Gestao.Presentation"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Financeiro.ContasAPagar"
+             x:Class="Alicerce.Gestao.App.Financeiro.ContasAPagar.ContasAPagarView"
+             x:DataType="p:ContasAPagarViewModel">
+
+    <ContentView.Resources>
+        <DataTemplate x:Key="Campo"
+                      x:DataType="p:CampoDaFicha">
+            <VerticalStackLayout Spacing="1">
+                <Label Style="{StaticResource Sobrelinha}"
+                       Text="{Binding Rotulo}" />
+                <Label Text="{Binding Texto}" />
+            </VerticalStackLayout>
+        </DataTemplate>
+    </ContentView.Resources>
+
+    <Grid>
+        <Grid RowDefinitions="Auto,*">
+            <VerticalStackLayout Padding="8,8,8,0">
+                <c:EstadoDeTela />
+                <VerticalStackLayout IsVisible="{Binding TemDados}">
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Visoes}"
+                                BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                                Wrap="Wrap" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <FlexLayout BindableLayout.ItemsSource="{Binding Abas}"
+                                    BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                                    Wrap="Wrap" />
+                        <Button Grid.Column="1"
+                                Style="{StaticResource Chip}"
+                                VerticalOptions="Start"
+                                Text="{Binding RotuloDosCentrosFora}"
+                                IsVisible="{Binding TemCentrosFora}"
+                                Command="{Binding VerCentrosForaCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <Grid Grid.Row="1"
+                  IsVisible="{Binding TemDados}">
+                <Grid IsVisible="{Binding ResumoDaAgenda}">
+                    <l:ResumoDaAgendaView BindingContext="{Binding Agenda}" />
+                </Grid>
+                <Grid IsVisible="{Binding ListaDaAgenda}">
+                    <l:ListaDaAgendaView BindingContext="{Binding Agenda}" />
+                </Grid>
+                <Grid IsVisible="{Binding ResumoDaDivida}">
+                    <l:ResumoDaDividaView BindingContext="{Binding Divida}" />
+                </Grid>
+                <Grid IsVisible="{Binding ListaDaDivida}">
+                    <l:ListaDaDividaView BindingContext="{Binding Divida}" />
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Os filtros da barra da web, por cima da tela. -->
+        <Grid IsVisible="{Binding Agenda.Filtros.Abertos}"
+              BackgroundColor="{StaticResource Bg}">
+            <l:FiltrosDaAgendaView BindingContext="{Binding Agenda.Filtros}" />
+        </Grid>
+
+        <!-- Detalhe de um título ou de um contrato. -->
+        <Grid IsVisible="{Binding TemFicha}"
+              RowDefinitions="Auto,*"
+              Padding="12"
+              RowSpacing="8"
+              BackgroundColor="{StaticResource Bg}">
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="8">
+                <Label Style="{StaticResource TituloDeAcesso}"
+                       Text="{Binding Ficha.Titulo}"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource BotaoSecundario}"
+                        Text="Fechar"
+                        Command="{Binding FecharFichaCommand}" />
+            </Grid>
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Spacing="8">
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ficha.Campos}"
+                                             BindableLayout.ItemTemplate="{StaticResource Campo}"
+                                             Spacing="8" />
+                    </Border>
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="{Binding Ficha.TituloDasLinhas}"
+                           IsVisible="{Binding Ficha.TemLinhas, FallbackValue=False}" />
+                    <Border Style="{StaticResource Cartao}"
+                            IsVisible="{Binding Ficha.TemLinhas, FallbackValue=False}">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ficha.Linhas}"
+                                             BindableLayout.ItemTemplate="{StaticResource Campo}"
+                                             Spacing="8" />
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+
+</ContentView>

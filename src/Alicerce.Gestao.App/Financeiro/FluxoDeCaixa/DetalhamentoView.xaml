@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.FluxoDeCaixa;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.FluxoDeCaixa.DetalhamentoView"
+             x:DataType="p:DetalhamentoViewModel">
+
+    <CollectionView ItemsSource="{Binding Itens}"
+                    SelectionMode="None">
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="12,4,12,8"
+                                 Spacing="4">
+                <FlexLayout BindableLayout.ItemsSource="{Binding EscolhasDeModo}"
+                            BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                            Wrap="Wrap" />
+                <FlexLayout BindableLayout.ItemsSource="{Binding EscolhasDeNivel}"
+                            BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                            Wrap="Wrap" />
+                <Picker ItemsSource="{Binding OpcoesDeMes}"
+                        SelectedItem="{Binding Mes}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        IsVisible="{Binding TemMeses}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Abrir um mês por semana" />
+                <Picker ItemsSource="{Binding OpcoesDeColuna}"
+                        SelectedItem="{Binding Coluna}"
+                        ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                        TextColor="{StaticResource Ink}"
+                        SemanticProperties.Description="Coluna mostrada" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding Unidade}" />
+                <Border Style="{StaticResource Cartao}"
+                        IsVisible="{Binding TemResultado}">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Style="{StaticResource Sobrelinha}"
+                               Text="Resultado na coluna" />
+                        <Label Style="{StaticResource ValorDeIndicador}"
+                               Text="{Binding Resultado}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding ResultadoNegativo}"
+                                             Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding Acumulado}"
+                               IsVisible="{Binding TemAcumulado}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="Toque na seta para abrir a linha; no nome, para ver todas as colunas e os lançamentos." />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.EmptyView>
+            <Label Style="{StaticResource Apoio}"
+                   Padding="12"
+                   Text="Nada com esses filtros." />
+        </CollectionView.EmptyView>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="p:ItemDaMatriz">
+                <Grid BackgroundColor="{StaticResource Card}">
+                    <BoxView Color="{StaticResource Calc}"
+                             IsVisible="{Binding Calculada}" />
+                    <Grid ColumnDefinitions="Auto,48,*"
+                          IsVisible="{Binding EhLinha}">
+                        <BoxView WidthRequest="{Binding Recuo}"
+                                 Color="Transparent" />
+                        <Grid Grid.Column="1">
+                            <Label Text="{Binding Seta}"
+                                   IsVisible="{Binding PodeAbrir}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                            <Button Style="{StaticResource BotaoDeLinha}"
+                                    IsVisible="{Binding PodeAbrir}"
+                                    Command="{Binding Alternar}"
+                                    SemanticProperties.Description="{Binding DescricaoDaSeta}" />
+                        </Grid>
+                        <Grid Grid.Column="2"
+                              MinimumHeightRequest="48">
+                            <VerticalStackLayout Padding="0,7,12,0"
+                                                 Spacing="2">
+                                <Grid ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="8">
+                                    <Label FontSize="13"
+                                           Text="{Binding Rotulo}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding Forte}"
+                                                         Value="True">
+                                                <Setter Property="FontAttributes" Value="Bold" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label Grid.Column="1"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           Text="{Binding Valor}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding Negativa}"
+                                                         Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Grid>
+                                <Label Style="{StaticResource TextoSecundario}"
+                                       Text="{Binding Comparacao}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding Ruim}"
+                                                     Value="True">
+                                            <Setter Property="TextColor" Value="{StaticResource Bad}" />
+                                            <Setter Property="FontAttributes" Value="Bold" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                                <BoxView Style="{StaticResource DivisoriaSuave}"
+                                         Margin="0,5,0,0" />
+                            </VerticalStackLayout>
+                            <Button Style="{StaticResource BotaoDeLinha}"
+                                    Command="{Binding Abrir}"
+                                    SemanticProperties.Description="{Binding Descricao}"
+                                    SemanticProperties.Hint="Mostra todas as colunas" />
+                        </Grid>
+                    </Grid>
+                    <Button Style="{StaticResource BotaoSecundario}"
+                            Margin="12,4"
+                            Text="{Binding Rotulo}"
+                            IsVisible="{Binding EhMais}"
+                            Command="{Binding Abrir}" />
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <Label Style="{StaticResource TextoSecundario}"
+                   Padding="12"
+                   Text="{Binding Nota}" />
+        </CollectionView.Footer>
+    </CollectionView>
+
+</ContentView>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Financeiro.FluxoDeCaixa;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Financeiro.FluxoDeCaixa.PeriodoDoFluxoView"
+             x:DataType="p:PeriodoDoFluxoViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12"
+                             Spacing="8">
+        <Grid ColumnDefinitions="*,Auto"
+              ColumnSpacing="8">
+            <Label Style="{StaticResource TituloDeAcesso}"
+                   VerticalOptions="Center"
+                   Text="Período" />
+            <Button Grid.Column="1"
+                    Style="{StaticResource BotaoSecundario}"
+                    Text="Fechar"
+                    Command="{Binding AlternarCommand}" />
+        </Grid>
+            <Button Style="{StaticResource BotaoSecundario}"
+                    Text="Ano inteiro / até hoje"
+                    Command="{Binding AnoInteiroCommand}" />
+            <Label Style="{StaticResource RotuloDeCampo}"
+                   Text="Mês" />
+            <FlexLayout BindableLayout.ItemsSource="{Binding Meses}"
+                        BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                        Wrap="Wrap" />
+            <Label Style="{StaticResource RotuloDeCampo}"
+                   Text="Trimestre" />
+            <FlexLayout BindableLayout.ItemsSource="{Binding Trimestres}"
+                        BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                        Wrap="Wrap" />
+            <Label Style="{StaticResource RotuloDeCampo}"
+                   Text="Livre" />
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="8">
+                <VerticalStackLayout>
+                    <Label Style="{StaticResource RotuloDeCampo}"
+                           Text="De" />
+                    <DatePicker Date="{Binding De}"
+                                Format="dd/MM/yyyy"
+                                TextColor="{StaticResource Ink}"
+                                SemanticProperties.Description="Data inicial" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Style="{StaticResource RotuloDeCampo}"
+                           Text="Até" />
+                    <DatePicker Date="{Binding Ate}"
+                                Format="dd/MM/yyyy"
+                                TextColor="{StaticResource Ink}"
+                                SemanticProperties.Description="Data final" />
+                </VerticalStackLayout>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

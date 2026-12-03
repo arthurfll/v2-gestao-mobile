@@ -20,6 +20,7 @@ public static class RegistroDeApresentacao
         .AddTelaDeEstoque()
         .AddTelasTesouraria()
         .AddTelasContasAPagar()
+        .AddTelasFluxoDeCaixa()
         .AddTelasCarteira()
         .AddTelasCadastros()
         .AddTelasResultado()
