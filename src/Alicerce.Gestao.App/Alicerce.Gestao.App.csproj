@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- iOS esta adiado (docs/adr/0003). O alvo Windows serve so para desenvolvimento e teste. -->
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Alicerce.Gestao.App</RootNamespace>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+
+    <ApplicationTitle>Alicerce Gestão</ApplicationTitle>
+    <ApplicationId>com.construtoraalicerce.gestao</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <WindowsPackageType>None</WindowsPackageType>
+    <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
+
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.19041.0</TargetPlatformMinVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#37506B" />
+    <MauiImage Include="Resources\Images\*.svg" BaseSize="24,24" />
+    <!-- Fotos das portas do Inicio (v2-alicerce/frontend/public/img). -->
+    <MauiImage Include="Resources\Images\*.jpg" Resize="False" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#37506B" BaseSize="128,128" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+  </ItemGroup>
+
+  <!-- Endereco da API: -p:ApiUrl=... Sem ele, o Debug usa o modo simulado (docs/adr/0005). -->
+  <ItemGroup>
+    <AssemblyMetadata Include="ApiUrl" Value="$(ApiUrl)" />
+  </ItemGroup>
+
+  <Target Name="ExigirApiUrl" BeforeTargets="CoreCompile" Condition="'$(Configuration)' == 'Release' And '$(ApiUrl)' == ''">
+    <Error Text="O build Release exige o endereco da API: -p:ApiUrl=https://..." />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="../Alicerce.Gestao.Application/Alicerce.Gestao.Application.csproj" />
+    <ProjectReference Include="../Alicerce.Gestao.Domain/Alicerce.Gestao.Domain.csproj" />
+    <ProjectReference Include="../Alicerce.Gestao.Infrastructure/Alicerce.Gestao.Infrastructure.csproj" />
+    <ProjectReference Include="../Alicerce.Gestao.Presentation/Alicerce.Gestao.Presentation.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Alicerce.Gestao.Presentation.Autenticacao;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Autenticacao.EntradaPage"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             x:DataType="vm:EntradaViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource MargemPagina}"
+                             Spacing="{StaticResource EspacoMedio}"
+                             MaximumWidthRequest="412"
+                             VerticalOptions="Center">
+            <Border Style="{StaticResource CartaoDeAcesso}">
+                <VerticalStackLayout Spacing="{StaticResource EspacoPequeno}">
+                    <c:Marca Margin="0,0,0,10" />
+                    <Label Style="{StaticResource TituloDeAcesso}"
+                           Text="Entrar"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Style="{StaticResource Apoio}"
+                           Margin="0,0,0,8"
+                           Text="Use o e-mail cadastrado pela administração." />
+
+                    <Border Style="{StaticResource AvisoDeErro}"
+                            IsVisible="{Binding TemErro}">
+                        <Label Style="{StaticResource TextoDeErro}"
+                               Text="{Binding Erro}" />
+                    </Border>
+
+                    <Label Style="{StaticResource RotuloDeCampo}"
+                           Text="E-mail" />
+                    <Entry Text="{Binding Email}"
+                           Keyboard="Email"
+                           ReturnType="Next"
+                           SemanticProperties.Description="E-mail" />
+                    <Label Style="{StaticResource RotuloDeCampo}"
+                           Text="Senha" />
+                    <Entry Text="{Binding Senha}"
+                           IsPassword="True"
+                           ReturnType="Go"
+                           ReturnCommand="{Binding EntrarCommand}"
+                           SemanticProperties.Description="Senha" />
+
+                    <Button Margin="0,8,0,0"
+                            Text="Entrar"
+                            Command="{Binding EntrarCommand}" />
+                    <ActivityIndicator IsRunning="{Binding EntrarCommand.IsRunning}"
+                                       IsVisible="{Binding EntrarCommand.IsRunning}"
+                                       SemanticProperties.Description="Entrando" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource AvisoInformativo}"
+                    IsVisible="{Binding TemAviso}">
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding Aviso}" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

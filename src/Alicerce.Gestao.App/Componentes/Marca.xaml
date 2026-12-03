@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Alicerce.Gestao.App.Componentes.Marca">
+
+    <HorizontalStackLayout Spacing="10">
+        <Image Source="marca.png"
+               WidthRequest="28"
+               HeightRequest="28"
+               SemanticProperties.Description="Alicerce" />
+        <Label Text="Alicerce Gestão"
+               FontSize="16"
+               FontAttributes="Bold"
+               VerticalOptions="Center" />
+    </HorizontalStackLayout>
+
+</ContentView>

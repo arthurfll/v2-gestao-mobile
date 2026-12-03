@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Alicerce.Gestao.Domain/Alicerce.Gestao.Domain.csproj" />
+    <Project Path="src/Alicerce.Gestao.Application/Alicerce.Gestao.Application.csproj" />
+    <Project Path="src/Alicerce.Gestao.Infrastructure/Alicerce.Gestao.Infrastructure.csproj" />
+    <Project Path="src/Alicerce.Gestao.Presentation/Alicerce.Gestao.Presentation.csproj" />
+    <Project Path="src/Alicerce.Gestao.App/Alicerce.Gestao.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Alicerce.Gestao.Domain.Tests/Alicerce.Gestao.Domain.Tests.csproj" />
+    <Project Path="tests/Alicerce.Gestao.Application.Tests/Alicerce.Gestao.Application.Tests.csproj" />
+    <Project Path="tests/Alicerce.Gestao.Infrastructure.Tests/Alicerce.Gestao.Infrastructure.Tests.csproj" />
+    <Project Path="tests/Alicerce.Gestao.Presentation.Tests/Alicerce.Gestao.Presentation.Tests.csproj" />
+    <Project Path="tests/Alicerce.Gestao.Architecture.Tests/Alicerce.Gestao.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>

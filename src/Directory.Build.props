@@ -1,0 +1,8 @@
+<Project>
+  <Import Project="../Directory.Build.props" />
+
+  <!-- As camadas sem MAUI precisam continuar compativeis com trimming/AOT. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'Alicerce.Gestao.App'">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+</Project>

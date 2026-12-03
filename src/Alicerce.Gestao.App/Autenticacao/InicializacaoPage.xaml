@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Alicerce.Gestao.Presentation.Autenticacao;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Autenticacao.InicializacaoPage"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             x:DataType="vm:InicializacaoViewModel">
+
+    <VerticalStackLayout Padding="{StaticResource MargemPagina}"
+                         Spacing="{StaticResource EspacoMedio}"
+                         VerticalOptions="Center">
+        <c:Marca HorizontalOptions="Center" />
+        <ActivityIndicator IsRunning="{Binding IniciarCommand.IsRunning}"
+                           IsVisible="{Binding IniciarCommand.IsRunning}"
+                           SemanticProperties.Description="Carregando" />
+        <Border Style="{StaticResource AvisoDeErro}"
+                IsVisible="{Binding TemErro}">
+            <Label Style="{StaticResource TextoDeErro}"
+                   Text="{Binding Erro}" />
+        </Border>
+        <Button Text="Tentar de novo"
+                IsVisible="{Binding TemErro}"
+                Command="{Binding IniciarCommand}" />
+    </VerticalStackLayout>
+
+</ContentPage>

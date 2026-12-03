@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Alicerce.Gestao.Presentation.Autenticacao;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Autenticacao.TrocaDeSenhaPage"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             x:DataType="vm:TrocaDeSenhaViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource MargemPagina}"
+                             MaximumWidthRequest="412"
+                             VerticalOptions="Center">
+            <Border Style="{StaticResource CartaoDeAcesso}">
+                <VerticalStackLayout Spacing="{StaticResource EspacoPequeno}">
+                    <c:Marca Margin="0,0,0,10" />
+                    <Label Style="{StaticResource TituloDeAcesso}"
+                           Text="Crie sua senha"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Style="{StaticResource Apoio}"
+                           Text="Mínimo de 12 caracteres, com letras maiúsculas, minúsculas e números." />
+
+                    <Border Style="{StaticResource AvisoDeErro}"
+                            IsVisible="{Binding TemErro}">
+                        <Label Style="{StaticResource TextoDeErro}"
+                               Text="{Binding Erro}" />
+                    </Border>
+
+                    <Label Style="{StaticResource RotuloDeCampo}"
+                           Text="Senha atual (a temporária que você recebeu)" />
+                    <Entry Text="{Binding Atual}"
+                           IsPassword="True"
+                           SemanticProperties.Description="Senha atual" />
+                    <Label Style="{StaticResource RotuloDeCampo}"
+                           Text="Nova senha" />
+                    <Entry Text="{Binding Nova}"
+                           IsPassword="True"
+                           SemanticProperties.Description="Nova senha" />
+                    <Label Style="{StaticResource RotuloDeCampo}"
+                           Text="Repita a nova senha" />
+                    <Entry Text="{Binding Repeticao}"
+                           IsPassword="True"
+                           ReturnType="Done"
+                           ReturnCommand="{Binding SalvarCommand}"
+                           SemanticProperties.Description="Repita a nova senha" />
+
+                    <Border Style="{StaticResource AvisoDeErro}"
+                            IsVisible="{Binding NaoConferem}">
+                        <Label Style="{StaticResource TextoDeErro}"
+                               Text="As senhas não conferem." />
+                    </Border>
+
+                    <Button Text="Salvar senha"
+                            Command="{Binding SalvarCommand}" />
+                    <Button Style="{StaticResource BotaoSecundario}"
+                            Text="Sair"
+                            Command="{Binding SairCommand}" />
+                    <ActivityIndicator IsRunning="{Binding SalvarCommand.IsRunning}"
+                                       IsVisible="{Binding SalvarCommand.IsRunning}"
+                                       SemanticProperties.Description="Salvando" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

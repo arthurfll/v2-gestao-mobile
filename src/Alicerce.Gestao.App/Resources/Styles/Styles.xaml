@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Medidas -->
+    <x:Double x:Key="EspacoPequeno">8</x:Double>
+    <x:Double x:Key="EspacoMedio">16</x:Double>
+    <x:Double x:Key="AlvoDeToque">48</x:Double>
+    <x:Double x:Key="TextoPequeno">12</x:Double>
+    <x:Double x:Key="TextoNormal">14</x:Double>
+    <x:Double x:Key="TextoTitulo">20</x:Double>
+    <Thickness x:Key="MargemPagina">16</Thickness>
+    <Thickness x:Key="MargemCartao">14</Thickness>
+
+    <!-- Padrões -->
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{StaticResource Bg}" />
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="{StaticResource TextoNormal}" />
+        <Setter Property="FontAutoScalingEnabled" Value="True" />
+    </Style>
+
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource Ink3}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource AlvoDeToque}" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Brand}" />
+        <Setter Property="TextColor" Value="{StaticResource BrandInk}" />
+        <Setter Property="FontSize" Value="{StaticResource TextoNormal}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource AlvoDeToque}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource AlvoDeToque}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.45" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <!-- Nomeados -->
+    <Style x:Key="TrilhoDeEtapa" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource LinhaSobreFoto}" />
+        <Setter Property="CornerRadius" Value="3" />
+    </Style>
+
+    <Style x:Key="RotuloDaBarra" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink2}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="TextoDeSubaba" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink2}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="MaxLines" Value="2" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="CirculoDeInicio" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+        <Setter Property="Stroke" Value="{StaticResource Line}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 26" />
+        <Setter Property="WidthRequest" Value="52" />
+        <Setter Property="HeightRequest" Value="52" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="MolduraDePorta" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style x:Key="EtiquetaDePorta" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource VeuDeEtiqueta}" />
+        <Setter Property="Stroke" Value="{StaticResource BordaSobreFoto}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 6" />
+        <Setter Property="Padding" Value="9,3" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+
+    <Style x:Key="TextoDaEtiqueta" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource SobreFoto}" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="CharacterSpacing" Value="1.2" />
+    </Style>
+
+    <Style x:Key="TituloDePorta" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource SobreFoto}" />
+        <Setter Property="FontSize" Value="36" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="TextoDePorta" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource SobreFotoSuave}" />
+        <Setter Property="FontSize" Value="12.5" />
+    </Style>
+
+    <Style x:Key="RotuloDePorta" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource SobreFotoFraco}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="CharacterSpacing" Value="0.4" />
+    </Style>
+
+    <Style x:Key="ValorDePorta" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource SobreFoto}" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="ValorDeEtapa" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource SobreFoto}" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+    </Style>
+
+    <Style x:Key="QuadroDeEtapas" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource VeuDeQuadro}" />
+        <Setter Property="Stroke" Value="{StaticResource VeuDeAtalho}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="Margin" Value="0,10,0,0" />
+    </Style>
+
+    <Style x:Key="DivisoriaDePorta" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource LinhaSobreFoto}" />
+        <Setter Property="HeightRequest" Value="1" />
+    </Style>
+
+    <Style x:Key="AtalhoDePorta" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource VeuDeAtalho}" />
+        <Setter Property="TextColor" Value="{StaticResource SobreFoto}" />
+        <Setter Property="BorderColor" Value="{StaticResource BordaSobreFoto}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="11,0" />
+        <Setter Property="Margin" Value="0,0,6,6" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+    </Style>
+
+    <Style x:Key="BotaoDeAbrirPorta" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource SobreFoto}" />
+        <Setter Property="TextColor" Value="{StaticResource TintaDaPorta}" />
+        <Setter Property="CornerRadius" Value="24" />
+        <Setter Property="WidthRequest" Value="48" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="TituloDeAcesso" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="TituloDeCartao" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="Apoio" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink2}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <Style x:Key="RotuloDeCampo" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink2}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="0,4,0,0" />
+    </Style>
+
+    <Style x:Key="Sobrelinha" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink2}" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="TextTransform" Value="Uppercase" />
+        <Setter Property="CharacterSpacing" Value="1.2" />
+    </Style>
+
+    <Style x:Key="Seta" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink3}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Margin" Value="0,0,14,0" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="Divisoria" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource Line}" />
+        <Setter Property="HeightRequest" Value="1" />
+    </Style>
+
+    <Style x:Key="DivisoriaSuave" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource Line2}" />
+        <Setter Property="HeightRequest" Value="1" />
+    </Style>
+
+    <Style x:Key="CartaoDeAcesso" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+        <Setter Property="Stroke" Value="{StaticResource Line}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="Padding" Value="24" />
+    </Style>
+
+    <Style x:Key="CartaoDeLista" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+        <Setter Property="Stroke" Value="{StaticResource Line}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style x:Key="BotaoDeLinha" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+    </Style>
+
+    <Style x:Key="BotaoSecundario" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="BorderColor" Value="{StaticResource Line}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource AlvoDeToque}" />
+    </Style>
+
+    <Style x:Key="Titulo" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="{StaticResource TextoTitulo}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="TextoSecundario" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink2}" />
+        <Setter Property="FontSize" Value="{StaticResource TextoPequeno}" />
+    </Style>
+
+    <Style x:Key="Cartao" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+        <Setter Property="Stroke" Value="{StaticResource Line}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="{StaticResource MargemCartao}" />
+    </Style>
+
+    <Style x:Key="AvisoDeErro" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource BadBg}" />
+        <Setter Property="Stroke" Value="{StaticResource Bad}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="{StaticResource MargemCartao}" />
+    </Style>
+
+    <Style x:Key="AvisoInformativo" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource WarnBg}" />
+        <Setter Property="Stroke" Value="{StaticResource Warn}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="{StaticResource MargemCartao}" />
+    </Style>
+
+    <Style x:Key="TextoDeErro" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Bad}" />
+        <Setter Property="FontSize" Value="{StaticResource TextoNormal}" />
+    </Style>
+
+</ResourceDictionary>

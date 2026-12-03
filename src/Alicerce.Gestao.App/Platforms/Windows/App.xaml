@@ -1,0 +1,29 @@
+<maui:MauiWinUIApplication
+    x:Class="Alicerce.Gestao.App.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:maui="using:Microsoft.Maui"
+    xmlns:local="using:Alicerce.Gestao.App.WinUI">
+    <maui:MauiWinUIApplication.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Controles nativos com as cores e os cantos de frontend/src/estilo.css. -->
+            <Color x:Key="SystemAccentColor">#1F7FD1</Color>
+            <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TextControlBorderBrush" Color="#E6E9EE" />
+            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#9AA6B2" />
+            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#37506B" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#1F7FD1" />
+            <SolidColorBrush x:Key="WindowCaptionForeground" Color="#1C2430" />
+            <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+            <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
+            <Thickness x:Key="TextControlBorderThemeThicknessFocused">2</Thickness>
+        </ResourceDictionary>
+    </maui:MauiWinUIApplication.Resources>
+
+</maui:MauiWinUIApplication>

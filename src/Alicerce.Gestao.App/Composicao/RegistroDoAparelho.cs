@@ -1,0 +1,24 @@
+using Alicerce.Gestao.App.Autenticacao;
+using Alicerce.Gestao.App.Navegacao;
+using Alicerce.Gestao.App.Plataforma;
+using Alicerce.Gestao.Application.Autenticacao;
+using Alicerce.Gestao.Presentation.Navegacao;
+
+namespace Alicerce.Gestao.App.Composicao;
+
+public static class RegistroDoAparelho
+{
+    public static IServiceCollection AddAparelho(this IServiceCollection servicos) => servicos
+        .AddSingleton<IArmazenamentoDeToken, ArmazenamentoSeguroDeToken>()
+        .AddSingleton<INavegacao, NavegacaoMaui>()
+        .AddPagina<InicializacaoPage>()
+        .AddPagina<EntradaPage>()
+        .AddPagina<TrocaDeSenhaPage>()
+        .AddPagina<PrincipalPage>();
+
+    // A fábrica deixa a navegação criar a página só quando precisa, sem conhecer o contêiner.
+    private static IServiceCollection AddPagina<TPagina>(this IServiceCollection servicos)
+        where TPagina : class => servicos
+        .AddTransient<TPagina>()
+        .AddSingleton<Func<TPagina>>(provedor => provedor.GetRequiredService<TPagina>);
+}

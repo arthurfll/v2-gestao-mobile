@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:ini="clr-namespace:Alicerce.Gestao.Presentation.Inicio;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Componentes.CartaoDePorta"
+             x:DataType="ini:Porta">
+
+    <!-- ".porta" de frontend/src/paginas/inicio/inicio.css: fundo escuro ou foto, com o texto sobre um véu. -->
+    <Border Style="{StaticResource MolduraDePorta}">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding Abrir}" />
+        </Border.GestureRecognizers>
+
+        <Grid HeightRequest="490">
+            <BoxView>
+                <BoxView.Background>
+                    <RadialGradientBrush Center="0.7,0.1"
+                                         Radius="1.1">
+                        <GradientStop Color="#123A63" Offset="0" />
+                        <GradientStop Color="#0B1F36" Offset="0.45" />
+                        <GradientStop Color="#060F1C" Offset="1" />
+                    </RadialGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+            <Image Source="{Binding Foto}"
+                   IsVisible="{Binding TemFoto}"
+                   Aspect="AspectFill"
+                   HeightRequest="490"
+                   AutomationProperties.IsInAccessibleTree="False" />
+            <BoxView IsVisible="{Binding TemFoto}"
+                     InputTransparent="True">
+                <BoxView.Background>
+                    <LinearGradientBrush StartPoint="0,1"
+                                         EndPoint="0,0">
+                        <GradientStop Color="#EB080E16" Offset="0" />
+                        <GradientStop Color="#B8080E16" Offset="0.38" />
+                        <GradientStop Color="#1F080E16" Offset="0.72" />
+                        <GradientStop Color="#00080E16" Offset="1" />
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+
+            <Grid RowDefinitions="Auto,*,Auto,Auto,Auto"
+                  Padding="18">
+                <Border Style="{StaticResource EtiquetaDePorta}">
+                    <Label Style="{StaticResource TextoDaEtiqueta}"
+                           Text="{Binding Numero}" />
+                </Border>
+
+                <!-- Sem foto o título fica no alto e o gráfico ocupa o meio; com foto, tudo desce. -->
+                <VerticalStackLayout Grid.Row="1"
+                                     VerticalOptions="End"
+                                     Spacing="4">
+                    <VerticalStackLayout.Triggers>
+                        <DataTrigger TargetType="VerticalStackLayout"
+                                     Binding="{Binding TemGrafico}"
+                                     Value="True">
+                            <Setter Property="VerticalOptions" Value="Center" />
+                        </DataTrigger>
+                    </VerticalStackLayout.Triggers>
+                    <Label Style="{StaticResource TituloDePorta}"
+                           Text="{Binding Titulo}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label Style="{StaticResource TextoDePorta}"
+                           Text="{Binding Descricao}" />
+
+                    <VerticalStackLayout IsVisible="{Binding TemGrafico}"
+                                         Spacing="6"
+                                         Margin="0,14,0,0">
+                        <Label Style="{StaticResource RotuloDePorta}"
+                               Text="Resultado de caixa por mês (entradas − saídas)" />
+                        <c:GraficoDeCaixa Meses="{Binding Meses}"
+                                          HeightRequest="120"
+                                          InputTransparent="True"
+                                          SemanticProperties.Description="{Binding DescricaoDoGrafico}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <Border Grid.Row="2"
+                        Style="{StaticResource QuadroDeEtapas}"
+                        IsVisible="{Binding TemEtapas}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Style="{StaticResource RotuloDePorta}"
+                               Text="Onde está o a receber" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Etapas}"
+                                             Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="ini:BarraDeEtapa">
+                                    <Grid ColumnDefinitions="*,1.2*,64"
+                                          ColumnSpacing="8">
+                                        <Label Style="{StaticResource TextoDePorta}"
+                                               Text="{Binding Nome}" />
+                                        <Grid Grid.Column="1"
+                                              HeightRequest="9"
+                                              VerticalOptions="Center">
+                                            <BoxView Style="{StaticResource TrilhoDeEtapa}" />
+                                            <BoxView Color="{StaticResource EtapaNoOrgao}"
+                                                     CornerRadius="3"
+                                                     AnchorX="0"
+                                                     ScaleX="{Binding Fracao}">
+                                                <BoxView.Triggers>
+                                                    <DataTrigger TargetType="BoxView"
+                                                                 Binding="{Binding SemProtocolo}"
+                                                                 Value="True">
+                                                        <Setter Property="Color" Value="{StaticResource EtapaSemProtocolo}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="BoxView"
+                                                                 Binding="{Binding Reajustes}"
+                                                                 Value="True">
+                                                        <Setter Property="Color" Value="{StaticResource EtapaReajustes}" />
+                                                    </DataTrigger>
+                                                </BoxView.Triggers>
+                                            </BoxView>
+                                        </Grid>
+                                        <Label Grid.Column="2"
+                                               Style="{StaticResource ValorDeEtapa}"
+                                               Text="{Binding Valor}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Grid.Row="3"
+                                     Spacing="2"
+                                     Margin="0,10,0,0">
+                    <BoxView Style="{StaticResource DivisoriaDePorta}" />
+                    <Label Style="{StaticResource RotuloDePorta}"
+                           Margin="0,8,0,0"
+                           Text="{Binding RotuloDoValor}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Style="{StaticResource ValorDePorta}"
+                               VerticalOptions="Center"
+                               Text="{Binding Valor}" />
+                        <Button Grid.Column="1"
+                                Style="{StaticResource BotaoDeAbrirPorta}"
+                                Text="→"
+                                Command="{Binding Abrir}"
+                                SemanticProperties.Description="{Binding RotuloDeAbrir}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="7">
+                        <Ellipse WidthRequest="8"
+                                 HeightRequest="8"
+                                 Fill="{StaticResource Positivo}"
+                                 VerticalOptions="Center">
+                            <Ellipse.Triggers>
+                                <DataTrigger TargetType="Ellipse"
+                                             Binding="{Binding AvisoDeAtencao}"
+                                             Value="True">
+                                    <Setter Property="Fill" Value="{StaticResource Atencao}" />
+                                </DataTrigger>
+                            </Ellipse.Triggers>
+                        </Ellipse>
+                        <Label Grid.Column="1"
+                               Style="{StaticResource TextoDePorta}"
+                               Text="{Binding Aviso}" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <FlexLayout Grid.Row="4"
+                            BindableLayout.ItemsSource="{Binding Atalhos}"
+                            Wrap="Wrap"
+                            Margin="0,10,0,-6">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="ini:Atalho">
+                            <Button Style="{StaticResource AtalhoDePorta}"
+                                    Text="{Binding Titulo}"
+                                    Command="{Binding Abrir}"
+                                    IsEnabled="{Binding Disponivel}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </Grid>
+        </Grid>
+    </Border>
+
+</ContentView>

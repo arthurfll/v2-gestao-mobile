@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:nav="clr-namespace:Alicerce.Gestao.Presentation.Navegacao;assembly=Alicerce.Gestao.Presentation"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             x:Class="Alicerce.Gestao.App.Componentes.MenuMais"
+             x:DataType="nav:MaisViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource MargemPagina}"
+                             Spacing="{StaticResource EspacoMedio}">
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="{Binding Nome}" />
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding Detalhe}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CartaoDeLista}"
+                    IsVisible="{Binding TemAreas}">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Areas}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="nav:ItemDeMenu">
+                            <c:LinhaDeMenu />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Style="{StaticResource BotaoSecundario}"
+                    Text="Sair"
+                    Command="{Binding SairCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

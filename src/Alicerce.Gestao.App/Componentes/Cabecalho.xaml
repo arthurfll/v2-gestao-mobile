@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             x:Class="Alicerce.Gestao.App.Componentes.Cabecalho"
+             x:DataType="c:Cabecalho"
+             x:Name="Raiz">
+
+    <!-- Barra branca com a marca e o título, como o topo das telas da web. -->
+    <VerticalStackLayout BackgroundColor="{StaticResource Card}">
+        <Grid ColumnDefinitions="Auto,*"
+              ColumnSpacing="10"
+              Padding="16,12">
+            <Image Source="logo.png"
+                   WidthRequest="30"
+                   HeightRequest="30"
+                   VerticalOptions="Center"
+                   SemanticProperties.Description="Alicerce" />
+            <VerticalStackLayout Grid.Column="1"
+                                 VerticalOptions="Center">
+                <Label Style="{StaticResource Titulo}"
+                       Text="{Binding Titulo, Source={x:Reference Raiz}}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Style="{StaticResource Sobrelinha}"
+                       Text="Construtora Alicerce" />
+            </VerticalStackLayout>
+        </Grid>
+        <BoxView Style="{StaticResource Divisoria}" />
+    </VerticalStackLayout>
+
+</ContentView>

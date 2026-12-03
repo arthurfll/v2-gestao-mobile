@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TngTech.ArchUnitNET.xUnit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Alicerce.Gestao.Domain/Alicerce.Gestao.Domain.csproj" />
+    <ProjectReference Include="../../src/Alicerce.Gestao.Application/Alicerce.Gestao.Application.csproj" />
+    <ProjectReference Include="../../src/Alicerce.Gestao.Infrastructure/Alicerce.Gestao.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/Alicerce.Gestao.Presentation/Alicerce.Gestao.Presentation.csproj" />
+  </ItemGroup>
+
+</Project>

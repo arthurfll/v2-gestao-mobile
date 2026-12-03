@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:nav="clr-namespace:Alicerce.Gestao.Presentation.Navegacao;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Navegacao.PrincipalPage"
+             x:DataType="nav:PrincipalViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <c:Cabecalho Titulo="{Binding Titulo}" />
+
+        <c:BarraDeSubabas Grid.Row="1"
+                          IsVisible="{Binding MostrandoSubabas}" />
+
+        <!-- Cada conteúdo fica em um recipiente: a visibilidade vem da navegação, os dados do próprio ViewModel. -->
+        <Grid Grid.Row="2"
+              IsVisible="{Binding MostrandoInicio}">
+            <c:PortasDoInicio BindingContext="{Binding PainelInicial}" />
+        </Grid>
+
+        <ScrollView Grid.Row="2"
+                    IsVisible="{Binding MostrandoEmConstrucao}">
+            <VerticalStackLayout Padding="{StaticResource MargemPagina}">
+                <Border Style="{StaticResource Cartao}">
+                    <VerticalStackLayout Spacing="{StaticResource EspacoPequeno}">
+                        <Label Style="{StaticResource TituloDeCartao}"
+                               Text="{Binding PaginaAtual.Titulo}" />
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="Esta tela ainda não foi portada para o aplicativo." />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="2"
+              IsVisible="{Binding MostrandoMais}">
+            <c:MenuMais BindingContext="{Binding MenuMais}" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="3"
+                             BackgroundColor="{StaticResource Card}">
+            <BoxView Style="{StaticResource Divisoria}" />
+            <Grid ColumnDefinitions="*,*,*,*,*">
+                <c:BotaoDaBarra BindingContext="{Binding Financeiro}" />
+                <c:BotaoDaBarra Grid.Column="1"
+                                BindingContext="{Binding Contratos}" />
+                <c:BotaoDeInicio Grid.Column="2"
+                                 BindingContext="{Binding Inicio}" />
+                <c:BotaoDaBarra Grid.Column="3"
+                                BindingContext="{Binding Compras}" />
+                <c:BotaoDaBarra Grid.Column="4"
+                                BindingContext="{Binding Mais}" />
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

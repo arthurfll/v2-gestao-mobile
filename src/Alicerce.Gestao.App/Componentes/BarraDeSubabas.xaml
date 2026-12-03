@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:nav="clr-namespace:Alicerce.Gestao.Presentation.Navegacao;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Componentes.BarraDeSubabas"
+             x:DataType="nav:PrincipalViewModel">
+
+    <!-- As páginas da área aberta, como ".abas" na web (âmbar em Lançamentos, roxo em Administração). -->
+    <VerticalStackLayout BackgroundColor="{StaticResource Card}">
+        <VerticalStackLayout.Triggers>
+            <DataTrigger TargetType="VerticalStackLayout"
+                         Binding="{Binding Lancamento}"
+                         Value="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource LancamentoBg}" />
+            </DataTrigger>
+            <DataTrigger TargetType="VerticalStackLayout"
+                         Binding="{Binding Administracao}"
+                         Value="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource AdministracaoBg}" />
+            </DataTrigger>
+        </VerticalStackLayout.Triggers>
+
+        <ScrollView Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never">
+            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Subabas}"
+                                   Padding="6,0">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="nav:SubAba">
+                        <Grid RowDefinitions="*,3"
+                              WidthRequest="74"
+                              HeightRequest="68">
+                            <VerticalStackLayout Spacing="3"
+                                                 Padding="4,10,4,0"
+                                                 VerticalOptions="Start">
+                                <Image Source="{Binding Icone}"
+                                       WidthRequest="22"
+                                       HeightRequest="22"
+                                       HorizontalOptions="Center"
+                                       AutomationProperties.IsInAccessibleTree="False" />
+                                <Label Style="{StaticResource TextoDeSubaba}"
+                                       Text="{Binding Titulo}"
+                                       AutomationProperties.IsInAccessibleTree="False">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding Selecionada}"
+                                                     Value="True">
+                                            <Setter Property="TextColor" Value="{StaticResource Ink}" />
+                                            <Setter Property="FontAttributes" Value="Bold" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </VerticalStackLayout>
+                            <BoxView Grid.Row="1"
+                                     Color="{StaticResource Destaque}"
+                                     IsVisible="{Binding Selecionada}">
+                                <BoxView.Triggers>
+                                    <DataTrigger TargetType="BoxView"
+                                                 Binding="{Binding Lancamento}"
+                                                 Value="True">
+                                        <Setter Property="Color" Value="{StaticResource LancamentoAtivo}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="BoxView"
+                                                 Binding="{Binding Administracao}"
+                                                 Value="True">
+                                        <Setter Property="Color" Value="{StaticResource AdministracaoAtivo}" />
+                                    </DataTrigger>
+                                </BoxView.Triggers>
+                            </BoxView>
+                            <Button Grid.RowSpan="2"
+                                    Style="{StaticResource BotaoDeLinha}"
+                                    Command="{Binding Abrir}"
+                                    SemanticProperties.Description="{Binding Titulo}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+        </ScrollView>
+        <BoxView Style="{StaticResource Divisoria}" />
+    </VerticalStackLayout>
+
+</ContentView>
