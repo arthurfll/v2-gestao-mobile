@@ -113,7 +113,7 @@ public sealed class CacheDeConsultas
             {
                 if (geracao != _geracao || epoca != Epoca(caminho))
                 {
-                    throw new RespostaAntigaException();
+                    throw new RespostaAntigaException(geracao != _geracao);
                 }
 
                 _memoria[caminho] = dado;

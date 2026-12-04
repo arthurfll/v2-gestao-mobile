@@ -20,5 +20,7 @@ Filtros em 2 × 2; cartões empilhados, com a explicação (o `title` da web) ao
 lista em tela cheia, sem o limite de 300 linhas; tocar em uma obra filtra e mostra o detalhe dela.
 
 ## Falta
-Leitura pela API (`FolhaNaoIntegrada`); exportação XLSX e relatório em PDF (Fase 8); conferência dos números
-contra a web com os mesmos dados reais.
+Integrada à API (04/12/2026), testada com servidor falso e JSON sintético. **Não conferida contra a API real** nem
+contra os números da web. Leitura: `FolhaApi`.
+
+- Exportação XLSX e relatório em PDF (Fase 8).

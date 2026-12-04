@@ -14,4 +14,7 @@ Mês em lista (24 meses, nunca futuro) no lugar do campo de mês e dos botões d
 preenchidas em um cartão; obras agrupadas por contrato; "Salvar mês" fixo embaixo.
 
 ## Falta
-Leitura e escrita pela API (`EstoqueNaoIntegrado`).
+Integrada à API (04/12/2026), testada com servidor falso e JSON sintético. **Não conferida contra a API real** nem
+contra os números da web.
+
+- Leitura e escrita: `EstoqueApi` (a observação vai sempre; ausente apagaria).

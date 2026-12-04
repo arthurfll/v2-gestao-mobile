@@ -21,14 +21,16 @@ public class ApiTests
     private readonly ServidorFalso _servidor = new();
     private readonly SessaoAtual _sessao;
     private readonly AutenticacaoApi _api;
+    private readonly ClienteApi _cliente;
 
     public ApiTests()
     {
         var cache = new CacheDeConsultas();
         _sessao = new SessaoAtual(cache);
         var opcoes = new OpcoesDaApi(new Uri("https://api.exemplo.com"), "AlicerceGestao/teste", false);
-        var handler = new SessaoHttpHandler(_armazenamento, _sessao, opcoes) { InnerHandler = _servidor };
-        _api = new AutenticacaoApi(new ClienteApi(new HttpClient(handler) { BaseAddress = opcoes.Endereco }, cache));
+        var handler = new SessaoHttpHandler(_armazenamento, _sessao, _sessao, opcoes) { InnerHandler = _servidor };
+        _cliente = new ClienteApi(new HttpClient(handler) { BaseAddress = opcoes.Endereco }, cache);
+        _api = new AutenticacaoApi(_cliente);
     }
 
     [Fact]
@@ -103,6 +105,36 @@ public class ApiTests
     public void Http_sem_criptografia_so_em_endereco_local_e_quando_permitido(string endereco, bool permitir) =>
         Assert.Throws<ArgumentException>(() => new OpcoesDaApi(new Uri(endereco), "a", permitir));
 
+    [Fact]
+    public async Task Recusa_atrasada_do_token_anterior_nao_apaga_o_login_novo()
+    {
+        _armazenamento.Token = "antigo";
+        _servidor.Responder(HttpStatusCode.Unauthorized, """{"detail":"Sessão expirada"}""");
+        _servidor.AoReceber = () => _armazenamento.Token = "novo";
+
+        await _cliente.EscreverAsync(
+            HttpMethod.Put, "/api/saldo", new CorpoVazioDto(), JsonDeAutenticacao.Default.CorpoVazioDto,
+            JsonDeAutenticacao.Default.SaidaDto, default);
+
+        Assert.Equal("novo", _armazenamento.Token);
+    }
+
+    [Fact]
+    public async Task Acesso_recusado_pede_a_revalidacao_uma_vez_sem_repetir_a_chamada()
+    {
+        var avisos = 0;
+        _sessao.AcessoRecusado += (_, _) => avisos++;
+        var idas = 0;
+        _servidor.AoReceber = () => idas++;
+        _servidor.Responder(HttpStatusCode.Forbidden, """{"detail":"Sem permissão para esta área"}""");
+
+        await _cliente.EscreverAsync(
+            HttpMethod.Put, "/api/saldo", new CorpoVazioDto(), JsonDeAutenticacao.Default.CorpoVazioDto,
+            JsonDeAutenticacao.Default.SaidaDto, default);
+
+        Assert.Equal((1, 1), (avisos, idas));
+    }
+
     private sealed class ServidorFalso : HttpMessageHandler
     {
         private HttpStatusCode _status = HttpStatusCode.OK;
@@ -110,6 +142,8 @@ public class ApiTests
         private string? _cookie;
 
         public bool SemRede { get; set; }
+
+        public Action? AoReceber { get; set; }
 
         public HttpRequestMessage? Ultimo { get; private set; }
 
@@ -126,6 +160,7 @@ public class ApiTests
             }
 
             Ultimo = request;
+            AoReceber?.Invoke();
             Corpo = request.Content is null ? null : await request.Content.ReadAsStringAsync(cancellationToken);
             var resposta = new HttpResponseMessage(_status)
             {

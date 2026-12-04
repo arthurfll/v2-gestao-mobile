@@ -1,4 +1,5 @@
 using Alicerce.Gestao.App.Autenticacao;
+using Alicerce.Gestao.App.Navegacao;
 
 namespace Alicerce.Gestao.App;
 
@@ -18,6 +19,7 @@ public partial class App : Microsoft.Maui.Controls.Application
     protected override Window CreateWindow(IActivationState? activationState)
     {
         var janela = new Window(_inicializacao()) { Title = "Alicerce Gestão" };
+        janela.Resumed += (_, _) => (janela.Page as PrincipalPage)?.Retomar();
 
 #if DEBUG && WINDOWS
         // No Windows o app é testado com o tamanho de um telefone.

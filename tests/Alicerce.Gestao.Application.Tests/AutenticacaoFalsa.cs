@@ -8,6 +8,8 @@ internal sealed class AutenticacaoFalsa : IAutenticacao
 {
     public Resultado<Usuario> Resposta { get; set; } = Resultado<Usuario>.Ok(Usuarios.Criar());
 
+    public Resultado<Usuario>? RespostaDaTroca { get; set; }
+
     public bool FalharAoSair { get; set; }
 
     public int Consultas { get; private set; }
@@ -22,7 +24,7 @@ internal sealed class AutenticacaoFalsa : IAutenticacao
     }
 
     public Task<Resultado<Usuario>> TrocarSenhaAsync(string atual, string nova, CancellationToken cancelamento) =>
-        Task.FromResult(Resposta);
+        Task.FromResult(RespostaDaTroca ?? Resposta);
 
     public Task SairAsync(CancellationToken cancelamento) =>
         FalharAoSair ? Task.FromException(new HttpRequestException()) : Task.CompletedTask;

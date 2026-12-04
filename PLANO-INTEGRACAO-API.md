@@ -1,6 +1,19 @@
 # Plano: o app puxar os dados da API
 
-Data: 03/12/2026. Situação: **proposta, aguardando validação do responsável**. Nenhum código foi alterado.
+Data: 03/12/2026. Situação em 04/12/2026: **implementado em parte** (pedido do responsável).
+
+| Etapa (§7) | Situação |
+|---|---|
+| 0 Preparação | trabalho já estava commitado; Docker não foi subido |
+| 1 CI | workflow reativado, com build Release; **não executado** (nada foi enviado ao GitHub) |
+| 2 Acesso | A1 a A5 corrigidos (A5 sem teste automático, fica no App); **A6 e o roteiro na API real pendentes** |
+| 3 Base de leitura | feita (`docs/adr/0007`) |
+| 4 a 8 Saldo, Estoque, Tesouraria, Folha, Contas a pagar, Fluxo, Início | adaptadores feitos e testados com servidor falso; **números não conferidos contra a web local** |
+| 9 Android | pendente (faltam Android SDK e JDK; pedir autorização) |
+| 10 Demais telas | Carteira, Por obra e Medições a receber com página e adaptador (04/12/2026); falta validar na API local |
+
+As seções 3, 8 e 10 descrevem o estado **anterior** à implementação. Mudança de backend: nenhuma para ler e
+gravar; para o pedido de entrar uma vez só (04/12/2026) há uma proposta em `docs/backend-pendencias.md`.
 
 Quem for implementar: leia antes o `AGENTS.md` (vale acima deste plano) e a especificação de cada tela em
 `docs/telas/`. Se o código divergir deste plano, siga o código e corrija o plano.

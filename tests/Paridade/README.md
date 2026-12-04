@@ -12,3 +12,9 @@ node tests/Paridade/gerar-folha.mjs <caminho do v2-alicerce> <pasta temporária>
 node tests/Paridade/gerar-contaspagar.mjs <caminho do v2-alicerce> <pasta temporária>
 node tests/Paridade/gerar-fluxo.mjs <caminho do v2-alicerce> <pasta temporária>
 ```
+
+```bash
+node tests/Paridade/gerar-inicio.mjs <caminho do v2-alicerce> <pasta temporária>   # usa as bases de tesouraria.json
+node tests/Paridade/gerar-contratos.mjs <caminho do v2-alicerce> <pasta temporária>   # Carteira e Por obra
+node tests/Paridade/gerar-acompanhamento.mjs <caminho do v2-alicerce> <pasta temporária>   # Medições a receber
+```

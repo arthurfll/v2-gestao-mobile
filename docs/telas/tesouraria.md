@@ -22,5 +22,7 @@ do quadro flutuante; a memória de cálculo abre em tela cheia, com as abas no t
 registro. O botão voltar a fecha antes de sair da tela.
 
 ## Falta
-Leitura pela API (`TesourariaNaoIntegrada`); relatório em PDF (Fase 8); conferência contra a web com os mesmos
-dados reais.
+Integrada à API (04/12/2026), testada com servidor falso e JSON sintético. **Não conferida contra a API real** nem
+contra os números da web. Leitura: `TesourariaApi`.
+
+- Relatório em PDF (Fase 8).

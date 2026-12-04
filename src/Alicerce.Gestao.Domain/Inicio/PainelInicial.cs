@@ -1,5 +1,8 @@
 namespace Alicerce.Gestao.Domain.Inicio;
 
-/// <summary>Os números das três portas da página inicial.</summary>
+/// <summary>Os números das três portas da página inicial. Parte nula: não foi buscada para este perfil.</summary>
 public sealed record PainelInicial(
-    DateOnly Hoje, ResumoFinanceiro Financeiro, ResumoContratos Contratos, ResumoCompras Compras);
+    DateOnly Hoje,
+    ParteDoPainel<ResumoFinanceiro>? Financeiro,
+    ParteDoPainel<ResumoContratos>? Contratos,
+    ParteDoPainel<ResumoCompras>? Compras);

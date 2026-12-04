@@ -41,7 +41,11 @@ período, filtros, aba, modo, linhas abertas e coluna sobrevivem à atualizaçã
 - Na ficha, "em aberto" é só texto: o atalho para Contas a pagar ainda não existe.
 
 ## Falta
-Leitura pela API (`FluxoDeCaixaNaoIntegrado`); exportação XLSX (`POST /api/fluxo/exportar`) e relatório em PDF
+Integrada à API (04/12/2026), testada com servidor falso e JSON sintético. **Não conferida contra a API real** nem
+contra os números da web. Leitura: `FluxoDeCaixaApi`; medir tempo e memória com o
+volume real.
+
+Exportação XLSX (`POST /api/fluxo/exportar`) e relatório em PDF
 (Fase 8); gaveta "Conferir" (Fase 9); conferência contra a web com dados reais.
 
 ## Android (a verificar)

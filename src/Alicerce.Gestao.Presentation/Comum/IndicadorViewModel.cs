@@ -13,6 +13,8 @@ public sealed partial class IndicadorViewModel(string rotulo, string valor, stri
 
     public string Contexto => contexto;
 
+    public bool TemContexto => contexto.Length > 0;
+
     public Tom Tom => tom;
 
     public bool EmAviso => tom == Tom.Aviso;

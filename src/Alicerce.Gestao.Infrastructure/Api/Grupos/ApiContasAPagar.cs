@@ -7,5 +7,5 @@ namespace Alicerce.Gestao.Infrastructure.Api.Grupos;
 internal static class ApiContasAPagar
 {
     public static IServiceCollection AddApiContasAPagar(this IServiceCollection servicos) => servicos
-        .AddSingleton<ILeitorDasContasAPagar, ContasAPagarNaoIntegradas>();
+        .AddTransient<ILeitorDasContasAPagar, ContasAPagarApi>();
 }

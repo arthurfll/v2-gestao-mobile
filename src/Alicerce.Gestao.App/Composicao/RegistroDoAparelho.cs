@@ -4,6 +4,7 @@ using Alicerce.Gestao.App.Lancamentos;
 using Alicerce.Gestao.App.Navegacao;
 using Alicerce.Gestao.App.Plataforma;
 using Alicerce.Gestao.Application.Autenticacao;
+using Alicerce.Gestao.Application.Contratos.AReceber;
 using Alicerce.Gestao.Presentation.Comum;
 using Alicerce.Gestao.Presentation.Financeiro.FolhaDePagamento;
 using Alicerce.Gestao.Presentation.Lancamentos.Estoques;
@@ -22,6 +23,7 @@ public static class RegistroDoAparelho
         .AddPagina<TrocaDeSenhaPage>()
         .AddPagina<PrincipalPage>()
         .AddSingleton<IDialogos, DialogosMaui>()
+        .AddSingleton<IConsultaNoSuite, ConsultaNoSuiteMaui>()
         .AddVisao<SaldoViewModel, SaldoView>()
         .AddVisao<FolhaViewModel, FolhaView>()
         .AddVisao<EstoqueViewModel, EstoqueView>()

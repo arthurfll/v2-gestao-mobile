@@ -10,7 +10,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace Alicerce.Gestao.Presentation.Inicio;
 
 /// <summary>As portas da página inicial: só aparecem as que o perfil pode abrir.</summary>
-public sealed partial class InicioViewModel : ObservableObject
+public sealed partial class InicioViewModel : TelaViewModel
 {
     private static readonly CultureInfo Cultura = CultureInfo.GetCultureInfo("pt-BR");
 
@@ -25,32 +25,51 @@ public sealed partial class InicioViewModel : ObservableObject
         Portas = Montar(null);
     }
 
+    private PainelInicial? _dados;
+
     [ObservableProperty]
     public partial IReadOnlyList<Porta> Portas { get; set; }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TemErro))]
-    public partial string? Erro { get; set; }
-
-    public bool TemErro => Erro is not null;
-
     public bool DadosFicticios => _aviso.Texto is not null;
 
-    [RelayCommand]
-    private async Task CarregarAsync(CancellationToken cancelamento)
+    protected override async Task BuscarAsync(CancellationToken cancelamento)
     {
-        Erro = null;
         var resultado = await _leitor.ObterAsync(cancelamento);
-        if (resultado.Sucesso)
+        if (!Aceitar(resultado))
         {
-            Portas = Montar(resultado.Valor);
+            if (_dados is null)
+            {
+                Portas = [.. Montar(null).Select(p => p with { Valor = "—", Aviso = "números indisponíveis" })];
+            }
+
+            return;
         }
-        else
+
+        var novo = resultado.Valor;
+        // Falha ao atualizar não apaga o número que já estava na porta.
+        _dados = novo with
         {
-            Erro = resultado.Falha!.Mensagem;
-            Portas = [.. Montar(null).Select(p => p with { Valor = "—", Aviso = "números indisponíveis" })];
-        }
+            Financeiro = Manter(novo.Financeiro, _dados?.Financeiro),
+            Contratos = Manter(novo.Contratos, _dados?.Contratos),
+            Compras = Manter(novo.Compras, _dados?.Compras),
+        };
+        TemDados = true;
+        Portas = Montar(_dados);
+
+        string?[] falhas =
+        [
+            Falhou("a Tesouraria", novo.Financeiro?.Erro),
+            Falhou("os Contratos", novo.Contratos?.Erro),
+            Falhou("o Início", novo.Compras?.Erro),
+        ];
+        Erro = falhas.Any(f => f is not null) ? string.Join('\n', falhas.OfType<string>()) : null;
     }
+
+    private static ParteDoPainel<T>? Manter<T>(ParteDoPainel<T>? nova, ParteDoPainel<T>? antiga)
+        where T : class => nova is { Dados: null } && antiga?.Dados is { } dados ? nova with { Dados = dados } : nova;
+
+    private static string? Falhou(string oQue, string? erro) =>
+        erro is null ? null : $"Não foi possível carregar {oQue}: {erro}";
 
     private List<Porta> Montar(PainelInicial? dados)
     {
@@ -59,14 +78,14 @@ public sealed partial class InicioViewModel : ObservableObject
 
         if (_usuario.Pode(Telas.Tesouraria))
         {
-            portas.Add(Financeiro(Numero(), dados?.Financeiro));
+            portas.Add(Financeiro(Numero(), dados?.Financeiro?.Dados));
         }
 
         var telaDeContratos = new[] { (Telas.Carteira, "carteira"), (Telas.AReceber, "acompanhamento"), (Telas.PorObra, "porobra") }
             .FirstOrDefault(t => _usuario.Pode(t.Item1)).Item2;
         if (telaDeContratos is not null)
         {
-            portas.Add(Contratos(Numero(), telaDeContratos, dados?.Contratos));
+            portas.Add(Contratos(Numero(), telaDeContratos, dados?.Contratos?.Dados));
         }
 
         if (_usuario.Pode(Telas.Compras))
@@ -74,7 +93,12 @@ public sealed partial class InicioViewModel : ObservableObject
             portas.Add(Compras(Numero(), dados));
         }
 
-        return portas;
+        // Sem número, a porta diz por quê em vez de ficar "carregando…".
+        return dados is null
+            ? portas
+            : [.. portas.Select(p => p.Aviso == "carregando…"
+                ? p with { Valor = "—", Aviso = "números indisponíveis" }
+                : p)];
     }
 
     private Porta Financeiro(string numero, ResumoFinanceiro? r)
@@ -94,7 +118,7 @@ public sealed partial class InicioViewModel : ObservableObject
         var meses = r.Meses.Select(m => new BarraDoMes(Mes(m.Mes), m.Liquido, m.Parcial)).ToList();
         return porta with
         {
-            Valor = Moeda.Compacto(r.PosicaoBancaria, 1),
+            Valor = r.PosicaoBancaria is { } posicao ? Moeda.Compacto(posicao, 1) : "—",
             Aviso = r.Situacao,
             AvisoDeAtencao = r.FaltaDeCaixa,
             Meses = meses,
@@ -144,13 +168,13 @@ public sealed partial class InicioViewModel : ObservableObject
             Atalhos = [new("Visão geral", Abrir("compras"))],
         };
 
-        return dados is null
+        return dados?.Compras?.Dados is not { } compras
             ? porta
             : porta with
             {
-                Valor = Moeda.Compacto(dados.Compras.GastoNoAno, 1),
-                Aviso = dados.Compras.Situacao,
-                AvisoDeAtencao = dados.Compras.Indisponivel,
+                Valor = compras.GastoNoAno is { } gasto ? Moeda.Compacto(gasto, 1) : "—",
+                Aviso = compras.Situacao,
+                AvisoDeAtencao = compras.Indisponivel,
             };
     }
 

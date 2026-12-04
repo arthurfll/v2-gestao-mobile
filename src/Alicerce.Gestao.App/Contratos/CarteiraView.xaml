@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Contratos"
+             xmlns:ca="clr-namespace:Alicerce.Gestao.Presentation.Contratos.Carteira;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Contratos.Painel;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Contratos.CarteiraView"
+             x:DataType="ca:CarteiraViewModel">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="12"
+                                 Spacing="12">
+                <c:EstadoDeTela />
+
+                <VerticalStackLayout Spacing="12"
+                                     IsVisible="{Binding TemDados}">
+                    <FlexLayout Wrap="Wrap"
+                                BindableLayout.ItemsSource="{Binding Situacoes}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="ca:OpcaoDeSituacao">
+                                <Button Style="{StaticResource Chip}"
+                                        Margin="0,0,6,6"
+                                        Text="{Binding Rotulo}"
+                                        Command="{Binding Escolher}"
+                                        SemanticProperties.Description="{Binding Descricao}">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button"
+                                                     Binding="{Binding Selecionada}"
+                                                     Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Ink}" />
+                                            <Setter Property="TextColor" Value="{StaticResource Card}" />
+                                            <Setter Property="BorderColor" Value="{StaticResource Ink}" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                    <Label Style="{StaticResource Apoio}"
+                           Text="{Binding Manchete}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Indicadores}"
+                                         Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="p:IndicadorDeContratos">
+                                <l:IndicadorDeContratosView />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <!-- Mapa -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDoMapa}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Uma bolha por contrato · tamanho = saldo a medir · cor = pendência mais parada no órgão" />
+                            <l:MapaDoCeara HeightRequest="340"
+                                           Desenho="{Binding Mapa}"
+                                           Selecionar="{Binding SelecionarNoMapaCommand}" />
+                            <Label FontSize="11">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="● " TextColor="{StaticResource ContratoSemPendencia}" />
+                                        <Span Text="sem pendência no órgão   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="● " TextColor="{StaticResource ContratoAReceber}" />
+                                        <Span Text="até 30d   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="● " TextColor="{StaticResource ContratoAtencao}" />
+                                        <Span Text="31–60d   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="● " TextColor="{StaticResource ContratoCritico}" />
+                                        <Span Text="+60d" TextColor="{StaticResource Ink2}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <VerticalStackLayout Spacing="6"
+                                                 IsVisible="{Binding TemSelecaoNoMapa}">
+                                <ContentView>
+                                    <c:QuadroDeDetalhe BindingContext="{Binding DetalheDoMapa}" />
+                                </ContentView>
+                                <Button Text="Abrir obra"
+                                        IsVisible="{Binding PodeAbrirDoMapa}"
+                                        Command="{Binding AbrirDoMapaCommand}" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Carteira -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDaCarteira}" />
+                            <Label FontSize="11">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="■ " TextColor="{StaticResource ContratoRecebido}" />
+                                        <Span Text="recebido   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="■ " TextColor="{StaticResource ContratoAReceber}" />
+                                        <Span Text="a receber   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="■ " TextColor="{StaticResource ContratoSemPendencia}" />
+                                        <Span Text="retenção (impostos)   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="□ a medir · barra inteira = contrato + aditivos + reajustes · tocar abre o detalhe" TextColor="{StaticResource Ink2}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <Label Style="{StaticResource Apoio}"
+                                   Text="Nenhum contrato nesta situação."
+                                   IsVisible="{Binding SemContratos}" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Contratos}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="p:ItemDeContratos">
+                                        <l:ItemDeContratosView />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout IsVisible="{Binding TemConcluidos}">
+                                <Grid ColumnDefinitions="*,Auto"
+                                      Padding="0,10,0,4">
+                                    <Label Style="{StaticResource Sobrelinha}"
+                                           Text="Concluídos · só falta receber" />
+                                    <Label Grid.Column="1"
+                                           FontAttributes="Bold"
+                                           FontSize="13"
+                                           Text="{Binding ValorDosConcluidos}" />
+                                </Grid>
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Concluidos}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="p:ItemDeContratos">
+                                            <l:ItemDeContratosView />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Reajustes -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDosReajustes}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Por processo · líquido · onde está e há quanto tempo sem andamento" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Reajustes}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="p:ItemDeContratos">
+                                        <l:ItemDeContratosView />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Protocoladas -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDasProtocoladas}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Medições protocoladas ainda não pagas, por onde o processo está · cor = dias sem andamento" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Protocoladas}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="p:ItemDeContratos">
+                                        <l:ItemDeContratosView />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- "Abrir obra": a análise por cima da carteira, que continua montada por baixo. -->
+        <Grid RowDefinitions="Auto,*"
+              BackgroundColor="{StaticResource Bg}"
+              IsVisible="{Binding ObraAberta}">
+            <Button Style="{StaticResource BotaoSecundario}"
+                    Margin="12,8,12,0"
+                    HorizontalOptions="Start"
+                    Text="← Carteira"
+                    Command="{Binding FecharObraCommand}" />
+            <ContentView x:Name="Obra"
+                         Grid.Row="1" />
+        </Grid>
+    </Grid>
+
+</ContentView>

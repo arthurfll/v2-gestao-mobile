@@ -37,7 +37,8 @@
                         </Label.Triggers>
                     </Label>
                     <Label Style="{StaticResource TextoSecundario}"
-                           Text="{Binding Contexto}" />
+                           Text="{Binding Contexto}"
+                           IsVisible="{Binding TemContexto}" />
                 </VerticalStackLayout>
                 <Button Style="{StaticResource BotaoDeLinha}"
                         IsVisible="{Binding TemDetalhe}"

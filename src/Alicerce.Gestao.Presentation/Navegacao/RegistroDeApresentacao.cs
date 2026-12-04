@@ -11,6 +11,7 @@ public static class RegistroDeApresentacao
 {
     public static IServiceCollection AddApresentacao(this IServiceCollection servicos) => servicos
         .AddSingleton<CoordenadorDeRaiz>()
+        .AddSingleton<RevalidacaoDeAcesso>()
         .AddTransient<InicializacaoViewModel>()
         .AddTransient<EntradaViewModel>()
         .AddTransient<TrocaDeSenhaViewModel>()

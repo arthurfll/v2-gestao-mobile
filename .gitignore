@@ -492,3 +492,6 @@ $RECYCLE.BIN/
 *.jks
 *.p12
 *.mobileprovision
+
+# Endereco da API fixado nesta maquina (docs/adr/0005)
+ApiLocal.props

@@ -9,6 +9,12 @@
     <ProjectReference Include="../Alicerce.Gestao.Domain/Alicerce.Gestao.Domain.csproj" />
   </ItemGroup>
 
+  <!-- Os testes leem os DTOs: assim a paridade com a web passa pelo mapeamento de producao. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Alicerce.Gestao.Infrastructure.Tests" />
+    <InternalsVisibleTo Include="Alicerce.Gestao.Presentation.Tests" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Http" />
   </ItemGroup>

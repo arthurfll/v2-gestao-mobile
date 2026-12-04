@@ -4,6 +4,7 @@ using Alicerce.Gestao.Application.Comum;
 using Alicerce.Gestao.Application.Financeiro;
 using Alicerce.Gestao.Domain.Comum;
 using Alicerce.Gestao.Domain.Financeiro.Tesouraria;
+using Alicerce.Gestao.Infrastructure.Financeiro.Tesouraria;
 using Alicerce.Gestao.Presentation.Comum;
 using Alicerce.Gestao.Presentation.Financeiro.Tesouraria;
 
@@ -333,36 +334,9 @@ public class ParidadeDaTesourariaTests
 
     private static DateOnly Mes(JsonElement e) => DateOnly.ParseExact(T(e) + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture);
 
-    private static DadosDaTesouraria Ler(JsonElement d)
-    {
-        static decimal N(JsonElement e, string nome) => e.GetProperty(nome).GetDecimal();
-        static string S(JsonElement e, string nome) => e.GetProperty(nome).GetString()!;
-        return new(
-            Dia(d.GetProperty("hoje")),
-            [.. Itens(d, "contas").Select(c => new ContaNaTesouraria(
-                S(c, "Empresa"), S(c, "Banco"), S(c, "Descricao"), N(c, "LimiteTotal"), N(c, "LimiteUtilizado"),
-                N(c, "AplicadoLivre"), N(c, "AplicadoBloqueado"), N(c, "SaldoEmConta"), Dia(c.GetProperty("Data"))))],
-            [.. Itens(d, "estoque").Select(e => new EstoqueNaObra(S(e, "obra"), S(e, "contrato"), N(e, "v"), Mes(e.GetProperty("mes"))))],
-            [.. Itens(d, "receber").Select(r => new ItemAReceber(
-                S(r, "contrato"), r.GetProperty("numero").GetString(), S(r, "obra"),
-                r.GetProperty("bm").ValueKind == JsonValueKind.Null ? null : r.GetProperty("bm").GetInt32(), S(r, "tipo"),
-                r.GetProperty("protocolada").GetBoolean(), Dia(r.GetProperty("competencia")), N(r, "bruto"), N(r, "v")))],
-            [.. Itens(d, "vencidos").Select(v => new Vencido(S(v, "fonte"), S(v, "idade"), v.GetProperty("nao_adiavel").GetBoolean(), N(v, "v")))],
-            [.. Itens(d, "pagar_semanas").Select(s => new SemanaAPagar(N(s, "adiavel"), N(s, "nao_adiavel")))],
-            [.. Itens(d, "pagar_grupos").Select(g => new GrupoDeDespesa(T(g[0]), g[1].GetDecimal()))],
-            [.. Itens(d, "realizado").Select(m => new MesRealizado(Mes(m.GetProperty("mes")), N(m, "entradas"), N(m, "saidas")))],
-            [.. Itens(d, "realizado_semanas").Select(s => new SemanaRealizada(Dia(s.GetProperty("inicio")), N(s, "entradas"), N(s, "saidas")))],
-            [.. Itens(d, "titulos").Select(t => new TituloAPagar(
-                Dia(t[0]), T(t[1]), t[2].GetDecimal(), T(t[3]), T(t[4]), T(t[5]), T(t[6]), t[7].GetInt32() == 1))],
-            [.. Itens(d, "saidas_meses").Select(m => new SaidaDoMes(Mes(m[0]), m[1].GetDecimal(), m[2].GetDecimal()))],
-            [.. Itens(d, "medido").Select(m => new MedidoNoMes(Mes(m[0]), m[1].GetDecimal(), m[2].GetInt32()))],
-            [.. Itens(d, "curva_receb").Select(p => new PontoDaCurva(p[0].GetInt32(), p[1].GetDecimal()))],
-            [.. Itens(d, "gasto_obras").Select(g => new ValorDaObraNoMes(T(g[0]), Mes(g[1]), g[2].GetDecimal()))],
-            [.. Itens(d, "medido_obras").Select(g => new ValorDaObraNoMes(T(g[0]), Mes(g[1]), g[2].GetDecimal()))],
-            d.GetProperty("centro_contrato").EnumerateObject().ToDictionary(p => p.Name, p => T(p.Value)),
-            [.. Itens(d, "centros_excluidos").Select(T)],
-            DateTimeOffset.Parse(S(d, "erp_atualizado"), CultureInfo.InvariantCulture));
-    }
+    // O mapeamento é o de produção: o mesmo que lê a API.
+    private static DadosDaTesouraria Ler(JsonElement d) =>
+        TesourariaApi.Mapear(d.Deserialize(JsonDaTesouraria.Default.TesourariaDto)!);
 
     private sealed class LeitorFixo(DadosDaTesouraria dados) : ILeitorDaTesouraria
     {

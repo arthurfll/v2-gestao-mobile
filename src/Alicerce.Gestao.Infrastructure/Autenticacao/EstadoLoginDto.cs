@@ -7,5 +7,5 @@ internal sealed record EstadoLoginDto(
     string Email,
     string Perfil,
     bool Superadmin,
-    Dictionary<string, string>? Permissoes,
-    string? Escopo);
+    Dictionary<string, string>? Permissoes = null,
+    string? Escopo = null);

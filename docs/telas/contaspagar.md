@@ -41,7 +41,10 @@ dados continua na lista como "(fora dos dados)".
 - Larguras de coluna arrastáveis não se aplicam.
 
 ## Falta
-Leitura pela API (`ContasAPagarNaoIntegradas`); exportação XLSX (`POST /api/contaspagar/exportar`, contrato
+Integrada à API (04/12/2026), testada com servidor falso e JSON sintético. **Não conferida contra a API real** nem
+contra os números da web. Leitura: `ContasAPagarApi`.
+
+Exportação XLSX (`POST /api/contaspagar/exportar`, contrato
 `linhasExportAgenda`) e relatório em PDF (Fase 8); gaveta "Conferir" (Fase 9); conferência dos números contra a
 web com os mesmos dados reais.
 

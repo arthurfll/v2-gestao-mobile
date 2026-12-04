@@ -375,7 +375,9 @@ Regras gerais:
 Marque a fase só quando cumprir a definição de pronto.
 
 **Ordem pedida pelo responsável (03/12/2026):** primeiro tudo funcionando no Windows **sem integração com
-a API**; só depois a integração e os passos seguintes.
+a API**; só depois a integração e os passos seguintes. Em 04/12/2026 o responsável pediu a integração
+(`PLANO-INTEGRACAO-API.md`): as telas que já têm página passaram a ler e gravar pela API. **Nada foi validado
+contra a API real**; telas novas entram já com o adaptador.
 
 Teste por fase: **Fases 0 a 3 no Windows** (com o Android compilando); **da Fase 4 em diante, também no
 Android**, começando por revisar nele o que foi entregue antes. Esse ponto de virada é provisório: o
@@ -384,19 +386,24 @@ responsável pode antecipá-lo ou adiá-lo.
 - [ ] **0. Fundação** — solução, camadas, `global.json`, testes de arquitetura, CI, tema, ADRs (gráficos,
   distribuição, plataformas mínimas). A CI desta etapa compila Android e Windows.
 - [ ] **1. Acesso** — login, troca de senha obrigatória, sessão, sair, cliente HTTP, cache, menu por
-  permissão. *Pronta no Windows em modo simulado; falta validar contra a API e compilar no Android.*
+  permissão. *Pronta no Windows em modo simulado e escrita contra a API; falta validar contra a API real e compilar no
+  Android.*
 - [ ] **2. Início** — visão geral e selo "ERP lido"; consolida componentes (KPI, cartão, estados).
-  *Portas prontas no Windows com números fictícios; faltam o cabeçalho de indicadores, "Lançar dados", o
-  selo e os números reais.*
+  *Portas prontas, com leitura pela API; faltam o cabeçalho de indicadores, "Lançar dados", o selo e a
+  conferência dos números contra a web.*
 - [ ] **3. Primeiro lançamento** — Saldo bancário; valida formulário, escrita e invalidação.
-  *Tela pronta no Windows em modo simulado (`docs/telas/saldo.md`); falta a leitura e escrita pela API.*
+  *Tela pronta no Windows, com leitura e escrita pela API (`docs/telas/saldo.md`); falta validar contra a API
+  real.*
 - [ ] **4. Financeiro** — Tesouraria, Contas a pagar, Fluxo de caixa, Folha.
-  *Tesouraria, Folha, Contas a pagar e Fluxo de caixa prontas no Windows em modo simulado; falta a API, os números
-  contra a web e o Android.*
+  *Tesouraria, Folha, Contas a pagar e Fluxo de caixa prontas no Windows, com leitura pela API; faltam a
+  validação contra a API real, os números contra a web e o Android.*
 - [ ] **5. Contratos** — Carteira, Medições a receber, Por obra, Resultado, Relatório de medições.
+  *Carteira, Por obra e Medições a receber prontas no Windows, com a API e paridade com a web (04/12/2026);
+  faltam a validação do responsável na API local, Resultado, Relatório de medições e o Android.*
 - [ ] **6. Compras** — visão geral e fichas.
 - [ ] **7. Demais lançamentos** — Estoque, Medições, Obras, Contratos.
-  *Estoque pronto no Windows em modo simulado; Medições, Obras e Contratos têm as camadas internas, sem página.*
+  *Estoque pronto no Windows, com a API (falta validar na real); Medições, Obras e Contratos têm as camadas
+  internas, sem página nem adaptador de API.*
 - [ ] **8. Relatórios** — PDF e XLSX de todas as telas que os têm na web.
 - [ ] **9. Administração e Conferência** — incluindo Base de dados.
 - [ ] **10. Publicação Android** — ícones, splash, assinatura, teste interno do Google Play, política de

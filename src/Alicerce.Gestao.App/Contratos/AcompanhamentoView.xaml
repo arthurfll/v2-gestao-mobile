@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Contratos"
+             xmlns:a="clr-namespace:Alicerce.Gestao.Presentation.Contratos.AReceber;assembly=Alicerce.Gestao.Presentation"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Contratos.Painel;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Contratos.AcompanhamentoView"
+             x:DataType="a:AcompanhamentoViewModel">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="12"
+                                 Spacing="12">
+                <c:EstadoDeTela />
+
+                <VerticalStackLayout Spacing="12"
+                                     IsVisible="{Binding TemDados}">
+                    <Label Style="{StaticResource Apoio}"
+                           Text="{Binding Manchete}" />
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding Carimbo}" />
+                    <FlexLayout Wrap="Wrap">
+                        <Button Style="{StaticResource Chip}"
+                                Margin="0,0,6,6"
+                                Text="{Binding Erp.Rotulo}"
+                                IsVisible="{Binding Erp.Visivel}"
+                                Command="{Binding Erp.PedirCommand}"
+                                SemanticProperties.Hint="{Binding Erp.Explicacao}" />
+                        <Button Style="{StaticResource Chip}"
+                                Margin="0,0,6,6"
+                                Text="ⓘ Premissas"
+                                Command="{Binding AlternarPremissasCommand}" />
+                    </FlexLayout>
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding Erp.Explicacao}"
+                           IsVisible="{Binding Erp.Visivel}" />
+                    <Border Style="{StaticResource AvisoDeErro}"
+                            IsVisible="{Binding Erp.TemErro}">
+                        <Label Style="{StaticResource TextoDeErro}"
+                               Text="{Binding Erp.Erro}" />
+                    </Border>
+                    <ContentView IsVisible="{Binding MostrandoPremissas}">
+                        <c:QuadroDeDetalhe BindingContext="{Binding Premissas}" />
+                    </ContentView>
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Indicadores}"
+                                         Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="p:IndicadorDeContratos">
+                                <l:IndicadorDeContratosView />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <!-- Esteira -->
+                    <Label Style="{StaticResource TituloDeCartao}"
+                           Text="{Binding TituloDaEsteira}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Quadros}"
+                                         Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="a:QuadroDaEsteira">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Style="{StaticResource Sobrelinha}"
+                                           Text="{Binding Grupo}"
+                                           IsVisible="{Binding TemGrupo}" />
+                                    <Border Style="{StaticResource Cartao}">
+                                        <VerticalStackLayout Spacing="6">
+                                            <Grid ColumnDefinitions="*,Auto"
+                                                  ColumnSpacing="8">
+                                                <Label Style="{StaticResource TituloDeCartao}"
+                                                       Text="{Binding Nome}" />
+                                                <VerticalStackLayout Grid.Column="1">
+                                                    <Label Style="{StaticResource ValorDeIndicador}"
+                                                           HorizontalTextAlignment="End"
+                                                           Text="{Binding Valor}" />
+                                                    <Label Style="{StaticResource TextoSecundario}"
+                                                           HorizontalTextAlignment="End"
+                                                           Text="{Binding Quantidade}" />
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Secoes}"
+                                                                 Spacing="6">
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate x:DataType="a:SecaoDaEsteira">
+                                                        <VerticalStackLayout Spacing="2">
+                                                            <Grid ColumnDefinitions="*,Auto"
+                                                                  Padding="0,6,0,0"
+                                                                  IsVisible="{Binding TemNome}">
+                                                                <Label Style="{StaticResource Sobrelinha}"
+                                                                       Text="{Binding Nome}" />
+                                                                <Label Grid.Column="1"
+                                                                       Style="{StaticResource TextoSecundario}"
+                                                                       Text="{Binding Resumo}" />
+                                                            </Grid>
+                                                            <Label Style="{StaticResource TextoSecundario}"
+                                                                   Text="nenhuma"
+                                                                   IsVisible="{Binding Vazia}" />
+                                                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Cartoes}">
+                                                                <BindableLayout.ItemTemplate>
+                                                                    <DataTemplate x:DataType="p:ItemDeContratos">
+                                                                        <l:ItemDeContratosView />
+                                                                    </DataTemplate>
+                                                                </BindableLayout.ItemTemplate>
+                                                            </VerticalStackLayout>
+                                                            <Button Style="{StaticResource BotaoSecundario}"
+                                                                    Text="{Binding RotuloDoBotao}"
+                                                                    IsVisible="{Binding HaMais}"
+                                                                    Command="{Binding AlternarCommand}" />
+                                                        </VerticalStackLayout>
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
+                                            </VerticalStackLayout>
+                                            <Button Style="{StaticResource BotaoSecundario}"
+                                                    TextColor="{StaticResource ContratoPositivo}"
+                                                    Text="{Binding Pagos}"
+                                                    IsVisible="{Binding TemListaDePagos}"
+                                                    Command="{Binding AbrirPagos}" />
+                                            <Label Style="{StaticResource TextoSecundario}"
+                                                   Text="{Binding Pagos}"
+                                                   IsVisible="{Binding SemListaDePagos}" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <!-- Últimas atualizações -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="Últimas atualizações" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding SubtituloDasAtualizacoes}" />
+                            <Label Style="{StaticResource Apoio}"
+                                   Text="Nenhuma atualização nos últimos 14 dias."
+                                   IsVisible="{Binding SemAtualizacoes}" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Atualizacoes}"
+                                                 Spacing="6">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="a:DiaDeAtualizacoes">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Label Style="{StaticResource Sobrelinha}"
+                                                   Text="{Binding Titulo}" />
+                                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Itens}">
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate x:DataType="p:ItemDeContratos">
+                                                        <l:ItemDeContratosView />
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
+                                            </VerticalStackLayout>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <Button Style="{StaticResource BotaoSecundario}"
+                                    Text="{Binding RotuloDasAtualizacoes}"
+                                    IsVisible="{Binding HaMaisAtualizacoes}"
+                                    Command="{Binding AlternarAtualizacoesCommand}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="Histórico completo de cada medição em Lançamentos › Medições." />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Últimos recebimentos -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="Últimos recebimentos" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding SubtituloDosRecebimentos}" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Recebimentos}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="p:ItemDeContratos">
+                                        <l:ItemDeContratosView />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Por contrato -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDosContratos}" />
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="A receber por contrato (líquido), por onde está · tocar mostra o avanço do contrato" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Contratos}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="p:ItemDeContratos">
+                                        <l:ItemDeContratosView />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <Label FontSize="11">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="■ " TextColor="{StaticResource ContratoNaEmpresa}" />
+                                        <Span Text="na empresa   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="■ " TextColor="{StaticResource ContratoRecebido}" />
+                                        <Span Text="no órgão" TextColor="{StaticResource Ink2}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Por competência -->
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Style="{StaticResource TituloDeCartao}"
+                                   Text="{Binding TituloDoMensal}" />
+                            <Label FontSize="11">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Líquido por competência · " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="■ " TextColor="{StaticResource ContratoRecebido}" />
+                                        <Span Text="recebido   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="■ " TextColor="{StaticResource ContratoAReceber}" />
+                                        <Span Text="a receber   " TextColor="{StaticResource Ink2}" />
+                                        <Span Text="■ " TextColor="{StaticResource ContratoAtencao}" />
+                                        <Span Text="há +60 dias" TextColor="{StaticResource Ink2}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <c:BarrasEmpilhadas HeightRequest="200"
+                                                Dados="{Binding Mensal}"
+                                                Selecionar="{Binding SelecionarMesCommand}" />
+                            <ContentView IsVisible="{Binding TemMes}">
+                                <c:QuadroDeDetalhe BindingContext="{Binding DetalheDoMes}" />
+                            </ContentView>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- A gaveta da web: por cima da tela, que continua montada por baixo. -->
+        <Grid RowDefinitions="Auto,*"
+              BackgroundColor="{StaticResource Bg}"
+              IsVisible="{Binding FichaAberta}">
+            <Button Style="{StaticResource BotaoSecundario}"
+                    Margin="12,8,12,0"
+                    HorizontalOptions="Start"
+                    Text="{Binding RotuloDeVoltar}"
+                    Command="{Binding VoltarDaFichaCommand}" />
+            <ScrollView Grid.Row="1">
+                <ContentView Padding="12"
+                             BindingContext="{Binding Ficha}"
+                             x:DataType="a:FichaDoAcompanhamento">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Style="{StaticResource Titulo}"
+                               Text="{Binding Titulo}" />
+                        <Label Style="{StaticResource Apoio}"
+                               Text="{Binding Subtitulo}"
+                               IsVisible="{Binding TemSubtitulo}" />
+                        <Border Style="{StaticResource AvisoInformativo}"
+                                IsVisible="{Binding TemAviso}">
+                            <Label Text="{Binding Aviso}" />
+                        </Border>
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Marcos}"
+                                             Spacing="6"
+                                             IsVisible="{Binding TemMarcos}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="a:MarcoDaLinha">
+                                    <Grid ColumnDefinitions="20,*"
+                                          ColumnSpacing="6"
+                                          SemanticProperties.Description="{Binding Descricao}">
+                                        <Label Text="{Binding Marca}"
+                                               TextColor="{StaticResource ContratoRecebido}" />
+                                        <VerticalStackLayout Grid.Column="1">
+                                            <Label FontSize="13"
+                                                   Text="{Binding Nome}">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding Atual}"
+                                                                 Value="True">
+                                                        <Setter Property="FontAttributes" Value="Bold" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                            <Label Style="{StaticResource TextoSecundario}"
+                                                   Text="{Binding Nota}"
+                                                   IsVisible="{Binding TemNota}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout IsVisible="{Binding TemDatas}">
+                            <Label Style="{StaticResource Sobrelinha}"
+                                   Text="Datas" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Datas}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="a:DataDaFicha">
+                                        <VerticalStackLayout Spacing="2">
+                                            <BoxView Style="{StaticResource DivisoriaSuave}"
+                                                     Margin="0,6" />
+                                            <Label Style="{StaticResource TextoSecundario}"
+                                                   Text="{Binding Rotulo}" />
+                                            <Label FontSize="13"
+                                                   Text="{Binding Valor}">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding EmAviso}"
+                                                                 Value="True">
+                                                        <Setter Property="TextColor" Value="{StaticResource ContratoAtencao}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding EmAlerta}"
+                                                                 Value="True">
+                                                        <Setter Property="TextColor" Value="{StaticResource ContratoCritico}" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                            <Label Style="{StaticResource TextoSecundario}"
+                                                   Text="{Binding Nota}"
+                                                   IsVisible="{Binding TemNota}" />
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Blocos}"
+                                             Spacing="12">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="a:BlocoDaFicha">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Style="{StaticResource TituloDeCartao}"
+                                               Text="{Binding Titulo}"
+                                               IsVisible="{Binding TemTitulo}" />
+                                        <Label Style="{StaticResource TextoSecundario}"
+                                               Text="{Binding Texto}"
+                                               IsVisible="{Binding TemTexto}" />
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Linhas}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="p:ItemDeContratos">
+                                                    <l:ItemDeContratosView />
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding Observacao}"
+                               IsVisible="{Binding TemObservacao}" />
+                        <Button Text="{Binding RotuloDaAcao}"
+                                IsVisible="{Binding TemAcao}"
+                                Command="{Binding Acao}" />
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding Mensagem}"
+                               IsVisible="{Binding TemMensagem}" />
+                    </VerticalStackLayout>
+                </ContentView>
+            </ScrollView>
+        </Grid>
+    </Grid>
+
+</ContentView>

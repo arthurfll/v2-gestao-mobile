@@ -8,7 +8,9 @@ Itens que passaram só no Windows e precisam ser conferidos no Android.
 | Ícone, tela de abertura, tema claro forçado e backup desligado | 0 |
 | Campos de texto com borda como na web (o ajuste feito vale só no Windows) | 1 |
 | Barras de navegação, ícones, área segura, botão voltar e teclado virtual | 1 |
-| `SecureStorage`: gravar, restaurar e apagar a sessão | 1 |
+| `SecureStorage`: gravar, restaurar e apagar a sessão; chave perdida (restauração de aparelho) | 1 |
+| Voltar do segundo plano revalida o acesso | 1 |
+| `SocketsHttpHandler` com a API (HTTPS em Release); respostas grandes de Contas a pagar e Fluxo | 4 |
 | HTTP local em Debug (`10.0.2.2`) com a API de desenvolvimento | 1 |
 | Ocultar o conteúdo na pré-visualização de apps recentes | 1 |
 | Portas do Início: fotos, degradê, gráfico, altura fixa com fonte ampliada | 2 |
@@ -20,3 +22,11 @@ Itens que passaram só no Windows e precisam ser conferidos no Android.
 
 ## Contas a pagar e Fluxo de caixa
 Ver a seção "Android (a verificar)" de `docs/telas/contaspagar.md` e `docs/telas/fluxo.md`.
+
+## Carteira e Por obra
+Toque nas bolhas do mapa (arrasto não pode selecionar) e nos gráficos próprios; listas de escolha de contrato com
+nomes longos; desempenho do mapa (184 municípios) na rolagem; botão voltar com a obra aberta sobre a Carteira.
+
+## Medições a receber
+Área de transferência e abertura do navegador (Suite); ficha em tela cheia com botão voltar; consulta do estado da
+releitura com o app em segundo plano; desempenho da esteira com muitas medições abertas.

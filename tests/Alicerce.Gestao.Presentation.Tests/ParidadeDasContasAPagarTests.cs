@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using Alicerce.Gestao.Domain.Financeiro.ContasAPagar;
+using Alicerce.Gestao.Infrastructure.Financeiro.ContasAPagar;
 using Alicerce.Gestao.Presentation.Comum;
 using Alicerce.Gestao.Presentation.Financeiro.ContasAPagar;
 
@@ -285,32 +286,7 @@ public class ParidadeDasContasAPagarTests
         return padrao with { Tipo = Opcional(e, "dtipo"), Credor = Opcional(e, "dcred"), Ordem = Ordem(e, "ordD") ?? padrao.Ordem };
     }
 
-    private static DadosDasContasAPagar Ler(JsonElement d)
-    {
-        IEnumerable<JsonElement> Lista(string nome) => d.GetProperty(nome).EnumerateArray();
-        static CreditoNoCaixa Credito(JsonElement c) => new(S(c, "f"), Dia(S(c, "d")), c.GetProperty("v").GetDecimal());
-        var caixa = d.GetProperty("caixa");
-        return new(
-            Dia(S(d, "hoje")),
-            [
-                .. Lista("t").Select(x => new Titulo(
-                    Dia(S(x, "d")), x.GetProperty("v").GetDecimal(), S(x, "f"), S(x, "c"), S(x, "g"), S(x, "s"), S(x, "n"),
-                    S(x, "h"), S(x, "e"), S(x, "doc"), Opcional(x, "empresa") ?? string.Empty,
-                    Opcional(x, "chave_documento") ?? string.Empty, Opcional(x, "chave_obrigacao") ?? string.Empty,
-                    Opcional(x, "ge"), x.TryGetProperty("cr", out var cr) ? Credito(cr) : null)),
-            ],
-            [.. Lista("div_paga").Select(x => new PagamentoDeDivida(Dia(S(x, "m") + "-01"), S(x, "f"), S(x, "g"), x.GetProperty("v").GetDecimal()))],
-            [.. Lista("creditos").Select(Credito)],
-            [
-                .. Lista("limites").Select(x => new LimiteBancario(
-                    S(x, "b"), S(x, "emp"), x.GetProperty("lim").GetDecimal(), x.GetProperty("uso").GetDecimal(), Dia(S(x, "d")))),
-            ],
-            new(caixa.GetProperty("em_conta").GetDecimal(), caixa.GetProperty("folga").GetDecimal(), Data(caixa, "d")),
-            d.GetProperty("recebido_12m").GetDecimal(),
-            [
-                .. Lista("obras").Select(x => new ObraAReceber(
-                    S(x, "contrato"), Textos(x.GetProperty("centros")), x.GetProperty("a_receber").GetDecimal())),
-            ],
-            [.. Lista("centros_excluidos").Select(x => x.GetString()!)]);
-    }
+    // O mapeamento é o de produção: o mesmo que lê a API.
+    private static DadosDasContasAPagar Ler(JsonElement d) =>
+        ContasAPagarApi.Mapear(d.Deserialize(JsonDasContasAPagar.Default.ContasAPagarDto)!);
 }

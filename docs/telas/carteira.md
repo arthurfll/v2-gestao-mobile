@@ -15,7 +15,7 @@ receber é "concluído". Alertas de cadastro: valor não cadastrado, reajuste ma
 A situação (Ativos, Finalizados, Todos) vale para cartões, mapa e lista; "a receber", reajustes e protocoladas consideram
 todas as medições, como na web.
 
-Paridade: `tests/Paridade/gerar-carteira.mjs` roda o `carteira.ts` original sobre dados sintéticos.
+Paridade: `tests/Paridade/gerar-contratos.mjs` roda o `carteira.ts` original sobre dados sintéticos.
 
 ## Mapa
 A geometria é a mesma da web (`mapa-ce.json`), embutida como texto em `Infrastructure/Contratos/Carteira`. A projeção
@@ -33,8 +33,8 @@ com voltar; só aparece para quem tem a permissão `porobra`.
 Carregando, atualizando, vazio (sem contratos na situação), erro com repetição, sem permissão, sem conexão. A situação
 escolhida, o item aberto e a obra aberta sobrevivem à atualização.
 
-## Situação em 03/12/2026: INCOMPLETA
-Porte interrompido a pedido do responsável. Onde este documento descreve a tela como pronta, vale esta seção.
-
-- Há Domain, portas, simulação, mapa e parte dos ViewModels.
-- **Falta:** testes e paridade, a página XAML e o registro da rota em `RegistroDeCarteira`.
+## Situação em 04/12/2026
+Página, rota e leitura pela API prontas no Windows. Paridade com o `montarCarteira` original em
+`ParidadeDosContratosTests` (`tests/Paridade/gerar-contratos.mjs`). Páginas conferidas visualmente no modo
+demonstração. **Falta:** validar contra a API do Docker e comparar os números com a web (responsável, no app), o
+PDF (Fase 8) e o Android (toque no mapa e rolagem, `docs/android-pendencias.md`).

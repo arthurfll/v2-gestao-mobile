@@ -3,7 +3,8 @@ using System.Text.Json.Serialization;
 
 namespace Alicerce.Gestao.Infrastructure.Autenticacao;
 
-[JsonSourceGenerationOptions(JsonSerializerDefaults.Web)]
+[JsonSourceGenerationOptions(
+    JsonSerializerDefaults.Web, RespectNullableAnnotations = true, RespectRequiredConstructorParameters = true)]
 [JsonSerializable(typeof(EstadoLoginDto))]
 [JsonSerializable(typeof(EntradaDto))]
 [JsonSerializable(typeof(TrocaSenhaDto))]

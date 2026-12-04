@@ -1,48 +1,54 @@
-# name: CI
+name: CI
 
-# on:
-#   push:
-#     branches: [main]
-#   pull_request:
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
 
-# permissions:
-#   contents: read
+permissions:
+  contents: read
 
-# jobs:
-#   validar:
-#     runs-on: windows-latest
-#     timeout-minutes: 45
-#     steps:
-#       - uses: actions/checkout@v5
+jobs:
+  validar:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
 
-#       - uses: actions/setup-dotnet@v5
-#         with:
-#           global-json-file: global.json
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
 
-#       - uses: actions/setup-java@v5
-#         with:
-#           distribution: microsoft
-#           java-version: 21
+      - uses: actions/setup-java@v5
+        with:
+          distribution: microsoft
+          java-version: 21
 
-#       - name: Instalar o workload MAUI
-#         run: dotnet workload install maui
+      - name: Instalar o workload MAUI
+        run: dotnet workload install maui
 
-#       - name: Testar as camadas sem MAUI
-#         run: dotnet test Alicerce.Gestao.Testes.slnf
+      - name: Testar as camadas sem MAUI
+        run: dotnet test Alicerce.Gestao.Testes.slnf
 
-#       - name: Compilar para Windows
-#         run: dotnet build src/Alicerce.Gestao.App -f net11.0-windows10.0.19041.0
+      - name: Compilar para Windows
+        run: dotnet build src/Alicerce.Gestao.App -f net11.0-windows10.0.19041.0
 
-#       - name: Preparar o SDK do Android
-#         run: >
-#           dotnet build src/Alicerce.Gestao.App -f net11.0-android -t:InstallAndroidDependencies
-#           -p:AndroidSdkDirectory=${{ runner.temp }}\android-sdk
-#           -p:AcceptAndroidSDKLicenses=true
+      # Só pega erro de trimming/AOT e garante que o modo simulado fica de fora. O artefato não é publicado.
+      - name: Compilar Release para Windows
+        run: >
+          dotnet build src/Alicerce.Gestao.App -f net11.0-windows10.0.19041.0 -c Release
+          -p:ApiUrl=https://api.invalid
 
-#       - name: Compilar para Android
-#         run: >
-#           dotnet build src/Alicerce.Gestao.App -f net11.0-android
-#           -p:AndroidSdkDirectory=${{ runner.temp }}\android-sdk
+      - name: Preparar o SDK do Android
+        run: >
+          dotnet build src/Alicerce.Gestao.App -f net11.0-android -t:InstallAndroidDependencies
+          -p:AndroidSdkDirectory=${{ runner.temp }}\android-sdk
+          -p:AcceptAndroidSDKLicenses=true
 
-#       - name: Conferir a formatação
-#         run: dotnet format Alicerce.Gestao.slnx --verify-no-changes
+      - name: Compilar para Android
+        run: >
+          dotnet build src/Alicerce.Gestao.App -f net11.0-android
+          -p:AndroidSdkDirectory=${{ runner.temp }}\android-sdk
+
+      - name: Conferir a formatação
+        run: dotnet format Alicerce.Gestao.slnx --verify-no-changes

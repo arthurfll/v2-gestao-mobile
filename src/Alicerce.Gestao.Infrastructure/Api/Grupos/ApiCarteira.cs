@@ -11,10 +11,10 @@ namespace Alicerce.Gestao.Infrastructure.Api.Grupos;
 internal static class ApiCarteira
 {
     public static IServiceCollection AddApiCarteira(this IServiceCollection servicos) => servicos
-        .AddTransient<ILeitorDoPainelDeContratos, PainelDeContratosNaoIntegrado>()
+        .AddTransient<ILeitorDoPainelDeContratos, PainelDeContratosApi>()
         .AddSingleton<ILeitorDoMapaDoCeara, MapaDoCearaEmbutido>()
-        .AddTransient<ILeitorDoAcompanhamento, AcompanhamentoNaoIntegrado>()
-        .AddTransient<ILeitorDeDocumentosDaMedicao, AcompanhamentoNaoIntegrado>()
-        .AddTransient<ILeitorDaAtualizacaoDoErp, AcompanhamentoNaoIntegrado>()
-        .AddTransient<IPedidoDeAtualizacaoDoErp, AcompanhamentoNaoIntegrado>();
+        .AddTransient<ILeitorDoAcompanhamento, AcompanhamentoApi>()
+        .AddTransient<ILeitorDeDocumentosDaMedicao, AcompanhamentoApi>()
+        .AddTransient<ILeitorDaAtualizacaoDoErp, AtualizacaoDoErpApi>()
+        .AddTransient<IPedidoDeAtualizacaoDoErp, AtualizacaoDoErpApi>();
 }

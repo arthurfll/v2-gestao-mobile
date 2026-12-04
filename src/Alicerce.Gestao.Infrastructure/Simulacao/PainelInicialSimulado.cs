@@ -21,13 +21,14 @@ public sealed class PainelInicialSimulado(TimeProvider relogio) : ILeitorDoPaine
 
         return Task.FromResult(Resultado<PainelInicial>.Ok(new PainelInicial(
             hoje,
-            new ResumoFinanceiro(-1_250_000m, false, "O caixa cobre as próximas 13 semanas", meses),
-            new ResumoContratos(8_500_000m, "R$ 1,1 mi parados há +60 dias no órgão",
+            ParteDoPainel<ResumoFinanceiro>.Com(
+                new(-1_250_000m, false, "O caixa cobre as próximas 13 semanas", meses)),
+            ParteDoPainel<ResumoContratos>.Com(new(8_500_000m, "R$ 1,1 mi parados há +60 dias no órgão",
             [
                 new(EtapaAReceber.SemProtocolo, 1_200_000m),
                 new(EtapaAReceber.NoOrgao, 6_400_000m),
                 new(EtapaAReceber.Reajustes, 900_000m),
-            ]),
-            new ResumoCompras(12_400_000m, false, "37 itens atrasados — R$ 420 mil"))));
+            ])),
+            ParteDoPainel<ResumoCompras>.Com(new(12_400_000m, false, "37 itens atrasados — R$ 420 mil")))));
     }
 }

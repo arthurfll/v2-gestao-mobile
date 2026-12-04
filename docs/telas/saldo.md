@@ -29,4 +29,8 @@ Carregando, atualizando, erro com repetição, sem permissão (mensagem sem repe
 (confirma ao trocar de dia ou sair).
 
 ## Falta
-Leitura e escrita pela API (`SaldoNaoIntegrado`). Fechar o app com digitação pendente não é interceptado.
+Integrada à API (04/12/2026), testada com servidor falso e JSON sintético. **Não conferida contra a API real** nem
+contra os números da web.
+
+- Leitura e escrita: `SaldoApi`. A `observacao` por conta não é enviada (o servidor mantém a gravada) nem exibida.
+- Fechar o app com digitação pendente não é interceptado.

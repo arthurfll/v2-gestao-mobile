@@ -8,7 +8,8 @@ namespace Alicerce.Gestao.Infrastructure.Api;
 /// cabeçalhos exigidos pela API e da sessão recusada. Não envia Origin.
 /// </summary>
 public sealed class SessaoHttpHandler(
-    IArmazenamentoDeToken armazenamento, IExpiracaoDeSessao expiracao, OpcoesDaApi opcoes) : DelegatingHandler
+    IArmazenamentoDeToken armazenamento, IExpiracaoDeSessao expiracao, IAcessoRecusado acesso, OpcoesDaApi opcoes)
+    : DelegatingHandler
 {
     private const string Cookie = "gestao_sid";
 
@@ -38,10 +39,15 @@ public sealed class SessaoHttpHandler(
         await GuardarCookieAsync(resposta);
 
         var rotaDeAcesso = destino.AbsolutePath.StartsWith("/api/auth/", StringComparison.Ordinal);
-        if (resposta.StatusCode == HttpStatusCode.Unauthorized && !rotaDeAcesso)
+        // Um 401 atrasado, do token anterior, não derruba um login feito enquanto ele vinha.
+        if (resposta.StatusCode == HttpStatusCode.Unauthorized && !rotaDeAcesso && await armazenamento.ObterAsync() == token)
         {
             await armazenamento.ApagarAsync();
             expiracao.Expirar();
+        }
+        else if (resposta.StatusCode == HttpStatusCode.Forbidden && !rotaDeAcesso)
+        {
+            acesso.Recusar();
         }
 
         return resposta;

@@ -37,6 +37,8 @@
   </ItemGroup>
 
   <!-- Endereco da API: -p:ApiUrl=... Sem ele, o Debug usa o modo simulado (docs/adr/0005). -->
+  <!-- Opcional e fora do git: fixa o endereco nesta maquina, para o F5 do editor (so em Debug). -->
+  <Import Project="ApiLocal.props" Condition="'$(Configuration)' == 'Debug' And Exists('ApiLocal.props')" />
   <ItemGroup>
     <AssemblyMetadata Include="ApiUrl" Value="$(ApiUrl)" />
   </ItemGroup>

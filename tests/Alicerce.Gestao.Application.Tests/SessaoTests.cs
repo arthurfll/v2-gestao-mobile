@@ -57,6 +57,91 @@ public class SessaoTests
     }
 
     [Fact]
+    public async Task Troca_de_senha_com_sessao_vencida_volta_a_entrada()
+    {
+        _sessao.Definir(Usuarios.Criar(etapa: EtapaLogin.TrocarSenha));
+        _autenticacao.RespostaDaTroca = Resultado<Usuario>.Erro(TipoDeFalha.NaoAutenticado, "Sessão expirada");
+        _autenticacao.Resposta = Resultado<Usuario>.Erro(TipoDeFalha.NaoAutenticado, "Sessão expirada");
+
+        await new TrocarSenha(_autenticacao, _armazenamento, _sessao).ExecutarAsync("a", "b", default);
+
+        Assert.Null(_sessao.Usuario);
+        Assert.Null(_armazenamento.Token);
+    }
+
+    [Fact]
+    public async Task Senha_atual_errada_mantem_a_sessao()
+    {
+        _sessao.Definir(Usuarios.Criar(etapa: EtapaLogin.TrocarSenha));
+        _autenticacao.RespostaDaTroca = Resultado<Usuario>.Erro(TipoDeFalha.NaoAutenticado, "Senha atual incorreta.");
+
+        var resultado = await new TrocarSenha(_autenticacao, _armazenamento, _sessao).ExecutarAsync("a", "b", default);
+
+        Assert.Equal("Senha atual incorreta.", resultado.Falha?.Mensagem);
+        Assert.NotNull(_sessao.Usuario);
+        Assert.Equal("t", _armazenamento.Token);
+    }
+
+    [Fact]
+    public async Task Revalidar_atualiza_as_permissoes()
+    {
+        _sessao.Definir(Usuarios.Criar());
+        _autenticacao.Resposta = Resultado<Usuario>.Ok(Usuarios.Criar(permissoes: (Telas.Saldo, NivelAcesso.Ver)));
+
+        await Revalidar().ExecutarAsync(() => Task.FromResult(true), default);
+
+        Assert.True(_sessao.Usuario!.Pode(Telas.Saldo));
+    }
+
+    [Fact]
+    public async Task Revalidar_sem_rede_nao_desloga()
+    {
+        _sessao.Definir(Usuarios.Criar());
+        _autenticacao.Resposta = Resultado<Usuario>.Erro(TipoDeFalha.SemConexao, "sem rede");
+
+        await Revalidar().ExecutarAsync(() => Task.FromResult(true), default);
+
+        Assert.NotNull(_sessao.Usuario);
+        Assert.Equal("t", _armazenamento.Token);
+    }
+
+    [Fact]
+    public async Task Revalidar_sessao_recusada_volta_a_entrada()
+    {
+        _sessao.Definir(Usuarios.Criar());
+        _autenticacao.Resposta = Resultado<Usuario>.Erro(TipoDeFalha.NaoAutenticado, "Sessão expirada");
+
+        await Revalidar().ExecutarAsync(() => Task.FromResult(true), default);
+
+        Assert.Null(_sessao.Usuario);
+        Assert.Null(_armazenamento.Token);
+    }
+
+    [Fact]
+    public async Task Mudanca_de_acesso_adiada_mantem_o_menu_atual()
+    {
+        _sessao.Definir(Usuarios.Criar());
+        _autenticacao.Resposta = Resultado<Usuario>.Ok(Usuarios.Criar(perfil: "Y"));
+
+        await Revalidar().ExecutarAsync(() => Task.FromResult(false), default);
+
+        Assert.Equal("X", _sessao.Usuario!.Perfil);
+    }
+
+    [Fact]
+    public async Task Sem_mudanca_nada_e_perguntado()
+    {
+        _sessao.Definir(Usuarios.Criar());
+        var perguntas = 0;
+
+        await Revalidar().ExecutarAsync(() => Task.FromResult(++perguntas > 0), default);
+
+        Assert.Equal(0, perguntas);
+    }
+
+    private RevalidarSessao Revalidar() => new(_autenticacao, _armazenamento, _sessao);
+
+    [Fact]
     public void Aviso_de_mudanca_so_quando_algo_muda()
     {
         var avisos = 0;

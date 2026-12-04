@@ -9,7 +9,6 @@ public partial class PrincipalPage : ContentPage
     private readonly PrincipalViewModel _viewModel;
     private readonly Dictionary<Type, Func<View>> _visoes;
     private readonly Dictionary<TelaViewModel, View> _criadas = [];
-    private bool _carregada;
 
     public PrincipalPage(PrincipalViewModel viewModel, IEnumerable<VisaoDeTela> visoes)
     {
@@ -20,15 +19,8 @@ public partial class PrincipalPage : ContentPage
         MostrarTela();
     }
 
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-        if (!_carregada)
-        {
-            _carregada = true;
-            _viewModel.PainelInicial.CarregarCommand.Execute(null);
-        }
-    }
+    /// <summary>O app voltou ao primeiro plano.</summary>
+    public void Retomar() => _viewModel.RetomarCommand.Execute(null);
 
     protected override bool OnBackButtonPressed() => _viewModel.Voltar() || base.OnBackButtonPressed();
 

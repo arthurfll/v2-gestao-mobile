@@ -9,6 +9,8 @@ public static class RegistroDeAutenticacao
         .AddSingleton<CacheDeConsultas>()
         .AddSingleton<SessaoAtual>()
         .AddSingleton<IExpiracaoDeSessao>(s => s.GetRequiredService<SessaoAtual>())
+        .AddSingleton<IAcessoRecusado>(s => s.GetRequiredService<SessaoAtual>())
+        .AddTransient<RevalidarSessao>()
         .AddTransient<Entrar>()
         .AddTransient<TrocarSenha>()
         .AddTransient<Sair>()

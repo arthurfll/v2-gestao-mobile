@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Contratos.Painel;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Contratos.ItemDeContratosView"
+             x:DataType="p:ItemDeContratos">
+
+    <!-- Uma linha das tabelas da web: tocar abre o detalhe (a dica ao passar o mouse). -->
+    <VerticalStackLayout>
+        <BoxView Style="{StaticResource DivisoriaSuave}" />
+        <Grid ColumnDefinitions="3,*"
+              ColumnSpacing="8"
+              MinimumHeightRequest="48">
+            <BoxView Color="{Binding Cor, Converter={StaticResource Tokens}}"
+                     IsVisible="{Binding TemCor}" />
+            <VerticalStackLayout Grid.Column="1"
+                                 Padding="0,8"
+                                 Spacing="4">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8">
+                    <VerticalStackLayout Spacing="1">
+                        <Label FontSize="13"
+                               FontAttributes="Bold"
+                               Text="{Binding Titulo}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding Alerta}"
+                                             Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource ContratoCritico}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding Subtitulo}"
+                               IsVisible="{Binding TemSubtitulo}" />
+                        <Label Style="{StaticResource TextoSecundario}"
+                               Text="{Binding Complemento}"
+                               IsVisible="{Binding TemComplemento}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="1">
+                        <Label FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="End"
+                               Text="{Binding Valor}"
+                               IsVisible="{Binding TemValor}" />
+                        <Label Style="{StaticResource TextoSecundario}"
+                               HorizontalTextAlignment="End"
+                               Text="{Binding NotaDoValor}"
+                               IsVisible="{Binding TemNotaDoValor}" />
+                    </VerticalStackLayout>
+                </Grid>
+                <c:BarraProporcional HeightRequest="10"
+                                     Partes="{Binding Barra}"
+                                     IsVisible="{Binding TemBarra}" />
+                <FlexLayout Wrap="Wrap"
+                            BindableLayout.ItemsSource="{Binding Etiquetas}"
+                            IsVisible="{Binding TemEtiquetas}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="p:Etiqueta">
+                            <Border StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 4"
+                                    Padding="6,1"
+                                    Margin="0,0,4,2"
+                                    BackgroundColor="{Binding Fundo, Converter={StaticResource Tokens}}">
+                                <Label FontSize="11"
+                                       Text="{Binding Texto}"
+                                       TextColor="{Binding Cor, Converter={StaticResource Tokens}}" />
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </VerticalStackLayout>
+            <Button Grid.ColumnSpan="2"
+                    Style="{StaticResource BotaoDeLinha}"
+                    Command="{Binding TocarCommand}"
+                    SemanticProperties.Description="{Binding Descricao}" />
+        </Grid>
+        <VerticalStackLayout Spacing="6"
+                             Padding="0,0,0,8"
+                             IsVisible="{Binding Aberto}">
+            <ContentView>
+                <c:QuadroDeDetalhe BindingContext="{Binding Detalhe}" />
+            </ContentView>
+            <Button Style="{StaticResource BotaoSecundario}"
+                    Text="{Binding RotuloDaAcao}"
+                    Command="{Binding Acao}"
+                    IsVisible="{Binding TemAcaoNoDetalhe}" />
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+
+</ContentView>

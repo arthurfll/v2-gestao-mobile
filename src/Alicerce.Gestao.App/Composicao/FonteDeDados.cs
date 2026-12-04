@@ -29,13 +29,15 @@ public static class FonteDeDados
         }
 
         const bool permitirHttpLocal = true;
+        const bool testeEmDebug = true;
 #else
         const bool permitirHttpLocal = false;
+        const bool testeEmDebug = false;
 #endif
 
         var agente = $"AlicerceGestao/{AppInfo.VersionString} ({DeviceInfo.Platform} {DeviceInfo.VersionString})";
         return servicos
-            .AddApi(new OpcoesDaApi(new Uri(endereco!), agente, permitirHttpLocal))
+            .AddApi(new OpcoesDaApi(new Uri(endereco!), agente, permitirHttpLocal, testeEmDebug))
             .AddSingleton(new AvisoDeAmbiente(null));
     }
 }

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using Alicerce.Gestao.Domain.Financeiro.FolhaDePagamento;
+using Alicerce.Gestao.Infrastructure.Financeiro.FolhaDePagamento;
 using Alicerce.Gestao.Presentation.Financeiro.FolhaDePagamento;
 
 namespace Alicerce.Gestao.Presentation.Tests;
@@ -118,23 +119,7 @@ public class ParidadeDaFolhaTests
         Assert.InRange((double)obtido.Value, e - (Math.Abs(e) * 1e-9) - 1e-9, e + (Math.Abs(e) * 1e-9) + 1e-9);
     }
 
-    private static DadosDaFolha Ler(JsonElement d)
-    {
-        static DateOnly Mes(JsonElement e) => DateOnly.ParseExact(e.GetString() + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture);
-        static DateOnly Dia(JsonElement e) => DateOnly.ParseExact(e.GetString()!, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-        static string T(JsonElement e) => e.GetString()!;
-        IEnumerable<JsonElement> Lista(string nome) => d.GetProperty(nome).EnumerateArray();
-        return new DadosDaFolha(
-            Dia(d.GetProperty("hoje")),
-            [.. Lista("mes").Select(x => new ValorMensal(Mes(x[0]), T(x[1]), T(x[2]), x[3].GetDecimal()))],
-            [.. Lista("folha_centro").Select(x => new ValorPorCentro(Mes(x[0]), T(x[1]), T(x[2]), x[3].GetDecimal()))],
-            [.. Lista("contrato_centro").Select(x => new CentroDoContrato(T(x[0]), T(x[1])))],
-            [.. Lista("medido").Select(x => new MedidoMensal(Mes(x[0]), T(x[1]), x[2].GetDecimal()))],
-            [.. Lista("a_pagar").Select(x => new FolhaAPagar(Mes(x[0]), T(x[1]), x[2].GetDecimal(), Dia(x[3])))],
-            [.. Lista("lanc").Select(x => new LancamentoDaFolha(Dia(x[0]), T(x[1]), T(x[2]), T(x[3]), T(x[4]), x[5].GetDecimal(), T(x[6]), T(x[7])))],
-            [.. Lista("centros_excluidos").Select(T)],
-            d.GetProperty("d13").EnumerateObject().ToDictionary(
-                p => int.Parse(p.Name, CultureInfo.InvariantCulture),
-                p => new DecimoTerceiroPago(p.Value[0].GetDecimal(), p.Value[1].GetDecimal())));
-    }
+    // O mapeamento é o de produção: o mesmo que lê a API.
+    private static DadosDaFolha Ler(JsonElement d) =>
+        FolhaApi.Mapear(d.Deserialize(JsonDaFolha.Default.FolhaDto)!);
 }

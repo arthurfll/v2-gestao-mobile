@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using Alicerce.Gestao.Domain.Comum;
 using Alicerce.Gestao.Domain.Financeiro.FluxoDeCaixa;
+using Alicerce.Gestao.Infrastructure.Financeiro.FluxoDeCaixa;
 using Alicerce.Gestao.Presentation.Comum;
 using Alicerce.Gestao.Presentation.Financeiro.FluxoDeCaixa;
 
@@ -188,26 +189,7 @@ public class ParidadeDoFluxoTests
 
     private static DateOnly Data(string texto) => DateOnly.ParseExact(texto, "yyyy-MM-dd", CultureInfo.InvariantCulture);
 
-    private static DadosDoFluxo Ler(JsonElement d)
-    {
-        List<string> obras = Textos(d.GetProperty("obras")), grupos = Textos(d.GetProperty("grupos")), subs = Textos(d.GetProperty("subs"));
-        static string T(JsonElement e) => e.GetString()!;
-        return new(
-            Data(S(d, "hoje")),
-            [
-                .. d.GetProperty("p").EnumerateArray().Select(x => new Saida(
-                    Data(T(x[0])), x[1].GetDecimal(), T(x[2]), obras[x[3].GetInt32()], grupos[x[4].GetInt32()], subs[x[5].GetInt32()],
-                    T(x[6]), T(x[7]), T(x[9]), T(x[10]))),
-            ],
-            [
-                .. d.GetProperty("e").EnumerateArray().Select(x => new Entrada(
-                    Data(T(x[0])), x[1].GetDecimal(), T(x[2]), T(x[3]), T(x[4]), T(x[5]), T(x[6]), T(x[7]))),
-            ],
-            d.GetProperty("f").EnumerateObject().ToDictionary(
-                p => p.Name,
-                p => new Beneficiario(
-                    S(p.Value, "n"), Textos(p.Value.GetProperty("outros")), p.Value.GetProperty("ab").GetDecimal(),
-                    p.Value.GetProperty("venc").GetDecimal())),
-            Textos(d.GetProperty("centros_excluidos")));
-    }
+    // O mapeamento é o de produção: o mesmo que lê a API.
+    private static DadosDoFluxo Ler(JsonElement d) =>
+        FluxoDeCaixaApi.Mapear(d.Deserialize(JsonDoFluxo.Default.FluxoDto)!);
 }

@@ -29,11 +29,12 @@ public sealed partial class PrincipalViewModel : ObservableObject
     private readonly IDialogos _dialogos;
     private readonly Dictionary<string, IModuloDeTela> _modulos;
     private readonly Dictionary<string, TelaViewModel> _telas = new(StringComparer.Ordinal);
+    private readonly RevalidacaoDeAcesso _revalidacao;
     private Area? _area;
 
     public PrincipalViewModel(
         SessaoAtual sessao, MontadorDeMenu montador, Sair sair, ILeitorDoPainelInicial painel, AvisoDeAmbiente aviso,
-        IEnumerable<IModuloDeTela> modulos, IDialogos dialogos)
+        IEnumerable<IModuloDeTela> modulos, IDialogos dialogos, RevalidacaoDeAcesso revalidacao)
     {
         var usuario = sessao.Usuario ?? throw new InvalidOperationException("Sem sessão para montar o menu.");
         _areas = montador.Montar(usuario);
@@ -49,6 +50,9 @@ public sealed partial class PrincipalViewModel : ObservableObject
         MenuMais = new MaisViewModel(
             [.. _areas.Where(a => !NaBarra.Contains(a.Icone))], usuario, sair, area => _ = NavegarAsync(() => Abrir(area)));
         PainelInicial = new InicioViewModel(painel, usuario, aviso, rota => _ = NavegarAsync(() => AbrirRota(rota)));
+
+        _revalidacao = revalidacao;
+        revalidacao.HaDigitacaoPendente = () => Tela is { TemAlteracaoPendente: true };
 
         IrParaInicio();
     }
@@ -123,6 +127,10 @@ public sealed partial class PrincipalViewModel : ObservableObject
         _ = NavegarAsync(IrParaInicio);
         return true;
     }
+
+    /// <summary>O app voltou ao primeiro plano: o acesso pode ter mudado no servidor.</summary>
+    [RelayCommand]
+    private Task RetomarAsync() => _revalidacao.ExecutarAsync();
 
     // Sair de um lançamento com digitação não gravada pede confirmação.
     private async Task NavegarAsync(Action ir)
@@ -199,6 +207,12 @@ public sealed partial class PrincipalViewModel : ObservableObject
 
         Tela = ObterTela(pagina.Rota);
         _ = Tela?.AtivarAsync();
+
+        // Como as demais telas, o Início atualiza cada vez que passa a ser o visível.
+        if (pagina.Rota == ChaveInicio)
+        {
+            _ = PainelInicial.AtivarAsync();
+        }
     }
 
     private TelaViewModel? ObterTela(string rota)

@@ -56,7 +56,7 @@ public class AcessoTests
         (entrada.Email, entrada.Senha) = ("novo@exemplo.com", ContasSimuladas.Senha);
         await entrada.EntrarCommand.ExecuteAsync(null);
 
-        var troca = new TrocaDeSenhaViewModel(new TrocarSenha(_autenticacao, _sessao), CasoSair());
+        var troca = new TrocaDeSenhaViewModel(new TrocarSenha(_autenticacao, _armazenamento, _sessao), CasoSair());
         (troca.Atual, troca.Nova, troca.Repeticao) = (ContasSimuladas.Senha, "OutraSenha2026", "diferente");
         Assert.True(troca.NaoConferem);
         Assert.False(troca.SalvarCommand.CanExecute(null));
