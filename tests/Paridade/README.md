@@ -17,4 +17,6 @@ node tests/Paridade/gerar-fluxo.mjs <caminho do v2-alicerce> <pasta temporária>
 node tests/Paridade/gerar-inicio.mjs <caminho do v2-alicerce> <pasta temporária>   # usa as bases de tesouraria.json
 node tests/Paridade/gerar-contratos.mjs <caminho do v2-alicerce> <pasta temporária>   # Carteira e Por obra
 node tests/Paridade/gerar-acompanhamento.mjs <caminho do v2-alicerce> <pasta temporária>   # Medições a receber
+node tests/Paridade/gerar-resultado.mjs <caminho do v2-alicerce> <pasta temporária>   # Resultado das obras
+node tests/Paridade/gerar-relatorio.mjs <caminho do v2-alicerce> <pasta temporária>   # Relatório de medições
 ```

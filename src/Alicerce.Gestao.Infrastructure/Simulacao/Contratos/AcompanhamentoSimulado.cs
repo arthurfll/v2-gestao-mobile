@@ -20,7 +20,7 @@ public sealed class AcompanhamentoSimulado(SessaoAtual sessao, TimeProvider relo
         sessao.Responder(Telas.AReceber, Gerar, cancelamento);
 
     public Task<Resultado<IReadOnlyList<NotaFiscalDaMedicao>>> NotasAsync(int medicao, CancellationToken cancelamento) =>
-        Documentos(() => Notas(medicao), cancelamento);
+        Documentos(() => Notas(Carteira(), medicao), cancelamento);
 
     public Task<Resultado<IReadOnlyList<RecebimentoNoErp>>> RecebimentosAsync(int medicao, CancellationToken cancelamento) =>
         Documentos(() => Recebimentos(medicao), cancelamento);
@@ -75,9 +75,9 @@ public sealed class AcompanhamentoSimulado(SessaoAtual sessao, TimeProvider relo
         [.. Carteira().Recebimentos.Where(r => r.Medicao == medicao).OrderBy(r => r.Data)
             .Select(r => new RecebimentoNoErp(r.Data, r.Valor, r.Fonte, r.Base, "T-1", "Recebimento fictício da medição"))];
 
-    private IReadOnlyList<NotaFiscalDaMedicao> Notas(int id)
+    internal static IReadOnlyList<NotaFiscalDaMedicao> Notas(DadosDeContratos carteira, int id)
     {
-        if (Carteira().Medicoes.FirstOrDefault(m => m.Id == id) is not { Protocolada: true } m)
+        if (carteira.Medicoes.FirstOrDefault(m => m.Id == id) is not { Protocolada: true } m)
         {
             return [];
         }

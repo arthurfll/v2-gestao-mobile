@@ -14,6 +14,8 @@ public sealed partial class FichaDoAcompanhamento : ObservableObject
 
     public IReadOnlyList<MarcoDaLinha> Marcos { get; init; } = [];
 
+    public string TituloDasDatas { get; init; } = "Datas";
+
     public IReadOnlyList<DataDaFicha> Datas { get; init; } = [];
 
     public IReadOnlyList<BlocoDaFicha> Blocos { get; init; } = [];

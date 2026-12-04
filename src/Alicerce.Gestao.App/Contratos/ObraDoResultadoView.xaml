@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Contratos"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Contratos.Painel;assembly=Alicerce.Gestao.Presentation"
+             xmlns:r="clr-namespace:Alicerce.Gestao.Presentation.Contratos.ResultadoDasObras;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Contratos.ObraDoResultadoView"
+             x:DataType="r:PainelDaObra">
+
+    <VerticalStackLayout Spacing="12">
+        <!-- Ficha e avisos -->
+        <Border Style="{StaticResource Cartao}">
+            <Label Style="{StaticResource TextoSecundario}"
+                   LineHeight="1.4"
+                   Text="{Binding TextoDaFicha}" />
+        </Border>
+        <Border Style="{StaticResource AvisoInformativo}"
+                IsVisible="{Binding TemAvisos}">
+            <Label Style="{StaticResource TextoSecundario}"
+                   Text="{Binding TextoDosAvisos}" />
+        </Border>
+
+        <!-- Receita e custo no tempo -->
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="{Binding TituloDaCurva}" />
+                <FlexLayout BindableLayout.ItemsSource="{Binding Curvas}"
+                            BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                            Wrap="Wrap" />
+                <c:LinhasNoTempo HeightRequest="220"
+                                 IsVisible="{Binding Acumulada}"
+                                 Dados="{Binding Linhas}"
+                                 Selecionar="{Binding SelecionarMesDaCurvaCommand}" />
+                <c:BarrasEmpilhadas HeightRequest="220"
+                                    IsVisible="{Binding MesAMes}"
+                                    Dados="{Binding Colunas}"
+                                    Selecionar="{Binding SelecionarMesDaCurvaCommand}" />
+                <c:Legendas BindableLayout.ItemsSource="{Binding LegendasDaCurva}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="Toque em um mês para ver os valores." />
+                <ContentView IsVisible="{Binding TemMesDaCurva}">
+                    <c:QuadroDeDetalhe BindingContext="{Binding DetalheDaCurva}" />
+                </ContentView>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Em que se gastou -->
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="{Binding TituloDasCategorias}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="Toque numa categoria para abrir os tipos de gasto" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Categorias}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="p:ItemDeContratos">
+                            <l:ItemDeContratosView />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding NotaDasCategorias}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Caixa ou resultado acumulado -->
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="{Binding TituloDoCaixa}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding SobreOCaixa}" />
+                <c:BarrasComSinal HeightRequest="190"
+                                  Dados="{Binding Caixa}"
+                                  Selecionar="{Binding SelecionarMesDoCaixaCommand}" />
+                <ContentView IsVisible="{Binding TemMesDoCaixa}">
+                    <c:QuadroDeDetalhe BindingContext="{Binding DetalheDoCaixa}" />
+                </ContentView>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Maiores fornecedores -->
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="Maiores fornecedores" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding SobreOsFornecedores}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="Sem lançamentos no período."
+                       IsVisible="{Binding SemFornecedores}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Fornecedores}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="p:ItemDeContratos">
+                            <l:ItemDeContratosView />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Medições -->
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="{Binding TituloDasMedicoes}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding SobreAsMedicoes}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Medicoes}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="p:ItemDeContratos">
+                            <l:ItemDeContratosView />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Button Style="{StaticResource BotaoSecundario}"
+                        Text="{Binding RotuloDasMedicoes}"
+                        IsVisible="{Binding HaMaisMedicoes}"
+                        Command="{Binding AlternarMedicoesCommand}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding MarcaDasMedicoes}" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+
+</ContentView>

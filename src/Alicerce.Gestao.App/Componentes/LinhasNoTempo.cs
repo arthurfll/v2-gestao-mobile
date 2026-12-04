@@ -37,7 +37,7 @@ public sealed class LinhasNoTempo : GraphicsView, IDrawable
 
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
-        if (Dados is not { Rotulos.Count: > 1 } dados)
+        if (Dados is not { Rotulos.Count: > 0 } dados)
         {
             return;
         }
@@ -113,7 +113,7 @@ public sealed class LinhasNoTempo : GraphicsView, IDrawable
 
     private void AoTocar(object? origem, TouchEventArgs e)
     {
-        if (Dados is not { Rotulos.Count: > 1 } dados || e.Touches.Length == 0)
+        if (Dados is not { Rotulos.Count: > 0 } dados || e.Touches.Length == 0)
         {
             return;
         }

@@ -30,3 +30,9 @@ nomes longos; desempenho do mapa (184 municípios) na rolagem; botão voltar com
 ## Medições a receber
 Área de transferência e abertura do navegador (Suite); ficha em tela cheia com botão voltar; consulta do estado da
 releitura com o app em segundo plano; desempenho da esteira com muitas medições abertas.
+
+## Resultado das obras
+Toque no mês nos gráficos (curva, caixa e resultado da empresa) sem atrapalhar a rolagem; abrir e fechar a obra com o
+botão voltar, devolvendo a posição da lista; listas de meses do período livre; tempo de cálculo com a resposta real
+(a tela calcula no aparelho, sobre a maior parte dos custos desde jan/25), sobretudo na troca de período e na visão
+da empresa.

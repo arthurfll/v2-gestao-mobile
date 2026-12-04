@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Contratos"
+             xmlns:com="clr-namespace:Alicerce.Gestao.Presentation.Comum;assembly=Alicerce.Gestao.Presentation"
+             xmlns:r="clr-namespace:Alicerce.Gestao.Presentation.Contratos.ResultadoDasObras;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Contratos.ResultadoView"
+             x:DataType="r:ResultadoViewModel">
+
+    <ScrollView x:Name="Rolagem">
+        <VerticalStackLayout Padding="12"
+                             Spacing="12">
+            <c:EstadoDeTela />
+
+            <VerticalStackLayout Spacing="12"
+                                 IsVisible="{Binding TemDados}">
+                <VerticalStackLayout Spacing="6">
+                    <Button Style="{StaticResource BotaoSecundario}"
+                            Text="← Todas as obras"
+                            HorizontalOptions="Start"
+                            IsVisible="{Binding EmDetalhe}"
+                            Command="{Binding FecharObraCommand}" />
+                    <Label Style="{StaticResource Titulo}"
+                           Text="{Binding Titulo}"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Style="{StaticResource Apoio}"
+                           Text="{Binding Manchete}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout>
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Tipos}"
+                                BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                                Wrap="Wrap" />
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Margin="0,0,0,6"
+                           Text="Econômica: medido × gasto · Financeira: recebido × pago" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Vistas}"
+                                BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                                Wrap="Wrap"
+                                IsVisible="{Binding NasListas}" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Periodos}"
+                                BindableLayout.ItemTemplate="{StaticResource Escolha}"
+                                Wrap="Wrap" />
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="8"
+                          IsVisible="{Binding PeriodoLivre}">
+                        <VerticalStackLayout>
+                            <Label Style="{StaticResource RotuloDeCampo}"
+                                   Text="De" />
+                            <Picker ItemsSource="{Binding OpcoesDeMes}"
+                                    SelectedItem="{Binding De}"
+                                    ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                    TextColor="{StaticResource Ink}"
+                                    SemanticProperties.Description="Mês inicial" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Style="{StaticResource RotuloDeCampo}"
+                                   Text="Até" />
+                            <Picker ItemsSource="{Binding OpcoesDeMes}"
+                                    SelectedItem="{Binding Ate}"
+                                    ItemDisplayBinding="{Binding Rotulo, x:DataType=com:Opcao}"
+                                    TextColor="{StaticResource Ink}"
+                                    SemanticProperties.Description="Mês final" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding TextoDoPeriodo}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <FlexLayout Wrap="Wrap">
+                        <Button Style="{StaticResource Chip}"
+                                Margin="0,0,6,6"
+                                Padding="10,0"
+                                Text="ⓘ custos desde jan/25"
+                                Command="{Binding AlternarSobreOsCustosCommand}" />
+                        <Button Style="{StaticResource Chip}"
+                                Margin="0,0,6,6"
+                                Padding="10,0"
+                                Text="{Binding RotuloDasOcultas}"
+                                IsVisible="{Binding TemOcultas}"
+                                Command="{Binding AlternarOcultasCommand}"
+                                SemanticProperties.Hint="{Binding ObrasOcultas}" />
+                    </FlexLayout>
+                    <ContentView IsVisible="{Binding MostraSobreOsCustos}">
+                        <VerticalStackLayout Spacing="4">
+                            <ContentView>
+                                <c:QuadroDeDetalhe BindingContext="{Binding SobreOsCustos}" />
+                            </ContentView>
+                            <Label Style="{StaticResource TextoSecundario}"
+                                   Text="{Binding ObrasOcultas}"
+                                   IsVisible="{Binding TemOcultas}" />
+                        </VerticalStackLayout>
+                    </ContentView>
+                    <Label Style="{StaticResource TextoSecundario}"
+                           Text="{Binding Atualizado}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Cartoes}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="com:IndicadorViewModel">
+                            <c:CartaoDeIndicador />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <ContentView IsVisible="{Binding TemLista}">
+                    <l:ListaDoResultadoView BindingContext="{Binding Lista}" />
+                </ContentView>
+                <ContentView IsVisible="{Binding TemEmpresa}">
+                    <l:EmpresaDoResultadoView BindingContext="{Binding Empresa}" />
+                </ContentView>
+                <ContentView IsVisible="{Binding EmDetalhe}">
+                    <l:ObraDoResultadoView BindingContext="{Binding Obra}" />
+                </ContentView>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentView>

@@ -26,4 +26,21 @@ internal readonly struct LinhaPosicional
     public DateOnly Dia(int i) => DataDaApi.Dia(Texto(i));
 
     public DateOnly Mes(int i) => DataDaApi.Mes(Texto(i));
+
+    public string? TextoOpcional(int i) => _linha[i].ValueKind == JsonValueKind.Null ? null : Texto(i);
+
+    public decimal? ValorOpcional(int i) => _linha[i].ValueKind == JsonValueKind.Null ? null : Valor(i);
+
+    public int? InteiroOpcional(int i) => _linha[i].ValueKind == JsonValueKind.Null ? null : Inteiro(i);
+
+    /// <summary>Verdadeiro ou falso que a rota manda como 1 ou 0.</summary>
+    public bool Marca(int i) => Inteiro(i) switch
+    {
+        0 => false,
+        1 => true,
+        _ => throw new FormatException($"Marca fora de 0 e 1 na coluna {i}."),
+    };
+
+    public IReadOnlyList<string> Textos(int i) =>
+        [.. _linha[i].EnumerateArray().Select(e => e.GetString() ?? throw new FormatException($"Texto ausente na coluna {i}."))];
 }

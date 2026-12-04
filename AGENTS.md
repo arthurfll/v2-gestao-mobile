@@ -401,8 +401,8 @@ responsável pode antecipá-lo ou adiá-lo.
   *Tesouraria, Folha, Contas a pagar e Fluxo de caixa prontas no Windows, com leitura pela API; faltam a
   validação contra a API real, os números contra a web e o Android.*
 - [ ] **5. Contratos** — Carteira, Medições a receber, Por obra, Resultado, Relatório de medições.
-  *Carteira, Por obra e Medições a receber prontas no Windows, com a API e paridade com a web (04/12/2026);
-  faltam a validação do responsável na API local, Resultado, Relatório de medições e o Android.*
+  *Carteira, Por obra, Medições a receber e Resultado prontas no Windows, com a API e paridade com a web
+  (04/12/2026); faltam a validação do responsável na API local, Relatório de medições e o Android.*
 - [ ] **6. Compras** — visão geral e fichas.
 - [ ] **7. Demais lançamentos** — Estoque, Medições, Obras, Contratos.
   *Estoque pronto no Windows, com a API (falta validar na real); Medições, Obras e Contratos têm as camadas

@@ -34,6 +34,14 @@ class No {
   addEventListener(t, f) { this.ouvintes[t] = f }
   removeEventListener() {}
   getBoundingClientRect() { return { width: 600, height: 300, left: 0, top: 0 } }
+  // tabelas e listas de escolha criadas com createElement (Resultado)
+  createTHead() { return this.appendChild(new No('thead')) }
+  createTBody() { return this.appendChild(new No('tbody')) }
+  createTFoot() { return this.appendChild(new No('tfoot')) }
+  insertRow() { return this.appendChild(new No('tr')) }
+  insertCell() { return this.appendChild(new No('td')) }
+  get options() { return this.children }
+  scrollIntoView() {}
   todos() { return this.children.flatMap(n => [n, ...n.todos()]) }
   querySelectorAll(s) { return this.todos().filter(casa(s)) }
   querySelector(s) { return this.todos().find(casa(s)) ?? null }
@@ -63,6 +71,8 @@ export function instalar() {
   globalThis.innerWidth = 1200
   globalThis.innerHeight = 800
   globalThis.window = globalThis
+  globalThis.scrollTo = () => {}
+  globalThis.Option = function (rotulo, valor) { const o = new No('option'); o.textContent = rotulo; o.value = valor; return o }
 }
 
 /** Raiz que cria sob demanda os elementos que a tela procura por id. */

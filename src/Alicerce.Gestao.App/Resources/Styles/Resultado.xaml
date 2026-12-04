@@ -2,6 +2,10 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- Tokens e estilos exclusivos das telas do grupo Resultado. -->
+    <!-- Tokens exclusivos de frontend/src/paginas/resultado/resultado.css; as categorias usam as séries de Colors.xaml. -->
+    <Color x:Key="ResultadoAlertaBg">#FFF1D6</Color>
+    <Color x:Key="ResultadoAlerta">#8A5A00</Color>
+    <Color x:Key="ResultadoGraveBg">#FDE4E4</Color>
+    <Color x:Key="ResultadoGrave">#A12A2A</Color>
 
 </ResourceDictionary>

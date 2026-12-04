@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Alicerce.Gestao.App.Componentes"
+             xmlns:l="clr-namespace:Alicerce.Gestao.App.Contratos"
+             xmlns:p="clr-namespace:Alicerce.Gestao.Presentation.Contratos.Painel;assembly=Alicerce.Gestao.Presentation"
+             xmlns:r="clr-namespace:Alicerce.Gestao.Presentation.Contratos.ResultadoDasObras;assembly=Alicerce.Gestao.Presentation"
+             x:Class="Alicerce.Gestao.App.Contratos.EmpresaDoResultadoView"
+             x:DataType="r:PainelDaEmpresa">
+
+    <VerticalStackLayout Spacing="12">
+        <!-- Resultado em cascata -->
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="{Binding Titulo}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding Subtitulo}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Cascata}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="p:ItemDeContratos">
+                            <l:ItemDeContratosView />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="{Binding Nota}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Resultado operacional mês a mês -->
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="{Binding TituloDosMeses}" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="Resultado operacional de cada mês (depois da estrutura, antes de dívida, investimentos e retirada). Âmbar: medições ainda não lançadas. Toque em um mês." />
+                <c:BarrasComSinal HeightRequest="190"
+                                  Dados="{Binding Meses}"
+                                  Selecionar="{Binding SelecionarMesCommand}" />
+                <ContentView IsVisible="{Binding TemMes}">
+                    <c:QuadroDeDetalhe BindingContext="{Binding DetalheDoMes}" />
+                </ContentView>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Outras obras e centros -->
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource TituloDeCartao}"
+                       Text="Outras obras e centros (não estão em execução)" />
+                <Label Style="{StaticResource TextoSecundario}"
+                       Text="Nenhum no período."
+                       IsVisible="{Binding SemOutras}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Outras}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="p:ItemDeContratos">
+                            <l:ItemDeContratosView />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+
+</ContentView>

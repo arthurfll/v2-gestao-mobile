@@ -1,6 +1,7 @@
 using Alicerce.Gestao.Application.Contratos.AReceber;
 using Alicerce.Gestao.Application.Contratos.Carteira;
 using Alicerce.Gestao.Application.Contratos.Painel;
+using Alicerce.Gestao.Application.Contratos.Relatorio;
 using Alicerce.Gestao.Infrastructure.Contratos.Carteira;
 using Alicerce.Gestao.Infrastructure.Simulacao.Contratos;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,6 +14,7 @@ internal static class SimulacaoCarteira
         .AddSingleton<ILeitorDoPainelDeContratos, PainelDeContratosSimulado>()
         .AddSingleton<ILeitorDoMapaDoCeara, MapaDoCearaEmbutido>()
         .AddSingleton<AcompanhamentoSimulado>()
+        .AddSingleton<ILeitorDoRelatorioDeMedicoes, RelatorioSimulado>()
         .AddSingleton<ILeitorDoAcompanhamento>(p => p.GetRequiredService<AcompanhamentoSimulado>())
         .AddSingleton<ILeitorDeDocumentosDaMedicao>(p => p.GetRequiredService<AcompanhamentoSimulado>())
         .AddSingleton<ILeitorDaAtualizacaoDoErp>(p => p.GetRequiredService<AcompanhamentoSimulado>())

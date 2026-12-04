@@ -2,6 +2,7 @@ using System.Net;
 using Alicerce.Gestao.Application.Comum;
 using Alicerce.Gestao.Domain.Contratos.Painel;
 using Alicerce.Gestao.Infrastructure.Contratos.Painel;
+using Alicerce.Gestao.Infrastructure.Contratos.ResultadoDasObras;
 using Alicerce.Gestao.Infrastructure.Financeiro.ContasAPagar;
 using Alicerce.Gestao.Infrastructure.Financeiro.FluxoDeCaixa;
 using Alicerce.Gestao.Infrastructure.Financeiro.FolhaDePagamento;
@@ -140,4 +141,50 @@ public class AnalisesApiTests
 
         Assert.Equal(new Falha(TipoDeFalha.SemPermissao, "Sem permissão para esta área"), resposta.Falha);
     }
+
+    private const string ResultadoVazio = """
+        {"hoje":"2026-12-03","restrito":false,"contratos":[],"centros":{},"med":MEDICOES,"eco":[],"pago":[],"rec":[],
+         "apagar":{},"forn":[],"centros_excluidos":[]}
+        """;
+
+    [Fact]
+    public async Task Resultado_sem_os_campos_opcionais_continua_incompleto()
+    {
+        _api.Responder(ResultadoVazio.Replace("MEDICOES", "[]"));
+
+        var dados = (await new ResultadoApi(_api.Cliente).ObterAsync(default)).Valor;
+
+        Assert.Equal(["GET /api/resultado"], _api.Pedidos);
+
+        // Ausente é diferente de vazio: é o que deixa a Financeira "a conferir".
+        Assert.Null(dados.LiquidosRecebidos);
+        Assert.Null(dados.Conciliacao);
+        Assert.Empty(dados.Eventos);
+        Assert.Empty(dados.Estoque);
+    }
+
+    [Theory]
+    [InlineData("""[[1,2,3,"M","2026-01",100,"",0,null,93,null,0]]""")] // coluna a menos
+    [InlineData("""[[1,2,3,"X","2026-01",100,"",0,null,93,null,0,null]]""")] // tipo desconhecido
+    [InlineData("""[[1,2,3,"M","2026-01",null,"",0,null,93,null,0,null]]""")] // valor em branco
+    [InlineData("""[[1,2,3,"M","2026-01",100,"",0,null,93,null,2,null]]""")] // marca fora de 0 e 1
+    public async Task Resultado_fora_do_formato_e_falha(string medicoes)
+    {
+        _api.Responder(ResultadoVazio.Replace("MEDICOES", medicoes));
+
+        var resposta = await new ResultadoApi(_api.Cliente).ObterAsync(default);
+
+        Assert.Equal("O servidor devolveu uma resposta inesperada.", resposta.Falha?.Mensagem);
+    }
+
+    [Fact]
+    public async Task Resultado_sem_permissao()
+    {
+        _api.Responder("""{"detail":"Sem permissão"}""", HttpStatusCode.Forbidden);
+
+        var resposta = await new ResultadoApi(_api.Cliente).ObterAsync(default);
+
+        Assert.Equal(TipoDeFalha.SemPermissao, resposta.Falha?.Tipo);
+    }
+
 }

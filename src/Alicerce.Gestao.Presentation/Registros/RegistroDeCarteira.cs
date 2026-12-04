@@ -1,10 +1,12 @@
 using Alicerce.Gestao.Application.Contratos.AReceber;
 using Alicerce.Gestao.Application.Contratos.Carteira;
 using Alicerce.Gestao.Application.Contratos.Painel;
+using Alicerce.Gestao.Application.Contratos.Relatorio;
 using Alicerce.Gestao.Domain.Autenticacao;
 using Alicerce.Gestao.Presentation.Contratos.AReceber;
 using Alicerce.Gestao.Presentation.Contratos.Carteira;
 using Alicerce.Gestao.Presentation.Contratos.PorObra;
+using Alicerce.Gestao.Presentation.Contratos.Relatorio;
 using Alicerce.Gestao.Presentation.Navegacao;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -26,6 +28,10 @@ public static class RegistroDeCarteira
                 p.GetRequiredService<IPedidoDeAtualizacaoDoErp>(),
                 p.GetRequiredService<IConsultaNoSuite>(),
                 p.GetRequiredService<TimeProvider>()))))
+        .AddTransient<IModuloDeTela>(p => new ModuloDeTela(
+            "acompanhamento/relatorio", _ => new RelatorioViewModel(
+                p.GetRequiredService<ILeitorDoRelatorioDeMedicoes>(),
+                p.GetRequiredService<ILeitorDeDocumentosDaMedicao>())))
         .AddTransient<IModuloDeTela>(p => new ModuloDeTela(
             "porobra", _ => new PorObraViewModel(p.GetRequiredService<ILeitorDoPainelDeContratos>())));
 }

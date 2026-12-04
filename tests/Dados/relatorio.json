@@ -1,0 +1,1498 @@
+[
+ {
+  "resposta": {
+   "hoje": "2026-12-03",
+   "extraido_em": "2026-12-03T14:05:09Z",
+   "erp_lido_em": "2026-12-03T09:05:00Z",
+   "fonte": "gold.vw_PrevisaoRecebimento.PendenteLiquido",
+   "filtros": {
+    "contrato": null,
+    "obra": null,
+    "de": null,
+    "ate": null,
+    "tipo": null,
+    "etapa": null,
+    "condicao": null,
+    "kpi": null
+   },
+   "opcoes": {
+    "contratos": [
+     {
+      "id": 1,
+      "nome": "Contrato Alfa"
+     }
+    ],
+    "obras": [
+     {
+      "id": 10,
+      "nome": "Obra Um",
+      "contrato_id": 1
+     }
+    ],
+    "competencias": [
+     "2026-06",
+     "2026-07"
+    ]
+   },
+   "kpis": {
+    "total": 900000.5,
+    "medicao": 700000,
+    "reajuste": 200000.5,
+    "sem_protocolo": 300000,
+    "parado60": 150000.75,
+    "qtd": 7
+   },
+   "lista": {
+    "qtd": 5,
+    "saldo": 123456.78,
+    "bruto": 999999.99,
+    "retencao_informada": 39001.2,
+    "qtd_retencao_nao_informada": 1,
+    "recebido": 4000
+   },
+   "grupos": [
+    {
+     "chave": "G",
+     "tipo": "MEDICAO",
+     "rotulo": "Contrato Alfa › Obra Um",
+     "contrato_id": 1,
+     "contrato": "Contrato Alfa",
+     "obra_id": 10,
+     "obra": "Obra Um",
+     "nup": null,
+     "subtotal_recorte": 123456.78,
+     "saldo_nup": null,
+     "bms_nup": null,
+     "linhas": [
+      {
+       "id": 201,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 1,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200201,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150201.25,
+       "status": "Em elaboração",
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 202,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": null,
+       "tipo": "MEDICAO",
+       "competencia": null,
+       "bruto": 200202,
+       "retencao": null,
+       "recebido": 1000,
+       "saldo": 150202.25,
+       "status": null,
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 203,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 3,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200203,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150203.25,
+       "status": "Em elaboração",
+       "processo": "Em análise",
+       "protocolo": "P-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "analise",
+       "etapa_n": 3,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": true,
+       "idade_txt": "45 dias sem andamento",
+       "sem_nfs": false,
+       "notas": [
+        {
+         "numero": "10",
+         "data": "2026-10-02",
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        },
+        {
+         "numero": null,
+         "data": null,
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        }
+       ]
+      },
+      {
+       "id": 204,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 4,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200204,
+       "retencao": 0,
+       "recebido": 1000,
+       "saldo": 150204.25,
+       "status": "  ",
+       "processo": "  ",
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "pagamento",
+       "etapa_n": 5,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": true,
+       "alerta30": true,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 205,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 5,
+       "tipo": "REAJUSTE",
+       "competencia": "2026-07",
+       "bruto": 200205,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150205.25,
+       "status": "Em elaboração",
+       "processo": "Aguardando empenho",
+       "protocolo": "R-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empenho",
+       "etapa_n": 4,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      }
+     ]
+    }
+   ]
+  },
+  "web": {
+   "chips": [
+    "Todas as competências"
+   ],
+   "titulo": "Pendências por BM",
+   "destaque": "R$ 900.000,50",
+   "contexto": "Total do recorte: 7 linhas",
+   "cartoes": [
+    "R$ 300.000,00",
+    "R$ 150.000,75",
+    "R$ 700.000,00",
+    "R$ 200.000,50"
+   ],
+   "retencao": "R$ 39.001,20 · 1 sem informação",
+   "linhas": [
+    {
+     "status": "Em elaboração",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "—",
+     "classe": "neutra",
+     "retencao": "Não informada",
+     "competencia": "—"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Em análise · NUP P-1",
+     "idade": "45 dias sem andamento",
+     "classe": "amb",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Processo não informado",
+     "idade": "Medida há 40 dias",
+     "classe": "crit",
+     "retencao": "R$ 0,00",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Aguardando empenho · NUP R-1",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    }
+   ],
+   "extraido": "03/12/2026, 11:05",
+   "consulta": "/api/acompanhamento/relatorio"
+  }
+ },
+ {
+  "resposta": {
+   "hoje": "2026-12-03",
+   "extraido_em": "2026-12-03T14:05:09Z",
+   "erp_lido_em": "2026-12-03T09:05:00Z",
+   "fonte": "gold.vw_PrevisaoRecebimento.PendenteLiquido",
+   "filtros": {
+    "contrato": 1,
+    "obra": 10,
+    "de": "2026-06",
+    "ate": "2026-07",
+    "tipo": "MEDICAO",
+    "etapa": "empresa",
+    "condicao": "semnfs",
+    "kpi": "protocolo"
+   },
+   "opcoes": {
+    "contratos": [
+     {
+      "id": 1,
+      "nome": "Contrato Alfa"
+     }
+    ],
+    "obras": [
+     {
+      "id": 10,
+      "nome": "Obra Um",
+      "contrato_id": 1
+     }
+    ],
+    "competencias": [
+     "2026-06",
+     "2026-07"
+    ]
+   },
+   "kpis": {
+    "total": 900000.5,
+    "medicao": 700000,
+    "reajuste": 200000.5,
+    "sem_protocolo": 300000,
+    "parado60": 150000.75,
+    "qtd": 7
+   },
+   "lista": {
+    "qtd": 1,
+    "saldo": 123456.78,
+    "bruto": 999999.99,
+    "retencao_informada": 39001.2,
+    "qtd_retencao_nao_informada": 0,
+    "recebido": 4000
+   },
+   "grupos": [
+    {
+     "chave": "G",
+     "tipo": "MEDICAO",
+     "rotulo": "Contrato Alfa › Obra Um",
+     "contrato_id": 1,
+     "contrato": "Contrato Alfa",
+     "obra_id": 10,
+     "obra": "Obra Um",
+     "nup": null,
+     "subtotal_recorte": 123456.78,
+     "saldo_nup": null,
+     "bms_nup": null,
+     "linhas": [
+      {
+       "id": 201,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 1,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200201,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150201.25,
+       "status": "Em elaboração",
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 202,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": null,
+       "tipo": "MEDICAO",
+       "competencia": null,
+       "bruto": 200202,
+       "retencao": null,
+       "recebido": 1000,
+       "saldo": 150202.25,
+       "status": null,
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 203,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 3,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200203,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150203.25,
+       "status": "Em elaboração",
+       "processo": "Em análise",
+       "protocolo": "P-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "analise",
+       "etapa_n": 3,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": true,
+       "idade_txt": "45 dias sem andamento",
+       "sem_nfs": false,
+       "notas": [
+        {
+         "numero": "10",
+         "data": "2026-10-02",
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        },
+        {
+         "numero": null,
+         "data": null,
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        }
+       ]
+      },
+      {
+       "id": 204,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 4,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200204,
+       "retencao": 0,
+       "recebido": 1000,
+       "saldo": 150204.25,
+       "status": "  ",
+       "processo": "  ",
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "pagamento",
+       "etapa_n": 5,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": true,
+       "alerta30": true,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 205,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 5,
+       "tipo": "REAJUSTE",
+       "competencia": "2026-07",
+       "bruto": 200205,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150205.25,
+       "status": "Em elaboração",
+       "processo": "Aguardando empenho",
+       "protocolo": "R-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empenho",
+       "etapa_n": 4,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      }
+     ]
+    }
+   ]
+  },
+  "web": {
+   "chips": [
+    "Contrato Alfa",
+    "Obra Um",
+    "jun/26–jul/26",
+    "Medições",
+    "Na empresa",
+    "Medições sem NFS · informativo",
+    "Na empresa · sem protocolo"
+   ],
+   "titulo": "Na empresa · sem protocolo",
+   "destaque": "R$ 123.456,78",
+   "contexto": "Saldo da lista filtrada · 1 linha de 7 linhas",
+   "cartoes": [
+    "R$ 300.000,00",
+    "R$ 150.000,75",
+    "R$ 700.000,00",
+    "R$ 200.000,50"
+   ],
+   "retencao": "R$ 39.001,20",
+   "linhas": [
+    {
+     "status": "Em elaboração",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "—",
+     "classe": "neutra",
+     "retencao": "Não informada",
+     "competencia": "—"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Em análise · NUP P-1",
+     "idade": "45 dias sem andamento",
+     "classe": "amb",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Processo não informado",
+     "idade": "Medida há 40 dias",
+     "classe": "crit",
+     "retencao": "R$ 0,00",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Aguardando empenho · NUP R-1",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    }
+   ],
+   "extraido": "03/12/2026, 11:05",
+   "consulta": "/api/acompanhamento/relatorio?contrato=1&obra=10&de=2026-06&ate=2026-07&tipo=MEDICAO&etapa=empresa&condicao=semnfs&kpi=protocolo"
+  }
+ },
+ {
+  "resposta": {
+   "hoje": "2026-12-03",
+   "extraido_em": "2026-12-03T14:05:09Z",
+   "erp_lido_em": "2026-12-03T09:05:00Z",
+   "fonte": "gold.vw_PrevisaoRecebimento.PendenteLiquido",
+   "filtros": {
+    "contrato": 99,
+    "obra": 98,
+    "de": "2026-06",
+    "ate": null,
+    "tipo": "REAJUSTE",
+    "etapa": "analise",
+    "condicao": "parado",
+    "kpi": "parado"
+   },
+   "opcoes": {
+    "contratos": [
+     {
+      "id": 1,
+      "nome": "Contrato Alfa"
+     }
+    ],
+    "obras": [
+     {
+      "id": 10,
+      "nome": "Obra Um",
+      "contrato_id": 1
+     }
+    ],
+    "competencias": [
+     "2026-06",
+     "2026-07"
+    ]
+   },
+   "kpis": {
+    "total": 900000.5,
+    "medicao": 700000,
+    "reajuste": 200000.5,
+    "sem_protocolo": 300000,
+    "parado60": 150000.75,
+    "qtd": 7
+   },
+   "lista": {
+    "qtd": 1,
+    "saldo": 123456.78,
+    "bruto": 999999.99,
+    "retencao_informada": 39001.2,
+    "qtd_retencao_nao_informada": 0,
+    "recebido": 4000
+   },
+   "grupos": [
+    {
+     "chave": "G",
+     "tipo": "MEDICAO",
+     "rotulo": "Contrato Alfa › Obra Um",
+     "contrato_id": 1,
+     "contrato": "Contrato Alfa",
+     "obra_id": 10,
+     "obra": "Obra Um",
+     "nup": null,
+     "subtotal_recorte": 123456.78,
+     "saldo_nup": null,
+     "bms_nup": null,
+     "linhas": [
+      {
+       "id": 201,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 1,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200201,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150201.25,
+       "status": "Em elaboração",
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 202,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": null,
+       "tipo": "MEDICAO",
+       "competencia": null,
+       "bruto": 200202,
+       "retencao": null,
+       "recebido": 1000,
+       "saldo": 150202.25,
+       "status": null,
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 203,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 3,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200203,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150203.25,
+       "status": "Em elaboração",
+       "processo": "Em análise",
+       "protocolo": "P-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "analise",
+       "etapa_n": 3,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": true,
+       "idade_txt": "45 dias sem andamento",
+       "sem_nfs": false,
+       "notas": [
+        {
+         "numero": "10",
+         "data": "2026-10-02",
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        },
+        {
+         "numero": null,
+         "data": null,
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        }
+       ]
+      },
+      {
+       "id": 204,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 4,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200204,
+       "retencao": 0,
+       "recebido": 1000,
+       "saldo": 150204.25,
+       "status": "  ",
+       "processo": "  ",
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "pagamento",
+       "etapa_n": 5,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": true,
+       "alerta30": true,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 205,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 5,
+       "tipo": "REAJUSTE",
+       "competencia": "2026-07",
+       "bruto": 200205,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150205.25,
+       "status": "Em elaboração",
+       "processo": "Aguardando empenho",
+       "protocolo": "R-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empenho",
+       "etapa_n": 4,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      }
+     ]
+    }
+   ]
+  },
+  "web": {
+   "chips": [
+    "Seleção indisponível",
+    "Seleção indisponível",
+    "Desde jun/26",
+    "Reajustes",
+    "Em análise",
+    "Sem andamento há +60 dias",
+    "+60 dias"
+   ],
+   "titulo": "Sem andamento há mais de 60 dias",
+   "destaque": "R$ 123.456,78",
+   "contexto": "Saldo da lista filtrada · 1 linha de 7 linhas",
+   "cartoes": [
+    "R$ 300.000,00",
+    "R$ 150.000,75",
+    "R$ 700.000,00",
+    "R$ 200.000,50"
+   ],
+   "retencao": "R$ 39.001,20",
+   "linhas": [
+    {
+     "status": "Em elaboração",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "—",
+     "classe": "neutra",
+     "retencao": "Não informada",
+     "competencia": "—"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Em análise · NUP P-1",
+     "idade": "45 dias sem andamento",
+     "classe": "amb",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Processo não informado",
+     "idade": "Medida há 40 dias",
+     "classe": "crit",
+     "retencao": "R$ 0,00",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Aguardando empenho · NUP R-1",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    }
+   ],
+   "extraido": "03/12/2026, 11:05",
+   "consulta": "/api/acompanhamento/relatorio?contrato=99&obra=98&de=2026-06&tipo=REAJUSTE&etapa=analise&condicao=parado&kpi=parado"
+  }
+ },
+ {
+  "resposta": {
+   "hoje": "2026-12-03",
+   "extraido_em": "2026-12-03T14:05:09Z",
+   "erp_lido_em": "2026-12-03T09:05:00Z",
+   "fonte": "gold.vw_PrevisaoRecebimento.PendenteLiquido",
+   "filtros": {
+    "contrato": null,
+    "obra": null,
+    "de": null,
+    "ate": "2026-07",
+    "tipo": null,
+    "etapa": "empenho",
+    "condicao": null,
+    "kpi": "medicao"
+   },
+   "opcoes": {
+    "contratos": [
+     {
+      "id": 1,
+      "nome": "Contrato Alfa"
+     }
+    ],
+    "obras": [
+     {
+      "id": 10,
+      "nome": "Obra Um",
+      "contrato_id": 1
+     }
+    ],
+    "competencias": [
+     "2026-06",
+     "2026-07"
+    ]
+   },
+   "kpis": {
+    "total": 900000.5,
+    "medicao": 700000,
+    "reajuste": 200000.5,
+    "sem_protocolo": 300000,
+    "parado60": 150000.75,
+    "qtd": 7
+   },
+   "lista": {
+    "qtd": 1,
+    "saldo": 123456.78,
+    "bruto": 999999.99,
+    "retencao_informada": 39001.2,
+    "qtd_retencao_nao_informada": 0,
+    "recebido": 4000
+   },
+   "grupos": [
+    {
+     "chave": "G",
+     "tipo": "MEDICAO",
+     "rotulo": "Contrato Alfa › Obra Um",
+     "contrato_id": 1,
+     "contrato": "Contrato Alfa",
+     "obra_id": 10,
+     "obra": "Obra Um",
+     "nup": null,
+     "subtotal_recorte": 123456.78,
+     "saldo_nup": null,
+     "bms_nup": null,
+     "linhas": [
+      {
+       "id": 201,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 1,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200201,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150201.25,
+       "status": "Em elaboração",
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 202,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": null,
+       "tipo": "MEDICAO",
+       "competencia": null,
+       "bruto": 200202,
+       "retencao": null,
+       "recebido": 1000,
+       "saldo": 150202.25,
+       "status": null,
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 203,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 3,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200203,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150203.25,
+       "status": "Em elaboração",
+       "processo": "Em análise",
+       "protocolo": "P-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "analise",
+       "etapa_n": 3,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": true,
+       "idade_txt": "45 dias sem andamento",
+       "sem_nfs": false,
+       "notas": [
+        {
+         "numero": "10",
+         "data": "2026-10-02",
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        },
+        {
+         "numero": null,
+         "data": null,
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        }
+       ]
+      },
+      {
+       "id": 204,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 4,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200204,
+       "retencao": 0,
+       "recebido": 1000,
+       "saldo": 150204.25,
+       "status": "  ",
+       "processo": "  ",
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "pagamento",
+       "etapa_n": 5,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": true,
+       "alerta30": true,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 205,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 5,
+       "tipo": "REAJUSTE",
+       "competencia": "2026-07",
+       "bruto": 200205,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150205.25,
+       "status": "Em elaboração",
+       "processo": "Aguardando empenho",
+       "protocolo": "R-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empenho",
+       "etapa_n": 4,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      }
+     ]
+    }
+   ]
+  },
+  "web": {
+   "chips": [
+    "Até jul/26",
+    "Aguardando empenho",
+    "Medições"
+   ],
+   "titulo": "Medições pendentes",
+   "destaque": "R$ 123.456,78",
+   "contexto": "Saldo da lista filtrada · 1 linha de 7 linhas",
+   "cartoes": [
+    "R$ 300.000,00",
+    "R$ 150.000,75",
+    "R$ 700.000,00",
+    "R$ 200.000,50"
+   ],
+   "retencao": "R$ 39.001,20",
+   "linhas": [
+    {
+     "status": "Em elaboração",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "—",
+     "classe": "neutra",
+     "retencao": "Não informada",
+     "competencia": "—"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Em análise · NUP P-1",
+     "idade": "45 dias sem andamento",
+     "classe": "amb",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Processo não informado",
+     "idade": "Medida há 40 dias",
+     "classe": "crit",
+     "retencao": "R$ 0,00",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Aguardando empenho · NUP R-1",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    }
+   ],
+   "extraido": "03/12/2026, 11:05",
+   "consulta": "/api/acompanhamento/relatorio?ate=2026-07&etapa=empenho&kpi=medicao"
+  }
+ },
+ {
+  "resposta": {
+   "hoje": "2026-12-03",
+   "extraido_em": "2026-12-03T14:05:09Z",
+   "erp_lido_em": "2026-12-03T09:05:00Z",
+   "fonte": "gold.vw_PrevisaoRecebimento.PendenteLiquido",
+   "filtros": {
+    "contrato": null,
+    "obra": null,
+    "de": null,
+    "ate": null,
+    "tipo": null,
+    "etapa": "pagamento",
+    "condicao": null,
+    "kpi": "reajuste"
+   },
+   "opcoes": {
+    "contratos": [
+     {
+      "id": 1,
+      "nome": "Contrato Alfa"
+     }
+    ],
+    "obras": [
+     {
+      "id": 10,
+      "nome": "Obra Um",
+      "contrato_id": 1
+     }
+    ],
+    "competencias": [
+     "2026-06",
+     "2026-07"
+    ]
+   },
+   "kpis": {
+    "total": 900000.5,
+    "medicao": 700000,
+    "reajuste": 200000.5,
+    "sem_protocolo": 300000,
+    "parado60": 150000.75,
+    "qtd": 7
+   },
+   "lista": {
+    "qtd": 1,
+    "saldo": 123456.78,
+    "bruto": 999999.99,
+    "retencao_informada": 39001.2,
+    "qtd_retencao_nao_informada": 0,
+    "recebido": 4000
+   },
+   "grupos": [
+    {
+     "chave": "G",
+     "tipo": "MEDICAO",
+     "rotulo": "Contrato Alfa › Obra Um",
+     "contrato_id": 1,
+     "contrato": "Contrato Alfa",
+     "obra_id": 10,
+     "obra": "Obra Um",
+     "nup": null,
+     "subtotal_recorte": 123456.78,
+     "saldo_nup": null,
+     "bms_nup": null,
+     "linhas": [
+      {
+       "id": 201,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 1,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200201,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150201.25,
+       "status": "Em elaboração",
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 202,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": null,
+       "tipo": "MEDICAO",
+       "competencia": null,
+       "bruto": 200202,
+       "retencao": null,
+       "recebido": 1000,
+       "saldo": 150202.25,
+       "status": null,
+       "processo": null,
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empresa",
+       "etapa_n": 1,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 203,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 3,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200203,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150203.25,
+       "status": "Em elaboração",
+       "processo": "Em análise",
+       "protocolo": "P-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "analise",
+       "etapa_n": 3,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": true,
+       "idade_txt": "45 dias sem andamento",
+       "sem_nfs": false,
+       "notas": [
+        {
+         "numero": "10",
+         "data": "2026-10-02",
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        },
+        {
+         "numero": null,
+         "data": null,
+         "valor": 100000.5,
+         "liquido": 93000,
+         "aberto": 1500.25,
+         "retencao": null
+        }
+       ]
+      },
+      {
+       "id": 204,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 4,
+       "tipo": "MEDICAO",
+       "competencia": "2026-07",
+       "bruto": 200204,
+       "retencao": 0,
+       "recebido": 1000,
+       "saldo": 150204.25,
+       "status": "  ",
+       "processo": "  ",
+       "protocolo": null,
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "pagamento",
+       "etapa_n": 5,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": true,
+       "alerta30": true,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      },
+      {
+       "id": 205,
+       "contrato_id": 1,
+       "contrato": "Contrato Alfa",
+       "obra_id": 10,
+       "obra": "Obra Um",
+       "bm": 5,
+       "tipo": "REAJUSTE",
+       "competencia": "2026-07",
+       "bruto": 200205,
+       "retencao": 13000.4,
+       "recebido": 1000,
+       "saldo": 150205.25,
+       "status": "Em elaboração",
+       "processo": "Aguardando empenho",
+       "protocolo": "R-1",
+       "unidade": null,
+       "situacao": null,
+       "tramitou": null,
+       "entrega": null,
+       "etapa": "empenho",
+       "etapa_n": 4,
+       "dias": 40,
+       "sem_data": false,
+       "parado60": false,
+       "alerta30": false,
+       "idade_txt": "Medida há 40 dias",
+       "sem_nfs": true,
+       "notas": []
+      }
+     ]
+    }
+   ]
+  },
+  "web": {
+   "chips": [
+    "Todas as competências",
+    "Aguardando pagamento",
+    "Reajustes"
+   ],
+   "titulo": "Reajustes pendentes",
+   "destaque": "R$ 123.456,78",
+   "contexto": "Saldo da lista filtrada · 1 linha de 7 linhas",
+   "cartoes": [
+    "R$ 300.000,00",
+    "R$ 150.000,75",
+    "R$ 700.000,00",
+    "R$ 200.000,50"
+   ],
+   "retencao": "R$ 39.001,20",
+   "linhas": [
+    {
+     "status": "Em elaboração",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Na empresa · sem protocolo",
+     "idade": "—",
+     "classe": "neutra",
+     "retencao": "Não informada",
+     "competencia": "—"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Em análise · NUP P-1",
+     "idade": "45 dias sem andamento",
+     "classe": "amb",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Status não informado",
+     "detalhe": "Processo não informado",
+     "idade": "Medida há 40 dias",
+     "classe": "crit",
+     "retencao": "R$ 0,00",
+     "competencia": "jul/26"
+    },
+    {
+     "status": "Em elaboração",
+     "detalhe": "Aguardando empenho · NUP R-1",
+     "idade": "Medida há 40 dias",
+     "classe": "neutra",
+     "retencao": "R$ 13.000,40",
+     "competencia": "jul/26"
+    }
+   ],
+   "extraido": "03/12/2026, 11:05",
+   "consulta": "/api/acompanhamento/relatorio?etapa=pagamento&kpi=reajuste"
+  }
+ }
+]

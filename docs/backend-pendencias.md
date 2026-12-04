@@ -6,6 +6,7 @@ Mudanças que o app precisaria em `v2-alicerce`. Nada é alterado lá sem aprova
 |---|---|---|
 | Informar a versão mínima aceita do app | avisar quem precisa atualizar | a discutir |
 | Sessão longa para o app (abaixo) | entrar uma vez só no aparelho (pedido do responsável, 04/12/2026) | **aguardando aprovação** |
+| Cache em Redis das telas de análise | consultas pesadas (pedido do responsável, 04/12/2026): 6 h ou até o dado mudar; `backend/app/cache.py` | alterado no `v2-alicerce` local, **não publicado**; o contrato da API não muda e o app não precisa de ajuste |
 
 ## Sessão longa para o app
 
