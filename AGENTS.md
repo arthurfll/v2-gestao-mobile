@@ -14,6 +14,7 @@ lançamentos, administração e conferência de dados de uma construtora.
 - A web é a **referência funcional**: mesmos números, mesmas regras, mesmas permissões. O desenho das
   telas é adaptado ao celular, não copiado pixel a pixel.
 - A interface é em **português do Brasil**.
+- **Nesta primeira fase o app é somente leitura** (pedido do responsável, 04/12/2026; `docs/adr/0008`).
 
 ### Plataformas na fase atual
 
@@ -286,15 +287,17 @@ Os dados são financeiros, de folha e pessoais (LGPD).
 
 ## 11. Ambiente e comandos
 
-A máquina de desenvolvimento é Windows com SDK .NET 11 e o workload `maui` instalado. Em 03/12/2026
-**faltam o Android SDK e o JDK**, então o alvo Android não compila nela. Peça autorização antes de
+A máquina de desenvolvimento é Windows com SDK .NET 11 e o workload `maui` instalado, **sem Android SDK
+nem JDK**: o alvo Android compila no container de `compose.yaml` (pedido do responsável, 04/12/2026;
+`docker/android/README.md`), que gera o APK em `artifacts/apk/`. Peça autorização antes de
 instalar ferramentas. A máquina tem pouca memória livre: não deixe containers rodando sem uso.
 
 ```powershell
 dotnet workload list                                               # o MAUI já está instalado?
 dotnet restore
 dotnet build src/Alicerce.Gestao.App -f net11.0-windows10.0.19041.0 -t:Run   # teste das primeiras fases
-dotnet build src/Alicerce.Gestao.App -f net11.0-android            # garante que o Android compila
+docker compose run --rm apk                                        # compila o Android e gera o APK
+dotnet build src/Alicerce.Gestao.App -f net11.0-android            # onde houver Android SDK e JDK
 dotnet build src/Alicerce.Gestao.App -f net11.0-android -t:Run     # emulador ou aparelho
 dotnet test Alicerce.Gestao.Testes.slnf                            # camadas sem MAUI
 dotnet format Alicerce.Gestao.slnx --verify-no-changes

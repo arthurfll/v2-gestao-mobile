@@ -26,12 +26,12 @@ public sealed class EstoqueApi(ClienteApi api) : ILeitorDeEstoque, IGravadorDeEs
             : Resultado<ResultadoDoEstoque>.Erro(resposta.Falha!);
     }
 
-    private static MesDeEstoque Mapear(MesDeEstoqueDto d) => new(
+    private MesDeEstoque Mapear(MesDeEstoqueDto d) => new(
         DataDaApi.Mes(d.Mes),
         [.. d.Obras.Select(o => new ObraNoEstoque(
             o.ObraId, o.Obra, o.Contrato, o.Ativa, o.Valor, o.Observacao, o.Anterior,
             DataDaApi.MesOpcional(o.MesAnterior)))],
         d.Lancado, d.SalvoPor, DataDaApi.InstanteOpcional(d.SalvoEm),
         [.. d.MesesLancados.Select(DataDaApi.Mes)],
-        d.PodeEditar);
+        d.PodeEditar && !api.SomenteLeitura);
 }

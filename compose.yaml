@@ -1,0 +1,21 @@
+# Compila o APK do Android. Uso e limites em docker/android/README.md.
+name: alicerce-gestao-apk
+
+services:
+  apk:
+    build: docker/android
+    image: alicerce-gestao-apk:net11
+    command: ["bash", "/src/docker/android/compilar.sh"]
+    environment:
+      CONFIGURACAO: ${CONFIGURACAO:-Debug}
+      API_URL: ${API_URL:-}
+    volumes:
+      - .:/src:ro
+      - ./artifacts/apk:/saida
+      - nuget:/root/.nuget/packages
+      # Chave de assinatura de teste: sem guarda-la, cada build assinaria diferente e o aparelho recusaria atualizar.
+      - chave-de-teste:/root/.local/share/Xamarin
+
+volumes:
+  nuget:
+  chave-de-teste:

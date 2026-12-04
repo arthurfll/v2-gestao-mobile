@@ -29,7 +29,7 @@ public class ApiTests
         _sessao = new SessaoAtual(cache);
         var opcoes = new OpcoesDaApi(new Uri("https://api.exemplo.com"), "AlicerceGestao/teste", false);
         var handler = new SessaoHttpHandler(_armazenamento, _sessao, _sessao, opcoes) { InnerHandler = _servidor };
-        _cliente = new ClienteApi(new HttpClient(handler) { BaseAddress = opcoes.Endereco }, cache);
+        _cliente = new ClienteApi(new HttpClient(handler) { BaseAddress = opcoes.Endereco }, cache, opcoes);
         _api = new AutenticacaoApi(_cliente);
     }
 

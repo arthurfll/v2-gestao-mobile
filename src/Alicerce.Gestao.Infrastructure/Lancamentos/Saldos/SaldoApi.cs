@@ -85,14 +85,14 @@ public sealed class SaldoApi(ClienteApi api, TimeProvider relogio)
         return Resultado<ContaCadastrada>.Ok(gravada ?? new ContaCadastrada(id, dados, null));
     }
 
-    private static DiaDeSaldo Mapear(DiaDeSaldoDto d) => new(
+    private DiaDeSaldo Mapear(DiaDeSaldoDto d) => new(
         DataDaApi.Dia(d.Data), d.Lancado, d.SalvoPor, DataDaApi.InstanteOpcional(d.SalvoEm),
         DataDaApi.DiaOpcional(d.DataAnterior),
         [.. d.Contas.Select(c => new ContaDoDia(
             c.ContaId, c.Empresa, c.Banco, c.Descricao, c.Gerente, Valores(c.Valores), Valores(c.Anterior)))],
         [.. d.Ajustes.Select(a => new AjusteDoDia(a.Id, a.Descricao, a.Valor))],
         [.. d.DiasLancados.Select(DataDaApi.Dia)],
-        d.PodeEditar);
+        d.PodeEditar && !api.SomenteLeitura);
 
     // Nulo (não lançado) continua nulo: é diferente de zero.
     private static ValoresDeSaldo? Valores(ValoresDeSaldoDto? v) =>

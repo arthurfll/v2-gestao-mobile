@@ -13,7 +13,9 @@ namespace Alicerce.Gestao.Presentation.Tests;
 internal static class Telas
 {
     /// <summary>A composição do modo simulado, sem o aparelho.</summary>
-    public static PrincipalViewModel Principal(string email, bool semNumeros = false, DialogosFalsos? dialogos = null, SuiteFalso? suite = null)
+    public static PrincipalViewModel Principal(
+        string email, bool semNumeros = false, DialogosFalsos? dialogos = null, SuiteFalso? suite = null,
+        AvisoDeAmbiente? aviso = null)
     {
         var servicos = new ServiceCollection()
             .AddSimulacao()
@@ -23,7 +25,7 @@ internal static class Telas
             .AddSingleton<SessaoAtual>()
             .AddSingleton<IArmazenamentoDeToken, ArmazenamentoEmMemoria>()
             .AddSingleton<IDialogos>(dialogos ?? new DialogosFalsos())
-            .AddSingleton(new AvisoDeAmbiente("teste"))
+            .AddSingleton(aviso ?? new AvisoDeAmbiente("teste", DadosFicticios: true))
             .AddSingleton<IConsultaNoSuite>(suite ?? new SuiteFalso())
             .AddTransient<Sair>()
             .AddTransient<RevalidarSessao>();

@@ -12,15 +12,16 @@ internal sealed class ApiFalsa : HttpMessageHandler
 {
     private readonly Queue<(HttpStatusCode Status, string Corpo)> _respostas = new();
 
-    public ApiFalsa()
+    public ApiFalsa(bool somenteLeitura = false)
     {
         Sessao = new SessaoAtual(Cache);
         Sessao.Definir(new Usuario(
             "Pessoa", "p@exemplo.com", "FINANCEIRO", false, EtapaLogin.Ok, EscopoObras.Todas,
             new Dictionary<string, NivelAcesso>()));
-        var opcoes = new OpcoesDaApi(new Uri("https://api.exemplo.com"), "AlicerceGestao/teste", false);
+        var opcoes = new OpcoesDaApi(
+            new Uri("https://api.exemplo.com"), "AlicerceGestao/teste", false, somenteLeitura: somenteLeitura);
         var handler = new SessaoHttpHandler(Armazenamento, Sessao, Sessao, opcoes) { InnerHandler = this };
-        Cliente = new ClienteApi(new HttpClient(handler) { BaseAddress = opcoes.Endereco }, Cache);
+        Cliente = new ClienteApi(new HttpClient(handler) { BaseAddress = opcoes.Endereco }, Cache, opcoes);
     }
 
     public ArmazenamentoEmMemoria Armazenamento { get; } = new() { Token = "abc" };

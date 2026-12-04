@@ -37,3 +37,6 @@ Os comuns, quadros e listas vazios, documentos da ficha carregando ou com erro.
 Página, rota e API prontas no Windows; página conferida no modo demonstração. **Falta:** validar na API do Docker e
 comparar com a web (responsável, no app), PDF (Fase 8), abrir a medição para editar e o Android (área de
 transferência, navegador, gaveta e botão voltar).
+
+## Fase somente leitura (04/12/2026)
+Com a API, a tela não oferece edição nem envia escrita (`docs/adr/0008`).

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="456" height="456" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <path d="M9 24 16 8l7 16M11.8 18h8.4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- O logo da barra lateral do site (v2-alicerce/frontend/src/App.tsx), com folga para o recorte do icone. -->
+<svg width="456" height="456" viewBox="-14 -14 60 60" xmlns="http://www.w3.org/2000/svg">
+  <path d="M4 27 16 5l12 22H21l-5-9.5L11 27z" fill="#1f7fd1"/>
+  <path d="M11 27l5-9.5 5 9.5z" fill="#0c4a8a"/>
 </svg>

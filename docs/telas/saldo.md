@@ -34,3 +34,6 @@ contra os números da web.
 
 - Leitura e escrita: `SaldoApi`. A `observacao` por conta não é enviada (o servidor mantém a gravada) nem exibida.
 - Fechar o app com digitação pendente não é interceptado.
+
+## Fase somente leitura (04/12/2026)
+Com a API, a tela não oferece edição nem envia escrita (`docs/adr/0008`).

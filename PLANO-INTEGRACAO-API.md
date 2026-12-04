@@ -9,7 +9,7 @@ Data: 03/12/2026. Situação em 04/12/2026: **implementado em parte** (pedido do
 | 2 Acesso | A1 a A5 corrigidos (A5 sem teste automático, fica no App); **A6 e o roteiro na API real pendentes** |
 | 3 Base de leitura | feita (`docs/adr/0007`) |
 | 4 a 8 Saldo, Estoque, Tesouraria, Folha, Contas a pagar, Fluxo, Início | adaptadores feitos e testados com servidor falso; **números não conferidos contra a web local** |
-| 9 Android | pendente (faltam Android SDK e JDK; pedir autorização) |
+| 9 Android | APK compila no container (`docker/android/README.md`, 04/12/2026); **nunca executado em aparelho** |
 | 10 Demais telas | Carteira, Por obra e Medições a receber com página e adaptador (04/12/2026); falta validar na API local |
 
 As seções 3, 8 e 10 descrevem o estado **anterior** à implementação. Mudança de backend: nenhuma para ler e

@@ -18,3 +18,6 @@ Integrada à API (04/12/2026), testada com servidor falso e JSON sintético. **N
 contra os números da web.
 
 - Leitura e escrita: `EstoqueApi` (a observação vai sempre; ausente apagaria).
+
+## Fase somente leitura (04/12/2026)
+Com a API, a tela não oferece edição nem envia escrita (`docs/adr/0008`).

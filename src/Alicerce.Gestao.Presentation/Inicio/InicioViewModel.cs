@@ -30,7 +30,7 @@ public sealed partial class InicioViewModel : TelaViewModel
     [ObservableProperty]
     public partial IReadOnlyList<Porta> Portas { get; set; }
 
-    public bool DadosFicticios => _aviso.Texto is not null;
+    public bool DadosFicticios => _aviso.DadosFicticios;
 
     protected override async Task BuscarAsync(CancellationToken cancelamento)
     {

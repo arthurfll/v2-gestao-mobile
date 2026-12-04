@@ -4,7 +4,7 @@ Itens que passaram só no Windows e precisam ser conferidos no Android.
 
 | Item | Fase |
 |---|---|
-| Compilar o alvo `net11.0-android` nesta máquina (faltam Android SDK e JDK) | 0 |
+| Instalar o APK em aparelho e abrir (compila no container desde 04/12/2026; nunca foi executado) | 0 |
 | Ícone, tela de abertura, tema claro forçado e backup desligado | 0 |
 | Campos de texto com borda como na web (o ajuste feito vale só no Windows) | 1 |
 | Barras de navegação, ícones, área segura, botão voltar e teclado virtual | 1 |

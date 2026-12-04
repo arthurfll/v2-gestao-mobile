@@ -1,3 +1,5 @@
+using Alicerce.Gestao.Presentation.Comum;
+
 namespace Alicerce.Gestao.Presentation.Tests;
 
 public class InicioTests
@@ -15,6 +17,18 @@ public class InicioTests
         Assert.Equal("−R$ 1,3 mi", inicio.Portas[0].Valor);
         Assert.Equal(7, inicio.Portas[0].Meses.Count);
         Assert.Equal(1d, inicio.Portas[1].Etapas.Max(e => e.Fracao));
+    }
+
+    // Defeito (04/12/2026): o aviso de "somente consulta" fazia o Início chamar de fictícios os números reais.
+    [Theory]
+    [InlineData("Versão somente consulta.", false, false)]
+    [InlineData("Modo demonstração.", true, true)]
+    [InlineData(null, false, false)]
+    public void So_o_modo_demonstracao_chama_os_numeros_de_ficticios(string? texto, bool ficticios, bool esperado)
+    {
+        var tela = Telas.Principal("admin@exemplo.com", aviso: new AvisoDeAmbiente(texto, ficticios));
+
+        Assert.Equal(esperado, tela.PainelInicial.DadosFicticios);
     }
 
     [Fact]

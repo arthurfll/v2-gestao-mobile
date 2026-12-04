@@ -19,7 +19,7 @@ public sealed class AtualizacaoDoErpApi(ClienteApi api) : ILeitorDaAtualizacaoDo
         Ler(await api.EscreverAsync(
             HttpMethod.Post, Rota, new PedidoVazioDto(), Json.PedidoVazioDto, Json.EstadoDaAtualizacaoDto, cancelamento));
 
-    private static Resultado<EstadoDaAtualizacao> Ler(Resultado<EstadoDaAtualizacaoDto> resposta)
+    private Resultado<EstadoDaAtualizacao> Ler(Resultado<EstadoDaAtualizacaoDto> resposta)
     {
         if (!resposta.Sucesso)
         {
@@ -30,7 +30,7 @@ public sealed class AtualizacaoDoErpApi(ClienteApi api) : ILeitorDaAtualizacaoDo
         {
             var d = resposta.Valor;
             return Resultado<EstadoDaAtualizacao>.Ok(new(
-                DataDaApi.InstanteOpcional(d.DadosEm), d.Pode,
+                DataDaApi.InstanteOpcional(d.DadosEm), d.Pode && !api.SomenteLeitura,
                 d.Ultima is { } u
                     ? new(Situacao(u.Status), DataDaApi.Instante(u.PedidoEm), DataDaApi.InstanteOpcional(u.ConcluidoEm), u.Mensagem, u.Por)
                     : null));

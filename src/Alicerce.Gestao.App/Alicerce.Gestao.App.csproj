@@ -12,8 +12,8 @@
 
     <ApplicationTitle>Alicerce Gestão</ApplicationTitle>
     <ApplicationId>com.construtoraalicerce.gestao</ApplicationId>
-    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
-    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.2</ApplicationDisplayVersion>
+    <ApplicationVersion>3</ApplicationVersion>
 
     <WindowsPackageType>None</WindowsPackageType>
     <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
@@ -24,7 +24,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#37506B" />
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#FFFFFF" />
     <MauiImage Include="Resources\Images\*.svg" BaseSize="24,24" />
     <!-- Fotos das portas do Inicio (v2-alicerce/frontend/public/img). -->
     <MauiImage Include="Resources\Images\*.jpg" Resize="False" />
@@ -41,6 +41,8 @@
   <Import Project="ApiLocal.props" Condition="'$(Configuration)' == 'Debug' And Exists('ApiLocal.props')" />
   <ItemGroup>
     <AssemblyMetadata Include="ApiUrl" Value="$(ApiUrl)" />
+    <!-- Com a API, o app e somente leitura; -p:PermitirEscrita=true libera os lancamentos (docs/adr/0008). -->
+    <AssemblyMetadata Include="PermitirEscrita" Value="$(PermitirEscrita)" />
   </ItemGroup>
 
   <Target Name="ExigirApiUrl" BeforeTargets="CoreCompile" Condition="'$(Configuration)' == 'Release' And '$(ApiUrl)' == ''">

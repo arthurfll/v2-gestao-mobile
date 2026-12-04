@@ -7,8 +7,11 @@ using Alicerce.Gestao.Application.Comum;
 namespace Alicerce.Gestao.Infrastructure.Api;
 
 /// <summary>Envia requisições e traduz respostas e erros. Nunca repete uma chamada por conta própria.</summary>
-public sealed class ClienteApi(HttpClient http, CacheDeConsultas cache)
+public sealed class ClienteApi(HttpClient http, CacheDeConsultas cache, OpcoesDaApi opcoes)
 {
+    /// <summary>Os adaptadores usam para não oferecer edição que o app não vai enviar.</summary>
+    public bool SomenteLeitura => opcoes.SomenteLeitura;
+
     public Task<Resultado<T>> ObterAsync<T>(string caminho, JsonTypeInfo<T> tipo, CancellationToken cancelamento) =>
         EnviarAsync(new HttpRequestMessage(HttpMethod.Get, caminho), caminho, tipo, cancelamento);
 
